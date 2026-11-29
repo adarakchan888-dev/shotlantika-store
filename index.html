@@ -189,7 +189,7 @@ modalOrderForm.addEventListener('submit',async e=>{
   const hint=document.getElementById('modal-order-hint');
   const data=new FormData(modalOrderForm);
   const order={
-    product:data.get('product'),
+    product:data.get('product')==='Grand Theft Auto VI P2'?'Grand Theft Auto VI':data.get('product'),
     name:data.get('name'),
     phone:data.get('phone'),
     platform:data.get('platform'),
