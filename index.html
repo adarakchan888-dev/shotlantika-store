@@ -46,6 +46,19 @@
   -webkit-text-fill-color:transparent;
   filter:drop-shadow(0 2px 0 #fff0f8) drop-shadow(2px 5px 0 #b9347d) drop-shadow(4px 9px 0 #45213e) drop-shadow(0 0 11px #ff76bd) drop-shadow(0 0 27px #ff2b9d);
 }
+
+/* Site-wide background image */
+body{
+  background-color:#08080d;
+  background-image:linear-gradient(rgba(7,7,12,.82),rgba(7,7,12,.88)),url("fon.png");
+  background-position:center top;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+@media(max-width:700px){
+  body{background-attachment:scroll;background-position:center top}
+}
 </style>
 </head>
 <body>
