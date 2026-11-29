@@ -94,7 +94,7 @@ body{
 </div><div class="empty" id="empty">По вашему запросу ничего не найдено.</div></section>
 <section class="order-section" id="order">
 <div class="eyebrow">PLACE YOUR ORDER</div><h2>Оформить заказ</h2>
-<p class="order-intro">Заполни форму. Мы подготовим сообщение с деталями заказа и откроем страницу продавца во ВКонтакте.</p>
+<p class="order-intro">Заполни форму — заказ автоматически отправится продавцу в VK.</p>
 <form id="order-form" class="order-form">
 <label>Что хочешь заказать?<select name="product" required><option value="">Выбери товар</option><option>Grand Theft Auto VI</option><option>Сборник игр на двоих</option><option>Сборник гоночных игр</option><option>10 семейных игр</option><option>12 мужских игр</option><option>11 файтинговых игр</option></select></label>
 <div class="order-fields">
@@ -103,8 +103,8 @@ body{
 </div>
 <label>Регион аккаунта<input name="region" type="text" placeholder="Например: Украина, Индонезия, Европа"></label>
 <label>Комментарий<textarea name="comment" rows="3" placeholder="Дополнительные пожелания или вопросы"></textarea></label>
-<button class="btn order-submit" type="submit">ПОДГОТОВИТЬ ЗАКАЗ И ОТКРЫТЬ VK ↗</button>
-<p class="order-hint" id="order-hint" aria-live="polite">После нажатия текст заказа скопируется. В открывшемся VK останется вставить его в диалог и отправить.</p>
+<button class="btn order-submit" type="submit">ОТПРАВИТЬ ЗАКАЗ ↗</button>
+<p class="order-hint" id="order-hint" aria-live="polite">Заказ будет отправлен автоматически. Продавец получит сообщение в VK.</p>
 </form>
 </section>
 <section class="about"><div class="eyebrow">ABOUT THE STORE</div><h2>SHOTLANTIKA</h2><p>Каталог цифровых игр и тематических подборок. Перед покупкой уточняйте у продавца совместимость с вашей консолью, регион аккаунта, способ получения и актуальную стоимость.</p></section>
@@ -119,31 +119,43 @@ search.addEventListener('input',filter);platform.addEventListener('change',filte
 const modal=document.getElementById('modal');document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{const title=b.dataset.title;document.getElementById('modal-title').textContent=title;const content=document.getElementById('modal-content');if(title==='Grand Theft Auto VI'){content.innerHTML='<p class="product-detail-lead">Погрузись в мир Grand Theft Auto VI. Цифровая версия для консолей PlayStation 5 и Xbox Series X|S. Выбери подходящую платформу и регион.</p><div class="detail-kicker">Цифровая версия · PS5 & Xbox</div><div class="detail-prices"><div class="detail-price"><strong>8 500 ₽</strong><span>PS5 · Европа, Украина, Турция и другие регионы</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>PS5 · Индонезия, Малайзия, Сингапур, Таиланд</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>Xbox Series X|S</span></div></div><div class="detail-kicker">Условия активации на аккаунты Xbox</div><div class="detail-note">Активация доступна на аккаунтах всех регионов, кроме России, Беларуси, Казахстана и Турции. Перед покупкой обязательно уточни совместимость своего аккаунта и консоли у продавца.</div><div class="detail-kicker">Дополнительные услуги</div><div class="detail-service"><span>Создание аккаунта PlayStation или Xbox</span><strong>200 ₽</strong></div>';}else{content.innerHTML='<p class="product-detail-lead"></p>';content.querySelector('p').textContent=b.dataset.desc;}modal.classList.add('open')}));document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 
 const orderForm=document.getElementById('order-form');
+const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
+
 orderForm.addEventListener('submit',async e=>{
   e.preventDefault();
-  const data=new FormData(orderForm);
-  const message=[
-    'Здравствуйте! Хочу оформить заказ в SHOTLANTIKA STORE.',
-    '',
-    'Товар: '+data.get('product'),
-    'Имя: '+data.get('name'),
-    'Платформа: '+data.get('platform'),
-    'Регион аккаунта: '+(data.get('region')||'Не указан'),
-    'Комментарий: '+(data.get('comment')||'Нет')
-  ].join('\n');
-  const vkWindow=window.open('https://vk.ru/bigzzziii','_blank','noopener');
+  const button=orderForm.querySelector('button[type="submit"]');
   const hint=document.getElementById('order-hint');
+  const data=new FormData(orderForm);
+  const order={
+    product:data.get('product'),
+    name:data.get('name'),
+    platform:data.get('platform'),
+    region:data.get('region'),
+    comment:data.get('comment')
+  };
+
+  button.disabled=true;
+  button.textContent='ОТПРАВЛЯЕМ...';
+  hint.textContent='Отправляем заказ. Не закрывай страницу.';
+
   try{
-    await navigator.clipboard.writeText(message);
-    hint.textContent='Текст заказа скопирован. Перейди в открывшийся VK, вставь сообщение и нажми «Отправить».';
-  }catch(err){
-    const temp=document.createElement('textarea');
-    temp.value=message;temp.style.position='fixed';temp.style.opacity='0';
-    document.body.appendChild(temp);temp.select();
-    const copied=document.execCommand('copy');temp.remove();
-    hint.textContent=copied?'Текст заказа скопирован. Вставь его в диалог VK и отправь.':'Не удалось скопировать автоматически. Скопируй данные формы вручную и отправь их в VK.';
+    const response=await fetch(ORDER_API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(order)
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.success){
+      throw new Error(result.error||'Не удалось отправить заказ. Попробуй ещё раз.');
+    }
+    hint.textContent='Заказ отправлен! Продавец получил сообщение в VK.';
+    orderForm.reset();
+  }catch(error){
+    hint.textContent='Ошибка отправки: '+error.message+' Свяжись с продавцом через VK.';
+  }finally{
+    button.disabled=false;
+    button.textContent='ОТПРАВИТЬ ЗАКАЗ ↗';
   }
-  if(!vkWindow) hint.textContent+=' Если VK не открылся, нажми ссылку «Связаться через VK» внизу сайта.';
 });
 
 </script>
