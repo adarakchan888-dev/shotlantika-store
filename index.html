@@ -59,10 +59,25 @@ body{
 @media(max-width:700px){
   body{background-attachment:scroll;background-position:center top}
 }
+
+/* Order form */
+.order-section{margin:70px 0;padding:32px;border:1px solid #55472f;background:linear-gradient(135deg,#14151b,#0d0e13)}
+.order-section h2{font-size:30px;margin:9px 0 10px}
+.order-intro,.order-hint{color:var(--muted);font-size:13px;line-height:1.65;max-width:620px}
+.order-form{max-width:680px;margin-top:24px;display:grid;gap:15px}
+.order-form label{display:grid;gap:7px;color:#d8d3c8;font-size:12px;letter-spacing:.3px}
+.order-form input,.order-form select,.order-form textarea{width:100%;padding:13px 14px;background:#0b0c11;color:var(--white);border:1px solid #343039;font:inherit;font-size:14px;outline:none;border-radius:0}
+.order-form input:focus,.order-form select:focus,.order-form textarea:focus{border-color:var(--gold)}
+.order-form textarea{resize:vertical}
+.order-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.order-submit{border:0;cursor:pointer;justify-content:center;width:max-content;max-width:100%}
+.order-hint{margin:0}
+@media(max-width:560px){.order-section{padding:22px 18px}.order-fields{grid-template-columns:1fr}.order-submit{width:100%;font-size:10px;padding:14px 10px}}
+
 </style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="#catalog">Каталог</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a></nav></header>
+<header class="wrap top"><a class="brand" href="#"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="#catalog">Каталог</a><a href="#order">Заказать</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Игры ближе, чем кажется.</div><h1 class="hero-title">SHOTLANTIKA</h1><h2 class="hero-subtitle">Ты выбираешь игру — об остальном позаботились мы.</h2><p class="lead">Подборка игр, удобный выбор и помощь с тем, чтобы поскорее начать играть.</p></section>
 <section class="feature"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h2 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h2><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории. Хочешь быть ближе к релизу? Загляни в каталог SHOTLANTIKA.</p><a class="btn" href="#catalog">СМОТРЕТЬ КАТАЛОГ</a></div></section>
@@ -77,6 +92,21 @@ body{
 <article class="product" data-name="мужские игры 12" data-platform="PS4 PS5"><div class="cover"><div><strong>12 GAMES</strong><small>ACTION COLLECTION</small></div></div><div class="info"><div class="tag">Экшен</div><h3>12 мужских игр</h3><p>Игровой сборник из 12 игр.</p><div class="details"><span>PS4 · PS5</span><button data-title="12 мужских игр" data-desc="Состав из 12 игр будет опубликован отдельно.">Подробнее ↗</button></div></div></article>
 <article class="product" data-name="файтинги 11 игр" data-platform="PS4 PS5"><div class="cover"><div><strong>FIGHT 11</strong><small>FIGHTING COLLECTION</small></div></div><div class="info"><div class="tag">Файтинги</div><h3>11 файтинговых игр</h3><p>Игровой сборник из 11 файтингов.</p><div class="details"><span>PS4 · PS5</span><button data-title="11 файтинговых игр" data-desc="Состав из 11 файтингов будет опубликован отдельно.">Подробнее ↗</button></div></div></article>
 </div><div class="empty" id="empty">По вашему запросу ничего не найдено.</div></section>
+<section class="order-section" id="order">
+<div class="eyebrow">PLACE YOUR ORDER</div><h2>Оформить заказ</h2>
+<p class="order-intro">Заполни форму. Мы подготовим сообщение с деталями заказа и откроем страницу продавца во ВКонтакте.</p>
+<form id="order-form" class="order-form">
+<label>Что хочешь заказать?<select name="product" required><option value="">Выбери товар</option><option>Grand Theft Auto VI</option><option>Сборник игр на двоих</option><option>Сборник гоночных игр</option><option>10 семейных игр</option><option>12 мужских игр</option><option>11 файтинговых игр</option></select></label>
+<div class="order-fields">
+<label>Твоё имя<input name="name" type="text" placeholder="Как к тебе обращаться" required></label>
+<label>Платформа<select name="platform" required><option value="">Выбери платформу</option><option>PS4</option><option>PS5</option><option>Xbox Series X|S</option></select></label>
+</div>
+<label>Регион аккаунта<input name="region" type="text" placeholder="Например: Украина, Индонезия, Европа"></label>
+<label>Комментарий<textarea name="comment" rows="3" placeholder="Дополнительные пожелания или вопросы"></textarea></label>
+<button class="btn order-submit" type="submit">ПОДГОТОВИТЬ ЗАКАЗ И ОТКРЫТЬ VK ↗</button>
+<p class="order-hint" id="order-hint" aria-live="polite">После нажатия текст заказа скопируется. В открывшемся VK останется вставить его в диалог и отправить.</p>
+</form>
+</section>
 <section class="about"><div class="eyebrow">ABOUT THE STORE</div><h2>SHOTLANTIKA</h2><p>Каталог цифровых игр и тематических подборок. Перед покупкой уточняйте у продавца совместимость с вашей консолью, регион аккаунта, способ получения и актуальную стоимость.</p></section>
 <section class="faq" id="faq"><div class="eyebrow">HELP CENTER</div><h2>Частые вопросы</h2><details><summary>Как происходит покупка?</summary><p>Выберите интересующую позицию и свяжитесь с продавцом через VK. До оплаты уточните платформу, регион, способ передачи игры и все условия покупки.</p></details><details><summary>Как связаться с продавцом?</summary><p>Напишите продавцу в VK, используя ссылку в разделе контактов.</p></details></section>
 </main>
@@ -87,5 +117,34 @@ const search=document.getElementById('search'),platform=document.getElementById(
 function filter(){let q=search.value.toLowerCase().trim(),p=platform.value,n=0;cards.forEach(c=>{let ok=c.dataset.name.includes(q)&&(p==='all'||c.dataset.platform.split(' ').includes(p));c.style.display=ok?'':'none';if(ok)n++});empty.style.display=n?'none':'block'}
 search.addEventListener('input',filter);platform.addEventListener('change',filter);
 const modal=document.getElementById('modal');document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{const title=b.dataset.title;document.getElementById('modal-title').textContent=title;const content=document.getElementById('modal-content');if(title==='Grand Theft Auto VI'){content.innerHTML='<p class="product-detail-lead">Погрузись в мир Grand Theft Auto VI. Цифровая версия для консолей PlayStation 5 и Xbox Series X|S. Выбери подходящую платформу и регион.</p><div class="detail-kicker">Цифровая версия · PS5 & Xbox</div><div class="detail-prices"><div class="detail-price"><strong>8 500 ₽</strong><span>PS5 · Европа, Украина, Турция и другие регионы</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>PS5 · Индонезия, Малайзия, Сингапур, Таиланд</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>Xbox Series X|S</span></div></div><div class="detail-kicker">Условия активации на аккаунты Xbox</div><div class="detail-note">Активация доступна на аккаунтах всех регионов, кроме России, Беларуси, Казахстана и Турции. Перед покупкой обязательно уточни совместимость своего аккаунта и консоли у продавца.</div><div class="detail-kicker">Дополнительные услуги</div><div class="detail-service"><span>Создание аккаунта PlayStation или Xbox</span><strong>200 ₽</strong></div>';}else{content.innerHTML='<p class="product-detail-lead"></p>';content.querySelector('p').textContent=b.dataset.desc;}modal.classList.add('open')}));document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+
+const orderForm=document.getElementById('order-form');
+orderForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data=new FormData(orderForm);
+  const message=[
+    'Здравствуйте! Хочу оформить заказ в SHOTLANTIKA STORE.',
+    '',
+    'Товар: '+data.get('product'),
+    'Имя: '+data.get('name'),
+    'Платформа: '+data.get('platform'),
+    'Регион аккаунта: '+(data.get('region')||'Не указан'),
+    'Комментарий: '+(data.get('comment')||'Нет')
+  ].join('\n');
+  const vkWindow=window.open('https://vk.ru/bigzzziii','_blank','noopener');
+  const hint=document.getElementById('order-hint');
+  try{
+    await navigator.clipboard.writeText(message);
+    hint.textContent='Текст заказа скопирован. Перейди в открывшийся VK, вставь сообщение и нажми «Отправить».';
+  }catch(err){
+    const temp=document.createElement('textarea');
+    temp.value=message;temp.style.position='fixed';temp.style.opacity='0';
+    document.body.appendChild(temp);temp.select();
+    const copied=document.execCommand('copy');temp.remove();
+    hint.textContent=copied?'Текст заказа скопирован. Вставь его в диалог VK и отправь.':'Не удалось скопировать автоматически. Скопируй данные формы вручную и отправь их в VK.';
+  }
+  if(!vkWindow) hint.textContent+=' Если VK не открылся, нажми ссылку «Связаться через VK» внизу сайта.';
+});
+
 </script>
 </body></html>
