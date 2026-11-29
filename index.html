@@ -105,7 +105,7 @@ body{
 <article class="product" data-name="файтинги 11 игр" data-platform="PS4 PS5"><div class="cover"><div><strong>FIGHT 11</strong><small>FIGHTING COLLECTION</small></div></div><div class="info"><div class="tag">Файтинги</div><h3>11 файтинговых игр</h3><p>Игровой сборник из 11 файтингов.</p><div class="details"><span>PS4 · PS5</span><button data-title="11 файтинговых игр" data-desc="Состав из 11 файтингов будет опубликован отдельно.">Подробнее ↗</button></div></div></article>
 </div><div class="empty" id="empty">По вашему запросу ничего не найдено.</div></section>
 <section class="about"><div class="eyebrow">ABOUT THE STORE</div><h2>SHOTLANTIKA</h2><p>Каталог цифровых игр и тематических подборок. Перед покупкой уточняйте у продавца совместимость с вашей консолью, регион аккаунта, способ получения и актуальную стоимость.</p></section>
-<section class="faq" id="faq"><div class="eyebrow">HELP CENTER</div><h2>Частые вопросы</h2><details><summary>Как происходит покупка?</summary><p>Откройте карточку нужной игры, нажмите «Подробнее» и заполните форму заказа прямо в окне товара. После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут. До оплаты уточните все условия покупки.</p></details><details><summary>Как связаться с продавцом?</summary><p>Напишите продавцу в VK, используя ссылку в разделе контактов.</p></details></section>
+<section class="faq" id="faq"><div class="eyebrow">HELP CENTER</div><h2>Частые вопросы</h2><details><summary>Как происходит покупка?</summary><p>Откройте карточку нужной игры, нажмите «Подробнее» и заполните форму заказа прямо в окне товара. После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут. Номер телефона используется только для связи и уточнения деталей заказа и не передаётся третьим лицам. До оплаты уточните все условия покупки.</p></details><details><summary>Как связаться с продавцом?</summary><p>Напишите продавцу в VK, используя ссылку в разделе контактов.</p></details></section>
 </main>
 <footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><a class="vk" href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">Связаться через VK ↗</a></footer>
 <div class="modal" id="modal"><div class="modal-box"><button class="close" aria-label="Закрыть">×</button><div class="eyebrow">SHOTLANTIKA · PRODUCT DETAILS</div><h2 id="modal-title"></h2><div id="modal-content"></div>
@@ -113,6 +113,8 @@ body{
 <div class="detail-kicker">Оформить заказ</div>
 <input type="hidden" name="product" id="modal-order-product">
 <label>Твоё имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
+<label>Номер телефона<input name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" required maxlength="25"></label>
+<p class="modal-order-hint">Номер телефона не передаётся третьим лицам. Он нужен только продавцу для связи с вами и уточнения деталей заказа.</p>
 <label>Платформа<select name="platform" id="modal-order-platform" required><option value="">Выбери платформу</option></select></label>
 <label>Регион аккаунта<input name="region" type="text" placeholder="Например: Украина, Индонезия, Европа" maxlength="80"></label>
 <label>Комментарий<textarea name="comment" rows="3" placeholder="Дополнительные пожелания или вопросы" maxlength="500"></textarea></label>
@@ -136,6 +138,7 @@ modalOrderForm.addEventListener('submit',async e=>{
   const order={
     product:data.get('product'),
     name:data.get('name'),
+    phone:data.get('phone'),
     platform:data.get('platform'),
     region:data.get('region'),
     comment:data.get('comment')
