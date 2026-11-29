@@ -74,10 +74,20 @@ body{
 .order-hint{margin:0}
 @media(max-width:560px){.order-section{padding:22px 18px}.order-fields{grid-template-columns:1fr}.order-submit{width:100%;font-size:10px;padding:14px 10px}}
 
+
+/* Order form inside product modal */
+.modal-order-form{display:grid;gap:12px;margin-top:24px;padding-top:4px}
+.modal-order-form label{display:grid;gap:7px;color:#d8d3c8;font-size:12px}
+.modal-order-form input,.modal-order-form select,.modal-order-form textarea{width:100%;padding:12px 13px;background:#0b0c11;color:var(--white);border:1px solid #343039;font:inherit;font-size:14px;outline:none;border-radius:0}
+.modal-order-form input:focus,.modal-order-form select:focus,.modal-order-form textarea:focus{border-color:var(--gold)}
+.modal-order-form textarea{resize:vertical}
+.modal-order-form button:disabled{opacity:.6;cursor:wait}
+.modal-order-hint{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+
 </style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="#catalog">Каталог</a><a href="#order">Заказать</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a></nav></header>
+<header class="wrap top"><a class="brand" href="#"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="#catalog">Каталог</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Игры ближе, чем кажется.</div><h1 class="hero-title">SHOTLANTIKA</h1><h2 class="hero-subtitle">Ты выбираешь игру — об остальном позаботились мы.</h2><p class="lead">Подборка игр, удобный выбор и помощь с тем, чтобы поскорее начать играть.</p></section>
 <section class="feature"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h2 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h2><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории. Хочешь быть ближе к релизу? Загляни в каталог SHOTLANTIKA.</p><a class="btn" href="#catalog">СМОТРЕТЬ КАТАЛОГ</a></div></section>
@@ -92,40 +102,35 @@ body{
 <article class="product" data-name="мужские игры 12" data-platform="PS4 PS5"><div class="cover"><div><strong>12 GAMES</strong><small>ACTION COLLECTION</small></div></div><div class="info"><div class="tag">Экшен</div><h3>12 мужских игр</h3><p>Игровой сборник из 12 игр.</p><div class="details"><span>PS4 · PS5</span><button data-title="12 мужских игр" data-desc="Состав из 12 игр будет опубликован отдельно.">Подробнее ↗</button></div></div></article>
 <article class="product" data-name="файтинги 11 игр" data-platform="PS4 PS5"><div class="cover"><div><strong>FIGHT 11</strong><small>FIGHTING COLLECTION</small></div></div><div class="info"><div class="tag">Файтинги</div><h3>11 файтинговых игр</h3><p>Игровой сборник из 11 файтингов.</p><div class="details"><span>PS4 · PS5</span><button data-title="11 файтинговых игр" data-desc="Состав из 11 файтингов будет опубликован отдельно.">Подробнее ↗</button></div></div></article>
 </div><div class="empty" id="empty">По вашему запросу ничего не найдено.</div></section>
-<section class="order-section" id="order">
-<div class="eyebrow">PLACE YOUR ORDER</div><h2>Оформить заказ</h2>
-<p class="order-intro">Заполни форму — заказ автоматически отправится продавцу в VK.</p>
-<form id="order-form" class="order-form">
-<label>Что хочешь заказать?<select name="product" required><option value="">Выбери товар</option><option>Grand Theft Auto VI</option><option>Сборник игр на двоих</option><option>Сборник гоночных игр</option><option>10 семейных игр</option><option>12 мужских игр</option><option>11 файтинговых игр</option></select></label>
-<div class="order-fields">
-<label>Твоё имя<input name="name" type="text" placeholder="Как к тебе обращаться" required></label>
-<label>Платформа<select name="platform" required><option value="">Выбери платформу</option><option>PS4</option><option>PS5</option><option>Xbox Series X|S</option></select></label>
-</div>
-<label>Регион аккаунта<input name="region" type="text" placeholder="Например: Украина, Индонезия, Европа"></label>
-<label>Комментарий<textarea name="comment" rows="3" placeholder="Дополнительные пожелания или вопросы"></textarea></label>
-<button class="btn order-submit" type="submit">ОТПРАВИТЬ ЗАКАЗ ↗</button>
-<p class="order-hint" id="order-hint" aria-live="polite">Заказ будет отправлен автоматически. Продавец получит сообщение в VK.</p>
-</form>
-</section>
 <section class="about"><div class="eyebrow">ABOUT THE STORE</div><h2>SHOTLANTIKA</h2><p>Каталог цифровых игр и тематических подборок. Перед покупкой уточняйте у продавца совместимость с вашей консолью, регион аккаунта, способ получения и актуальную стоимость.</p></section>
 <section class="faq" id="faq"><div class="eyebrow">HELP CENTER</div><h2>Частые вопросы</h2><details><summary>Как происходит покупка?</summary><p>Выберите интересующую позицию и свяжитесь с продавцом через VK. До оплаты уточните платформу, регион, способ передачи игры и все условия покупки.</p></details><details><summary>Как связаться с продавцом?</summary><p>Напишите продавцу в VK, используя ссылку в разделе контактов.</p></details></section>
 </main>
 <footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><a class="vk" href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">Связаться через VK ↗</a></footer>
-<div class="modal" id="modal"><div class="modal-box"><button class="close" aria-label="Закрыть">×</button><div class="eyebrow">SHOTLANTIKA · PRODUCT DETAILS</div><h2 id="modal-title"></h2><div id="modal-content"></div><a class="modal-contact" href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">Уточнить и оформить заказ в VK ↗</a></div></div>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" aria-label="Закрыть">×</button><div class="eyebrow">SHOTLANTIKA · PRODUCT DETAILS</div><h2 id="modal-title"></h2><div id="modal-content"></div>
+<form id="modal-order-form" class="modal-order-form">
+<div class="detail-kicker">Оформить заказ</div>
+<input type="hidden" name="product" id="modal-order-product">
+<label>Твоё имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
+<label>Платформа<select name="platform" id="modal-order-platform" required><option value="">Выбери платформу</option></select></label>
+<label>Регион аккаунта<input name="region" type="text" placeholder="Например: Украина, Индонезия, Европа" maxlength="80"></label>
+<label>Комментарий<textarea name="comment" rows="3" placeholder="Дополнительные пожелания или вопросы" maxlength="500"></textarea></label>
+<button class="modal-contact" type="submit">ОТПРАВИТЬ ЗАКАЗ ↗</button>
+<p class="modal-order-hint" id="modal-order-hint" aria-live="polite">Заявка автоматически поступит продавцу в VK.</p>
+</form></div></div>
 <script>
 const search=document.getElementById('search'),platform=document.getElementById('platform'),cards=[...document.querySelectorAll('.product')],empty=document.getElementById('empty');
 function filter(){let q=search.value.toLowerCase().trim(),p=platform.value,n=0;cards.forEach(c=>{let ok=c.dataset.name.includes(q)&&(p==='all'||c.dataset.platform.split(' ').includes(p));c.style.display=ok?'':'none';if(ok)n++});empty.style.display=n?'none':'block'}
 search.addEventListener('input',filter);platform.addEventListener('change',filter);
-const modal=document.getElementById('modal');document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{const title=b.dataset.title;document.getElementById('modal-title').textContent=title;const content=document.getElementById('modal-content');if(title==='Grand Theft Auto VI'){content.innerHTML='<p class="product-detail-lead">Погрузись в мир Grand Theft Auto VI. Цифровая версия для консолей PlayStation 5 и Xbox Series X|S. Выбери подходящую платформу и регион.</p><div class="detail-kicker">Цифровая версия · PS5 & Xbox</div><div class="detail-prices"><div class="detail-price"><strong>8 500 ₽</strong><span>PS5 · Европа, Украина, Турция и другие регионы</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>PS5 · Индонезия, Малайзия, Сингапур, Таиланд</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>Xbox Series X|S</span></div></div><div class="detail-kicker">Условия активации на аккаунты Xbox</div><div class="detail-note">Активация доступна на аккаунтах всех регионов, кроме России, Беларуси, Казахстана и Турции. Перед покупкой обязательно уточни совместимость своего аккаунта и консоли у продавца.</div><div class="detail-kicker">Дополнительные услуги</div><div class="detail-service"><span>Создание аккаунта PlayStation или Xbox</span><strong>200 ₽</strong></div>';}else{content.innerHTML='<p class="product-detail-lead"></p>';content.querySelector('p').textContent=b.dataset.desc;}modal.classList.add('open')}));document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+const modal=document.getElementById('modal');document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{const title=b.dataset.title;document.getElementById('modal-title').textContent=title;document.getElementById('modal-order-product').value=title;const card=b.closest('.product');const platformSelect=document.getElementById('modal-order-platform');platformSelect.innerHTML='<option value="">Выбери платформу</option>';card.dataset.platform.split(' ').forEach(p=>{const option=document.createElement('option');option.value=p==='Xbox'?'Xbox Series X|S':p;option.textContent=option.value;platformSelect.appendChild(option)});document.getElementById('modal-order-hint').textContent='Заявка автоматически поступит продавцу в VK.';const content=document.getElementById('modal-content');if(title==='Grand Theft Auto VI'){content.innerHTML='<p class="product-detail-lead">Погрузись в мир Grand Theft Auto VI. Цифровая версия для консолей PlayStation 5 и Xbox Series X|S. Выбери подходящую платформу и регион.</p><div class="detail-kicker">Цифровая версия · PS5 & Xbox</div><div class="detail-prices"><div class="detail-price"><strong>8 500 ₽</strong><span>PS5 · Европа, Украина, Турция и другие регионы</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>PS5 · Индонезия, Малайзия, Сингапур, Таиланд</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>Xbox Series X|S</span></div></div><div class="detail-kicker">Условия активации на аккаунты Xbox</div><div class="detail-note">Активация доступна на аккаунтах всех регионов, кроме России, Беларуси, Казахстана и Турции. Перед покупкой обязательно уточни совместимость своего аккаунта и консоли у продавца.</div><div class="detail-kicker">Дополнительные услуги</div><div class="detail-service"><span>Создание аккаунта PlayStation или Xbox</span><strong>200 ₽</strong></div>';}else{content.innerHTML='<p class="product-detail-lead"></p>';content.querySelector('p').textContent=b.dataset.desc;}modal.classList.add('open')}));document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 
-const orderForm=document.getElementById('order-form');
 const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
+const modalOrderForm=document.getElementById('modal-order-form');
 
-orderForm.addEventListener('submit',async e=>{
+modalOrderForm.addEventListener('submit',async e=>{
   e.preventDefault();
-  const button=orderForm.querySelector('button[type="submit"]');
-  const hint=document.getElementById('order-hint');
-  const data=new FormData(orderForm);
+  const button=modalOrderForm.querySelector('button[type="submit"]');
+  const hint=document.getElementById('modal-order-hint');
+  const data=new FormData(modalOrderForm);
   const order={
     product:data.get('product'),
     name:data.get('name'),
@@ -136,7 +141,7 @@ orderForm.addEventListener('submit',async e=>{
 
   button.disabled=true;
   button.textContent='ОТПРАВЛЯЕМ...';
-  hint.textContent='Отправляем заказ. Не закрывай страницу.';
+  hint.textContent='Отправляем заказ. Не закрывай окно.';
 
   try{
     const response=await fetch(ORDER_API_URL,{
@@ -149,12 +154,14 @@ orderForm.addEventListener('submit',async e=>{
       throw new Error(result.error||'Не удалось отправить заказ. Попробуй ещё раз.');
     }
     hint.textContent='Заказ отправлен! Продавец получил сообщение в VK.';
-    orderForm.reset();
+    modalOrderForm.reset();
+    document.getElementById('modal-order-product').value=order.product;
+    modalOrderForm.querySelector('button[type="submit"]').textContent='ОТПРАВЛЕНО ✓';
   }catch(error){
     hint.textContent='Ошибка отправки: '+error.message+' Свяжись с продавцом через VK.';
   }finally{
+    if(button.textContent!=='ОТПРАВЛЕНО ✓') button.textContent='ОТПРАВИТЬ ЗАКАЗ ↗';
     button.disabled=false;
-    button.textContent='ОТПРАВИТЬ ЗАКАЗ ↗';
   }
 });
 
