@@ -60,6 +60,18 @@ body{
   body{background-attachment:scroll;background-position:center top}
 }
 
+
+/* Successful order confirmation popup */
+.success-modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(7px)}
+.success-modal.open{display:flex}
+.success-box{width:min(440px,100%);padding:36px 28px;text-align:center;background:linear-gradient(145deg,#191a20,#0e0f14);border:1px solid #8a7040;box-shadow:0 20px 70px #000b;position:relative}
+.success-check{width:62px;height:62px;margin:0 auto 20px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:34px;box-shadow:0 0 25px #d8b46a25}
+.success-box h2{font-size:27px;margin:0 0 12px;color:#f4e5c4}
+.success-box p{font-size:14px;line-height:1.75;color:#c2bdb2;margin:0 0 12px}
+.success-box .success-wish{color:#e0c58f;margin:18px 0 22px}
+.success-box button{border:0;cursor:pointer;padding:14px 22px;background:var(--gold);color:#14110b;font-size:12px;font-weight:800;letter-spacing:.7px}
+@media(max-width:440px){.success-box{padding:32px 22px}.success-box h2{font-size:24px}}
+
 /* Order form */
 .order-section{margin:70px 0;padding:32px;border:1px solid #55472f;background:linear-gradient(135deg,#14151b,#0d0e13)}
 .order-section h2{font-size:30px;margin:9px 0 10px}
@@ -125,6 +137,7 @@ body{
 <button class="modal-contact" type="submit">ОТПРАВИТЬ ЗАКАЗ ↗</button>
 <p class="modal-order-hint" id="modal-order-hint" aria-live="polite">После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут.</p>
 </form></div></div>
+<div class="success-modal" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title"><div class="success-box"><div class="success-check" aria-hidden="true">✓</div><div class="eyebrow">SHOTLANTIKA · ORDER CONFIRMED</div><h2 id="success-title">Заявка успешно отправлена!</h2><p>Продавец получил ваш заказ и сообщение в VK. Скоро с вами свяжутся, чтобы уточнить детали.</p><p class="success-wish">Спасибо за доверие! Желаем приятной игры, ярких эмоций и незабываемых побед. Хорошего дня!</p><button type="button" id="success-close">ПОНЯТНО</button></div></div>
 <script>
 const search=document.getElementById('search'),platform=document.getElementById('platform'),cards=[...document.querySelectorAll('.product')],empty=document.getElementById('empty');
 function filter(){let q=search.value.toLowerCase().trim(),p=platform.value,n=0;cards.forEach(c=>{let ok=c.dataset.name.includes(q)&&(p==='all'||c.dataset.platform.split(' ').includes(p));c.style.display=ok?'':'none';if(ok)n++});empty.style.display=n?'none':'block'}
@@ -179,10 +192,10 @@ modalOrderForm.addEventListener('submit',async e=>{
     if(!response.ok||!result.success){
       throw new Error(result.error||'Не удалось отправить заказ. Попробуй ещё раз.');
     }
-    hint.textContent='Заказ отправлен! Продавец получил сообщение в VK.';
     modalOrderForm.reset();
     document.getElementById('modal-order-product').value=order.product;
-    modalOrderForm.querySelector('button[type="submit"]').textContent='ОТПРАВЛЕНО ✓';
+    modal.classList.remove('open');
+    document.getElementById('success-modal').classList.add('open');
   }catch(error){
     hint.textContent='Ошибка отправки: '+error.message+' Свяжись с продавцом через VK.';
   }finally{
@@ -190,6 +203,11 @@ modalOrderForm.addEventListener('submit',async e=>{
     button.disabled=false;
   }
 });
+
+const successModal=document.getElementById('success-modal');
+document.getElementById('success-close').addEventListener('click',()=>successModal.classList.remove('open'));
+successModal.addEventListener('click',e=>{if(e.target===successModal)successModal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')successModal.classList.remove('open')});
 
 </script>
 </body></html>
