@@ -1507,11 +1507,9 @@ const gtaVariantFields=document.getElementById('gta-variant-fields');
 const gtaVariantSelect=document.getElementById('gta-variant');
 const gtaVariantPrice=document.getElementById('gta-variant-price');
 const gtaVariantOptions={
- standard_p1:{label:'Standard P1',access:'P1',edition:'Standard',price:2700},
- standard_p2:{label:'Standard P2',access:'P2',edition:'Standard',price:2500},
- ultimate_p2:{label:'Ultimate P2',access:'P2',edition:'Ultimate',price:2600},
- standard_p3:{label:'Standard P3',access:'P3',edition:'Standard',price:4700},
- ultimate_p3:{label:'Ultimate P3',access:'P3',edition:'Ultimate',price:5800}
+ standard_p1:{label:'P1',access:'P1',edition:'Standard',price:2700},
+ standard_p2:{label:'P2',access:'P2',edition:'Standard',price:2500},
+ standard_p3:{label:'P3',access:'P3',edition:'Standard',price:4700}
 };
 const gtaVariantContent={
  P1:'<p class="product-detail-lead"><strong>Стандартное издание GTA VI (Standard Edition).</strong> P1 — игра на вашем личном PSN-профиле в автономном режиме.</p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Запускаете игру со своего профиля.<br>• Трофеи и сохранения остаются у вас.<br>• После активации можно играть без подключения к интернету.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">P1 подходит тем, кто хочет играть со своего аккаунта, но готов проходить игру полностью OFFLINE.</div>',
@@ -1522,9 +1520,38 @@ const gtaVariantContent={
 function renderGtaVariant(){
  const selected=gtaVariantOptions[gtaVariantSelect.value];
  gtaVariantPrice.textContent=selected.price.toLocaleString('ru-RU')+' ₽';
- document.getElementById('modal-content').innerHTML=gtaVariantContent[selected.access];
+ document.getElementById('modal-content').innerHTML=
+  '<div class="gta-market-price"><div><span>Стоимость выбранного варианта</span><strong>'+selected.price.toLocaleString('ru-RU')+' ₽</strong></div></div>'+
+  gtaVariantContent[selected.access]+gtaVariantContent.instruction;
 }
-gtaVariantSelect.addEventListener('change',renderGtaVariant);
+function renderGtaAccounts(){
+ const cover=document.getElementById('modal-cover');
+ let options=document.getElementById('gta-market-options');
+ if(!options){
+  options=document.createElement('div');
+  options.id='gta-market-options';
+  cover.appendChild(options);
+ }
+ const selected=gtaVariantOptions[gtaVariantSelect.value];
+ options.innerHTML=
+  '<div class="detail-kicker">1. Выберите способ доступа</div>'+
+  '<div class="gta-market-option-list">'+
+   Object.entries(gtaVariantOptions).map(([key,value])=>
+    '<button type="button" class="gta-market-option'+(key===gtaVariantSelect.value?' active':'')+'" data-variant="'+key+'" aria-pressed="'+(key===gtaVariantSelect.value?'true':'false')+'">'+
+     '<strong>Аккаунт · '+value.label+'</strong><span>от '+value.price.toLocaleString('ru-RU')+' ₽</span>'+
+    '</button>'
+   ).join('')+
+  '</div>'+
+  '<div class="gta-market-regions"><div class="detail-kicker">Обратите внимание</div>Во всех вариантах доступно стандартное издание GTA VI (Standard Edition). У каждого способа доступа свои условия и ограничения.</div>';
+ renderGtaVariant();
+ options.querySelectorAll('.gta-market-option').forEach(button=>{
+  button.addEventListener('click',()=>{
+   gtaVariantSelect.value=button.dataset.variant;
+   renderGtaAccounts();
+  });
+ });
+}
+gtaVariantSelect.addEventListener('change',renderGtaAccounts);
 const gtaAccessHelpToggle=document.getElementById('gta-access-help-toggle');
 const gtaAccessHelp=document.getElementById('gta-access-help');
 gtaAccessHelpToggle.addEventListener('click',()=>{
@@ -1548,7 +1575,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  cover.classList.add('modal-product-cover');
  modalCover.appendChild(cover);
  document.getElementById('modal-title').textContent=title;
- modal.classList.toggle('gta-market-modal',isGtaStandard);
+ modal.classList.toggle('gta-market-modal',isGtaStandard||isGtaVariants);
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
  const platformLabel=platformSelect.closest('label');
  const hidePlatformField=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder||isFightingBundleOrder;
@@ -1564,9 +1591,9 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  document.getElementById('modal-order-hint').textContent='После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут.';
  regionInput.value='';xboxConfirm.checked=false;accountService.checked=false;
  accountServiceWrap.hidden=!isGtaStandard;
- gtaVariantFields.hidden=!isGtaVariants;
- gtaVariantSelect.required=isGtaVariants;
- if(isGtaVariants){gtaVariantSelect.value='standard_p1';renderGtaVariant();document.getElementById('modal-content').insertAdjacentHTML('beforeend',gtaVariantContent.instruction);}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else{
+ gtaVariantFields.hidden=true;
+ gtaVariantSelect.required=false;
+ if(isGtaVariants){gtaVariantSelect.value='standard_p1';renderGtaAccounts();}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else{
    if(title==='GTA VI — аккаунт P2 без активации'){
      document.getElementById('modal-content').innerHTML='<p class="product-detail-lead">P2-доступ к Grand Theft Auto VI на PlayStation 5. Игра запускается с предоставленного аккаунта.</p><div class="detail-note">Используйте выданный аккаунт для запуска. После запуска отключите интернет и продолжайте играть автономно. Сохранения и трофеи остаются на предоставленном аккаунте.</div>';
    }else if(title==='Игровой сборник — 11 файтинговых игр'){
