@@ -419,6 +419,13 @@ html{overscroll-behavior-y:contain}
  .poster-gallery img{width:100%;height:auto;max-height:none;aspect-ratio:3/4;object-fit:contain}
 }
 @media(max-width:380px){.poster-gallery{gap:5px!important}.poster-gallery a{border-radius:6px}}
+
+/* Customer suggestions */
+.wish-section{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,70px);align-items:center;margin:0 0 90px;padding:clamp(24px,4vw,48px);overflow:hidden;border:1px solid #55472f;background:radial-gradient(ellipse at 12% 0%,#4a39201c,transparent 55%),linear-gradient(125deg,#15151a,#0b0c10 72%);box-shadow:0 22px 65px #0005}
+.wish-orbit{position:absolute;top:-75px;left:42%;font-size:230px;line-height:1;color:#c7a56809;pointer-events:none}
+.wish-copy,.wish-form{position:relative;z-index:1}.wish-copy h2{margin:12px 0 16px;font-size:clamp(30px,4vw,48px);line-height:1.04;letter-spacing:-1.5px}.wish-copy h2 span{color:var(--gold)}.wish-copy>p{max-width:470px;color:var(--muted);font-size:14px;line-height:1.8}.wish-note{display:flex;align-items:center;gap:10px;margin-top:26px;color:#c9b991;font-size:12px}.wish-note span{color:var(--gold);font-size:18px}
+.wish-form{display:grid;gap:14px;padding:22px;background:#0b0c11b8;border:1px solid #ffffff12}.wish-form label{display:grid;gap:8px;color:#e1ddd4;font-size:12px}.wish-form label span{color:var(--muted);font-size:11px}.wish-form input,.wish-form textarea{width:100%;padding:13px 14px;background:#111218;color:var(--white);border:1px solid #343039;border-radius:2px;font:inherit;font-size:14px;outline:none}.wish-form textarea{resize:vertical;min-height:112px;line-height:1.55}.wish-form input:focus,.wish-form textarea:focus{border-color:var(--gold)}.wish-form-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wish-submit{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 18px;border:0;background:var(--gold);color:#111;cursor:pointer;font:inherit;font-size:11px;font-weight:800;letter-spacing:.7px;transition:filter .2s}.wish-submit:hover{filter:brightness(1.1)}.wish-submit:disabled{opacity:.6;cursor:wait}.wish-submit span{font-size:18px}.wish-hint{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:760px){.wish-section{grid-template-columns:1fr;gap:24px;margin-bottom:65px;padding:24px 18px}.wish-copy h2{font-size:34px}.wish-form{padding:16px}.wish-form-bottom{grid-template-columns:1fr}.wish-submit{min-height:50px;justify-content:center}.wish-submit span{position:absolute;right:34px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -429,6 +436,25 @@ html{overscroll-behavior-y:contain}
 <section class="feature"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h2 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h2><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории. Хочешь быть ближе к релизу? Загляни в каталог SHOTLANTIKA.</p><a class="btn" href="#catalog">СМОТРЕТЬ КАТАЛОГ</a></div></section>
 <section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" target="_blank" rel="noopener"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy"></a><a href="gta6-poster-2.jpg" target="_blank" rel="noopener"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy"></a><a href="gta6-poster-3.jpg" target="_blank" rel="noopener"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy"></a></section>
 <div id="poster-lightbox" aria-hidden="true"><button id="poster-lightbox-close" type="button" aria-label="Закрыть">×</button><img id="poster-lightbox-image" src="" alt=""></div>
+
+<section class="wish-section" id="wish">
+  <div class="wish-orbit" aria-hidden="true">✦</div>
+  <div class="wish-copy">
+    <div class="eyebrow">SHOTLANTIKA · ТВОЯ ИДЕЯ</div>
+    <h2>Чего не хватает<br><span>в нашем магазине?</span></h2>
+    <p>Хочешь увидеть у нас определённую игру, игровую подборку или аккаунт? Напиши нам — рассмотрим каждое предложение и, возможно, добавим его в каталог.</p>
+    <div class="wish-note"><span>✦</span> Магазин становится интереснее благодаря вашим идеям.</div>
+  </div>
+  <form class="wish-form" id="wish-form">
+    <label>Что добавить в магазин?<textarea name="suggestion" rows="4" required maxlength="1200" placeholder="Например: конкретную игру, аккаунт, издание или целую подборку…"></textarea></label>
+    <div class="wish-form-bottom">
+      <label class="wish-name">Ваше имя <span>(необязательно)</span><input name="name" type="text" maxlength="60" placeholder="Как к вам обращаться"></label>
+      <label class="wish-contact">Контакт для ответа <span>(необязательно)</span><input name="contact" type="text" maxlength="60" placeholder="Телефон или VK"></label>
+    </div>
+    <button class="wish-submit" type="submit">ОТПРАВИТЬ ПРЕДЛОЖЕНИЕ <span>↗</span></button>
+    <p class="wish-hint" id="wish-hint" aria-live="polite">Предложение отправится напрямую команде SHOTLANTIKA.</p>
+  </form>
+</section>
 
 <section id="catalog"><div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2>Каталог игр</h2></div><div class="eyebrow">PLAYSTATION · XBOX</div></div>
 <div class="tools"><input id="search" type="search" placeholder="Поиск по каталогу…"><select id="platform"><option value="all">Все платформы</option><option>PS4</option><option>PS5</option><option>Xbox</option></select></div>
@@ -715,6 +741,42 @@ modalOrderForm.addEventListener('submit',async e=>{
     clearTimeout(requestTimeout);
     button.textContent='ОТПРАВИТЬ ЗАЯВКУ ↗';
     button.disabled=false;
+  }
+});
+
+const wishForm=document.getElementById('wish-form');
+wishForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const button=wishForm.querySelector('button[type="submit"]');
+  const hint=document.getElementById('wish-hint');
+  const data=new FormData(wishForm);
+  const suggestion=String(data.get('suggestion')||'').trim();
+  if(!suggestion){hint.textContent='Напишите, что хотели бы видеть в магазине.';return;}
+  const payload={
+    product:'Пожелание для магазина SHOTLANTIKA',
+    name:String(data.get('name')||'').trim()||'Посетитель',
+    phone:String(data.get('contact')||'').trim()||'Не указан',
+    platform:'—',
+    region:'—',
+    comment:'Предложение покупателя: '+suggestion
+  };
+  button.disabled=true;
+  button.textContent='ОТПРАВЛЯЕМ...';
+  hint.textContent='Отправляем ваше предложение.';
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch(ORDER_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.success) throw new Error(result.error||'Не удалось отправить предложение.');
+    wishForm.reset();
+    hint.textContent='Спасибо! Предложение отправлено. Рассмотрим его при обновлении каталога.';
+  }catch(error){
+    hint.textContent=error.name==='AbortError'?'Сервер долго не отвечает. Проверьте позже, не отправляйте одно и то же предложение несколько раз.':'Не удалось отправить: '+error.message+' Попробуйте позже.';
+  }finally{
+    clearTimeout(timeout);
+    button.disabled=false;
+    button.textContent='ОТПРАВИТЬ ПРЕДЛОЖЕНИЕ ↗';
   }
 });
 
