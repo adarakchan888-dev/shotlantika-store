@@ -404,6 +404,13 @@ html{overscroll-behavior-y:contain}
   .modal-order-form .modal-contact{position:static;box-shadow:0 7px 22px #d8b46a20}
 }
 
+
+/* Poster lightbox: open images inside the site */
+#poster-lightbox{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,4,8,.94);backdrop-filter:blur(8px)}
+#poster-lightbox.open{display:flex}
+#poster-lightbox img{display:block;max-width:min(94vw,1500px);max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 20px 70px #000b}
+#poster-lightbox-close{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));width:48px;height:48px;border:1px solid #ffffff55;border-radius:50%;background:#15161dcc;color:#fff;font-size:32px;line-height:1;cursor:pointer;z-index:1}
+@media(max-width:600px){#poster-lightbox{padding:12px}#poster-lightbox img{max-width:96vw;max-height:86vh}#poster-lightbox-close{top:max(12px,env(safe-area-inset-top));right:12px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -413,6 +420,8 @@ html{overscroll-behavior-y:contain}
 
 <section class="feature"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h2 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h2><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории. Хочешь быть ближе к релизу? Загляни в каталог SHOTLANTIKA.</p><a class="btn" href="#catalog">СМОТРЕТЬ КАТАЛОГ</a></div></section>
 <section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" target="_blank" rel="noopener"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy"></a><a href="gta6-poster-2.jpg" target="_blank" rel="noopener"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy"></a><a href="gta6-poster-3.jpg" target="_blank" rel="noopener"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy"></a></section>
+<div id="poster-lightbox" aria-hidden="true"><button id="poster-lightbox-close" type="button" aria-label="Закрыть">×</button><img id="poster-lightbox-image" src="" alt=""></div>
+
 <section id="catalog"><div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2>Каталог игр</h2></div><div class="eyebrow">PLAYSTATION · XBOX</div></div>
 <div class="tools"><input id="search" type="search" placeholder="Поиск по каталогу…"><select id="platform"><option value="all">Все платформы</option><option>PS4</option><option>PS5</option><option>Xbox</option></select></div>
 <div class="grid" id="grid">
@@ -464,10 +473,42 @@ function closeProductModal(fromHistory=false){
     if(!fromHistory && history.state && history.state.shotlantikaProductModal) history.back();
   }
 }
+let posterHistoryOpen=false;
+const posterLightbox=document.getElementById('poster-lightbox');
+const posterLightboxImage=document.getElementById('poster-lightbox-image');
+function closePosterLightbox(fromHistory=false){
+  if(!posterLightbox.classList.contains('open')) return;
+  posterLightbox.classList.remove('open');
+  posterLightbox.setAttribute('aria-hidden','true');
+  posterLightboxImage.src='';
+  if(posterHistoryOpen){
+    posterHistoryOpen=false;
+    if(!fromHistory && history.state && history.state.shotlantikaPoster) history.back();
+  }
+}
+function openPosterLightbox(src,alt){
+  posterLightboxImage.src=src;
+  posterLightboxImage.alt=alt||'Постер';
+  posterLightbox.classList.add('open');
+  posterLightbox.setAttribute('aria-hidden','false');
+  posterHistoryOpen=true;
+  history.pushState({shotlantikaPoster:true},'','#poster');
+}
+document.querySelectorAll('.poster-gallery a').forEach(link=>{
+  link.addEventListener('click',event=>{
+    event.preventDefault();
+    const img=link.querySelector('img');
+    openPosterLightbox(link.getAttribute('href'),img?img.alt:'Постер');
+  });
+});
+document.getElementById('poster-lightbox-close').addEventListener('click',()=>closePosterLightbox());
+posterLightbox.addEventListener('click',event=>{if(event.target===posterLightbox)closePosterLightbox()});
 window.addEventListener('popstate',()=>{
-  if(modal.classList.contains('open')) closeProductModal(true);
+  if(posterLightbox.classList.contains('open')) closePosterLightbox(true);
+  else if(modal.classList.contains('open')) closeProductModal(true);
   else modalHistoryOpen=false;
 });
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closePosterLightbox()});
 let isGtaAccountsOrder=false;
 let isTwoPlayerBundleOrder=false;
 let isGtaStandardOrder=false;
