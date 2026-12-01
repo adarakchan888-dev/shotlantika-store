@@ -844,6 +844,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   filter:none!important;
   transform:none!important;
 }
+
+/* Mobile footer spacing: keep contacts separate from legal text */
+@media(max-width:760px){
+  .footer{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    column-gap:16px;
+    row-gap:18px;
+    line-height:1.5!important;
+    padding:26px 0 calc(34px + env(safe-area-inset-bottom))!important;
+  }
+  .footer>span{min-width:0}
+  .footer>.vk{
+    justify-self:end;
+    white-space:nowrap;
+    margin:0;
+  }
+  .footer>.legal-notice{
+    grid-column:1/-1;
+    margin:0!important;
+    padding-top:17px;
+    border-top:1px solid #4da3ff33;
+    line-height:1.7;
+  }
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
