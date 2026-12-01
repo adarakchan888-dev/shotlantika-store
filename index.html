@@ -200,10 +200,10 @@ function renderGtaVariant(){
 gtaVariantSelect.addEventListener('change',renderGtaVariant);
 document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{
  const title=b.dataset.title;
+ const isGtaVariants=title==='GTA VI — P1 / P2 / P3';
+ const card=b.closest('.product');
  document.getElementById('modal-title').textContent=title;
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
- const card=b.closest('.product');
- const isGtaVariants=title==='GTA VI — P1 / P2 / P3';
  platformSelect.closest('label').hidden=isGtaVariants;
  document.getElementById('modal-region-wrap').hidden=isGtaVariants;
  document.getElementById('modal-xbox-confirm-wrap').hidden=isGtaVariants;
