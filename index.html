@@ -727,6 +727,7 @@ window.addEventListener('popstate',()=>{
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closePosterLightbox()});
 let isGtaAccountsOrder=false;
 let isTwoPlayerBundleOrder=false;
+let isFightingBundleOrder=false;
 let isGtaStandardOrder=false;
 const gtaStandardOptions={
  ps5_other:{
@@ -771,9 +772,9 @@ function updatePlatformFields(){
   const product=document.getElementById('modal-order-product').value;
   const isP2=product==='Grand Theft Auto VI P2';
   const isGtaVariants=isGtaAccountsOrder;
-  regionWrap.hidden=isTwoPlayerBundleOrder||isGtaVariants||isGtaStandardOrder||isXbox||isP2;
-  regionInput.disabled=isTwoPlayerBundleOrder||isGtaVariants||isGtaStandardOrder||isXbox||isP2;
-  regionInput.required=!isTwoPlayerBundleOrder&&!isGtaVariants&&!isGtaStandardOrder&&!isXbox&&!isP2&&platformSelect.value==='PS5';
+  regionWrap.hidden=isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isXbox||isP2;
+  regionInput.disabled=isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isXbox||isP2;
+  regionInput.required=!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandardOrder&&!isXbox&&!isP2&&platformSelect.value==='PS5';
   xboxConfirmWrap.hidden=isGtaVariants||!isXbox;
   xboxConfirm.disabled=isGtaVariants||!isXbox;
   xboxConfirm.required=!isGtaVariants&&isXbox;
@@ -810,6 +811,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  const isGtaVariants=title==='GTA VI — аккаунты';
  const isGtaStandard=title==='Grand Theft Auto VI';
  isTwoPlayerBundleOrder=title==='Сборник игр на двоих';
+ isFightingBundleOrder=title==='Игровой сборник — 11 файтинговых игр';
  isGtaAccountsOrder=isGtaVariants;
  isGtaStandardOrder=isGtaStandard;
  const card=b.closest('.product');
@@ -820,9 +822,9 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  modalCover.appendChild(cover);
  document.getElementById('modal-title').textContent=title;
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
- platformSelect.closest('label').hidden=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder;
- platformSelect.required=!isTwoPlayerBundleOrder&&!isGtaVariants&&!isGtaStandard;
- document.getElementById('modal-region-wrap').hidden=isGtaVariants||isTwoPlayerBundleOrder;
+ platformSelect.closest('label').hidden=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder||isFightingBundleOrder;
+ platformSelect.required=!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandard;
+ document.getElementById('modal-region-wrap').hidden=isGtaVariants||isTwoPlayerBundleOrder||isFightingBundleOrder;
  document.getElementById('modal-xbox-confirm-wrap').hidden=isGtaVariants;
  platformSelect.innerHTML='<option value="">Выбери платформу</option>';
  card.dataset.platform.split(' ').forEach(p=>{const option=document.createElement('option');option.value=p==='Xbox'?'Xbox Series X|S':p;option.textContent=option.value;platformSelect.appendChild(option)});
@@ -835,6 +837,19 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  if(isGtaVariants){gtaVariantSelect.value='standard_p1';renderGtaVariant();document.getElementById('modal-content').insertAdjacentHTML('beforeend',gtaVariantContent.instruction);}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else{
    if(title==='GTA VI — аккаунт P2 без активации'){
      document.getElementById('modal-content').innerHTML='<p class="product-detail-lead">P2-доступ к Grand Theft Auto VI на PlayStation 5. Игра запускается с предоставленного аккаунта.</p><div class="detail-note">Используйте выданный аккаунт для запуска. После запуска отключите интернет и продолжайте играть автономно. Сохранения и трофеи остаются на предоставленном аккаунте.</div>';
+   }else if(title==='Игровой сборник — 11 файтинговых игр'){
+     document.getElementById('modal-content').innerHTML=`
+       <p class="product-detail-lead"><strong>11 игр для тех, кто любит поединки, единоборства и масштабные сражения. От классических файтингов до командных битв.</strong></p>
+       <div class="detail-kicker">Внутри сборника</div>
+       <div class="detail-note">
+       Mortal Kombat 11<br>UFC 4 Deluxe Edition<br>Injustice 2 — Legendary Edition<br>International Boxing<br>Gang Beasts<br>Marvel vs. Capcom: Infinite — Standard Edition<br>Mounted Knights Battle: Medieval Warrior Honor Simulator<br>Chivalry 2<br>FIGHTING EX LAYER (Standard Version)<br>Decay of Logos<br>Sportsfriends
+       </div>
+       <div class="detail-kicker">И небольшой бонус</div>
+       <div class="detail-note">К покупке прилагается случайная игра в подарок. Она остаётся у вас навсегда.</div>
+       <div class="detail-kicker">Как предоставляется доступ</div>
+       <div class="detail-note">Полный доступ к играм предоставляется с одной консоли по схеме P3-активации. Использование — с соблюдением правил активации. Доступ к почте аккаунта не предоставляется.</div>
+       <div class="detail-kicker">После покупки вы получите</div>
+       <div class="detail-note">• Доступ к аккаунту с приобретёнными играми и бонусом.<br>• Пошаговую инструкцию по добавлению аккаунта и установке игр.<br>• Поддержку и консультацию, если возникнут вопросы с подключением.</div>`;
    }else if(title==='Сборник игр на двоих'){
      document.getElementById('modal-content').innerHTML=`
        <p class="product-detail-lead"><strong>Не выбирайте, во что играть, — здесь уже собрано 21 название для самых разных игровых вечеров.</strong></p>
@@ -887,8 +902,8 @@ modalOrderForm.addEventListener('submit',async e=>{
     product:data.get('product')==='Grand Theft Auto VI P2'?'Grand Theft Auto VI':data.get('product'),
     name:data.get('name'),
     phone:data.get('phone'),
-    platform:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':(isTwoPlayerBundleOrder?'PS4 / PS5':data.get('platform'))),
-    region:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isTwoPlayerBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
+    platform:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':((isTwoPlayerBundleOrder||isFightingBundleOrder)?'PS4 / PS5':data.get('platform'))),
+    region:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isTwoPlayerBundleOrder||isFightingBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
     comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
   };
 
