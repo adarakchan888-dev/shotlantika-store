@@ -1061,6 +1061,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .details>button{margin-left:auto;white-space:nowrap}
 }
 
+
+/* GTA VI marketplace-style product detail inside the catalogue */
+#modal.gta-market-modal{padding:18px;align-items:center}
+#modal.gta-market-modal .modal-box{width:min(1040px,100%);padding:26px 30px;display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);grid-template-areas:"brand brand" "cover title" "cover content" "cover form";column-gap:34px;align-content:start}
+#modal.gta-market-modal .modal-brand{grid-area:brand}
+#modal.gta-market-modal #modal-cover{grid-area:cover;align-self:start;position:sticky;top:0;margin:0;display:block}
+#modal.gta-market-modal #modal-cover .modal-product-cover{width:100%;height:auto;aspect-ratio:3/4;max-height:460px;border:1px solid #3b3540;background:#090a0f}
+#modal.gta-market-modal #modal-cover .modal-product-cover img{object-fit:contain}
+#modal.gta-market-modal #modal-title{grid-area:title;font-size:clamp(27px,4vw,38px);margin:4px 42px 12px 0;line-height:1.12}
+#modal.gta-market-modal #modal-content{grid-area:content;min-width:0}
+#modal.gta-market-modal #modal-order-form{grid-area:form;margin-top:18px;padding-top:18px;border-top:1px solid #343039}
+#modal.gta-market-modal .gta-market-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#modal.gta-market-modal .gta-market-meta span{padding:7px 10px;background:#1a1b22;border:1px solid #39343b;color:#d8d3c8;font-size:11px}
+#modal.gta-market-modal .gta-market-price{padding:16px 18px;margin:16px 0;background:linear-gradient(110deg,#211b12,#15151a);border:1px solid #66532f;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#modal.gta-market-modal .gta-market-price strong{font-size:clamp(23px,3vw,32px);color:#f0d39a;white-space:nowrap}
+#modal.gta-market-modal .gta-market-price span{font-size:11px;color:#b9b2a5}
+#modal.gta-market-modal .gta-market-description{font-size:13px;line-height:1.75;color:#c5c0b6}
+@media(max-width:680px){#modal.gta-market-modal{padding:8px}#modal.gta-market-modal .modal-box{padding:22px 18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "title" "cover" "content" "form";gap:0;max-height:calc(100vh - 16px)}#modal.gta-market-modal #modal-cover{position:static;max-width:230px;margin:0 auto 18px}#modal.gta-market-modal #modal-cover .modal-product-cover{max-height:300px}#modal.gta-market-modal #modal-title{margin:4px 34px 14px 0}#modal.gta-market-modal .gta-market-price{padding:13px 14px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1289,6 +1307,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  cover.classList.add('modal-product-cover');
  modalCover.appendChild(cover);
  document.getElementById('modal-title').textContent=title;
+ modal.classList.toggle('gta-market-modal',isGtaStandard);
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
  const platformLabel=platformSelect.closest('label');
  const hidePlatformField=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder||isFightingBundleOrder;
