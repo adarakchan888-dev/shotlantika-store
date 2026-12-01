@@ -259,7 +259,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     phone:data.get('phone'),
     platform:isGtaStandard?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':data.get('platform')),
     region:isGtaStandard?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
-    comment:[orderProductNote(),document.getElementById('modal-order-product').value==='Grand Theft Auto VI'&&data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
+    comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
   };
 
   button.disabled=true;
