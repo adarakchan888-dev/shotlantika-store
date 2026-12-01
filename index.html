@@ -494,6 +494,60 @@ html{overscroll-behavior-y:contain}
   .feature-copy>p{font-size:14px;line-height:1.75}
 }
 
+
+/* GTA VI hero: readable typography */
+.feature .feature-copy{max-width:590px}
+.feature .gta-logo{
+  font-family:"Manrope",Arial,sans-serif;
+  font-size:clamp(34px,4.2vw,52px);
+  font-weight:800;
+  line-height:1.16;
+  letter-spacing:-1.1px;
+  color:#fff;
+  -webkit-text-stroke:0;
+  text-shadow:0 2px 10px rgba(0,0,0,.35);
+  max-width:100%;
+  overflow-wrap:normal;
+}
+.feature .gta-logo span{
+  font-family:inherit;
+  font-size:1em;
+  font-weight:800;
+  letter-spacing:-1px;
+  margin-left:2px;
+  padding:0;
+  color:#ff83b7;
+  -webkit-text-fill-color:#ff83b7;
+  background:none;
+  -webkit-text-stroke:0;
+  text-shadow:0 2px 8px rgba(255,75,157,.2);
+  filter:none;
+  transform:none;
+}
+.feature-copy>.eyebrow{
+  font-size:11px;
+  line-height:1.6;
+  letter-spacing:1.6px;
+  font-weight:700;
+}
+.feature-copy>p{
+  max-width:520px;
+  color:#f0ede8;
+  font-size:16px;
+  line-height:1.8;
+  font-weight:400;
+  text-shadow:0 1px 4px rgba(0,0,0,.45);
+}
+@media(max-width:760px){
+  .feature .gta-logo{
+    font-size:clamp(30px,7vw,42px);
+    line-height:1.2;
+    letter-spacing:-.8px;
+  }
+  .feature-copy>p{font-size:14px;line-height:1.75}
+  .feature-copy>.eyebrow{font-size:10px;letter-spacing:1.2px}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
