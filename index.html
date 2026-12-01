@@ -141,6 +141,11 @@ body{
 @media(max-width:440px){.modal{padding:10px}.modal-box{max-height:calc(100dvh - 20px);padding:24px 18px;border-radius:13px}.purchase-panel{padding:13px}.purchase-price strong{font-size:21px}}
 
 
+
+/* Product cards are fully clickable */
+.product{cursor:pointer}
+.product button,.product a,.product input,.product select,.product textarea,.product label{cursor:pointer}
+
 /* SHOTLANTIKA — unified visual refinement */
 :root{
   --bg:#08090d;--panel:#13151c;--gold:#dfbd78;--muted:#a3a4ad;
@@ -452,6 +457,15 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  updatePlatformFields();
  modal.classList.add('open');
 }));
+/* Open product details when any non-control area of its card is clicked */
+document.querySelectorAll('.product').forEach(card=>{
+ card.addEventListener('click',event=>{
+  if(event.target.closest('button,a,input,select,textarea,label')) return;
+  const openButton=card.querySelector('.details button');
+  if(openButton) openButton.click();
+ });
+});
+
 document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 
 const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
