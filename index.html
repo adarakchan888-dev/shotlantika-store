@@ -1191,8 +1191,7 @@ const gtaVariantContent={
 function renderGtaVariant(){
  const selected=gtaVariantOptions[gtaVariantSelect.value];
  gtaVariantPrice.textContent=selected.price.toLocaleString('ru-RU')+' ₽';
- document.getElementById('modal-content').innerHTML=gtaVariantContent[selected.access]+
-  '<div class="purchase-panel"><div class="detail-kicker">Выбранное издание</div><div class="purchase-regions">'+selected.edition+' · '+selected.access+'</div><div class="purchase-price"><span>Стоимость</span><strong>'+selected.price.toLocaleString('ru-RU')+' ₽</strong></div></div>';
+ document.getElementById('modal-content').innerHTML=gtaVariantContent[selected.access];
 }
 gtaVariantSelect.addEventListener('change',renderGtaVariant);
 document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{
