@@ -953,6 +953,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     letter-spacing:0!important;
   }
 }
+
+/* Full-width navigation backdrop on desktop and mobile */
+.top{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding-left:max(24px,calc((100% - 1180px)/2))!important;
+  padding-right:max(24px,calc((100% - 1180px)/2))!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-top:0!important;
+  border-radius:0!important;
+}
+@media(max-width:760px){
+  .top{
+    width:100%!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+    border-radius:0!important;
+  }
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
