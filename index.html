@@ -88,6 +88,8 @@ body{
 @media(max-width:560px){.order-section{padding:22px 18px}.order-fields{grid-template-columns:1fr}.order-submit{width:100%;font-size:10px;padding:14px 10px}}
 
 
+#gta-variant-fields{display:grid;gap:12px;padding:14px;background:#191a20;border:1px solid #55472f}#gta-variant-fields[hidden]{display:none}.gta-total{display:flex;justify-content:space-between;align-items:center;color:#d8d3c8;font-size:14px}.gta-total strong{color:var(--gold);font-size:20px}
+
 /* Order form inside product modal */
 .modal-order-form{display:grid;gap:12px;margin-top:24px;padding-top:4px}
 .modal-order-form label{display:grid;gap:7px;color:#d8d3c8;font-size:12px}
@@ -125,7 +127,7 @@ body{
 <div class="tools"><input id="search" type="search" placeholder="Поиск по каталогу…"><select id="platform"><option value="all">Все платформы</option><option>PS4</option><option>PS5</option><option>Xbox</option></select></div>
 <div class="grid" id="grid">
 <article class="product gta-product" data-name="gta vi grand theft auto 6" data-platform="PS5 Xbox"><div class="cover gta-cover"><div class="gta-cover-logo"><small>GRAND THEFT AUTO</small><strong>VI</strong></div></div><div class="info"><div class="tag">Самое ожидаемое</div><h3>Grand Theft Auto VI</h3><p>Вайс-Сити ждёт. Долгожданное возвращение в мир GTA. Масштаб, свобода и приключения, ради которых хочется снова взять геймпад в руки.</p><div class="details"><span>PS5 · Xbox</span><button data-title="Grand Theft Auto VI" data-desc="Цифровая версия GTA VI. Уточните доступную платформу, регион и условия покупки у продавца.">Оставить заявку ↗</button></div></div></article>
-<article class="product" data-name="gta vi grand theft auto 6 аккаунт p2 без активации playstation 5" data-platform="PS5"><div class="cover"><div><strong>GTA VI</strong><small>P2 ACCOUNT · PS5</small></div></div><div class="info"><div class="tag">Доступ P2 · без активации</div><h3>GTA VI — аккаунт P2</h3><p>Доступ к купленной GTA VI с отдельного аккаунта. Играйте на PS5 без активации общего доступа.</p><div class="details"><span>PS5 · 2 500 ₽</span><button data-title="GTA VI — аккаунт P2 без активации" data-desc="P2-доступ к Grand Theft Auto VI на PlayStation 5. Стоимость — 2 500 ₽.">Оставить заявку ↗</button></div></div></article>
+<article class="product gta-product" data-name="gta vi grand theft auto 6 p1 p2 p3 playstation 5" data-platform="PS5"><div class="cover"><div class="gta-cover-logo"><small>GRAND THEFT AUTO</small><strong>VI</strong></div></div><div class="info"><div class="tag">Три варианта доступа · PS5</div><h3>GTA VI — P1 / P2 / P3</h3><p>Выберите способ доступа к игре. У каждого варианта свои условия, ограничения и стоимость.</p><div class="details"><span>P1 · от 2 000 ₽</span><button data-title="GTA VI — P1 / P2 / P3" data-desc="Выберите подходящий вариант доступа к GTA VI на PlayStation 5.">Выбрать вариант ↗</button></div></div></article>
 <article class="product" data-name="сборник гоночных игр" data-platform="PS4 PS5"><div class="cover"><div><strong>RACING</strong><small>DRIVE COLLECTION</small></div></div><div class="info"><div class="tag">Скорость</div><h3>Сборник гоночных игр</h3><p>Подборка гоночных игр. Состав будет добавлен.</p><div class="details"><span>PS4 · PS5</span><button data-title="Сборник гоночных игр" data-desc="Состав сборника и условия покупки будут указаны после получения списка игр.">Оставить заявку ↗</button></div></div></article>
 <article class="product" data-name="семейные игры 10" data-platform="PS4 PS5"><div class="cover"><div><strong>FAMILY 10</strong><small>FAMILY COLLECTION</small></div></div><div class="info"><div class="tag">Для всей семьи</div><h3>10 семейных игр</h3><p>Игровой сборник из 10 семейных игр.</p><div class="details"><span>PS4 · PS5</span><button data-title="10 семейных игр" data-desc="Состав из 10 игр будет опубликован отдельно.">Оставить заявку ↗</button></div></div></article>
 <article class="product" data-name="мужские игры 12" data-platform="PS4 PS5"><div class="cover"><div><strong>12 GAMES</strong><small>ACTION COLLECTION</small></div></div><div class="info"><div class="tag">Экшен</div><h3>12 мужских игр</h3><p>Игровой сборник из 12 игр.</p><div class="details"><span>PS4 · PS5</span><button data-title="12 мужских игр" data-desc="Состав из 12 игр будет опубликован отдельно.">Оставить заявку ↗</button></div></div></article>
@@ -139,6 +141,7 @@ body{
 <form id="modal-order-form" class="modal-order-form">
 <div class="detail-kicker">Оставить заявку</div>
 <input type="hidden" name="product" id="modal-order-product">
+<div id="gta-variant-fields" hidden><label>Вариант доступа<select name="variant" id="gta-variant" required><option value="P1">P1 — 2 000 ₽</option><option value="P2">P2 — 2 500 ₽</option><option value="P3">P3 — 5 000 ₽</option></select></label><div class="gta-total">Итого: <strong id="gta-variant-price">2 000 ₽</strong></div></div>
 <label>Твоё имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
 <label>Номер телефона<input name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" required maxlength="25"></label>
 <p class="modal-order-hint">Номер телефона не передаётся третьим лицам. Он нужен только продавцу для связи с вами и уточнения деталей заказа.</p>
@@ -176,12 +179,56 @@ function updatePlatformFields(){
   if(isXbox){xboxConfirm.checked=false;}
 }
 platformSelect.addEventListener('change',updatePlatformFields);
-document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{const title=b.dataset.title;document.getElementById('modal-title').textContent=title;document.getElementById('modal-order-product').value=title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title;const card=b.closest('.product');platformSelect.innerHTML='<option value="">Выбери платформу</option>';card.dataset.platform.split(' ').forEach(p=>{const option=document.createElement('option');option.value=p==='Xbox'?'Xbox Series X|S':p;option.textContent=option.value;platformSelect.appendChild(option)});document.getElementById('modal-order-hint').textContent='После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут.';regionInput.value='';xboxConfirm.checked=false;accountService.checked=false;accountServiceWrap.hidden=title!=='Grand Theft Auto VI';updatePlatformFields();const content=document.getElementById('modal-content');if(title==='GTA VI — аккаунт P2 без активации'){content.innerHTML='<p class="product-detail-lead">Grand Theft Auto VI для PlayStation 5. Отдельный аккаунт с уже приобретённой игрой. Стоимость — <strong>2 500 ₽</strong>.</p><div class="detail-kicker">Что значит P2 простыми словами?</div><div class="detail-note">P2 — это способ доступа к игре через отдельный аккаунт PlayStation, который мы предоставляем. Вы входите в этот аккаунт на своей PS5 и запускаете GTA VI именно из него, а не из своего личного профиля. Это не покупка игры на ваш аккаунт: игра и прогресс будут привязаны к предоставленному аккаунту.</div><div class="detail-kicker">Условия доступа</div><div class="detail-note">• Для запуска игры нужно каждый раз использовать предоставленный аккаунт.<br>• Общий доступ на консоли необходимо отключить по инструкции.<br>• Для игры требуется постоянное подключение к интернету.<br>• Возможны редкие вылеты из игры.<br>• Достижения и сохранения остаются на предоставленном аккаунте.<br>• Доступ к почте аккаунта не предоставляется.</div><div class="detail-kicker">Стоимость</div><div class="detail-service"><span>GTA VI · аккаунт P2 без активации</span><strong>2 500 ₽</strong></div>';}else if(title==='Grand Theft Auto VI'){content.innerHTML='<p class="product-detail-lead">Погрузись в мир Grand Theft Auto VI. Цифровая версия для консолей PlayStation 5 и Xbox Series X|S. Выбери подходящую платформу и регион.</p><div class="detail-kicker">Варианты покупки</div><div class="detail-platforms"><section class="detail-platform-group"><div class="detail-platform-title"><strong>PLAYSTATION 5</strong><span>PS5</span></div><div class="detail-prices"><div class="detail-price"><strong>8 500 ₽</strong><span>Европа, Украина, Турция и другие регионы</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>Индонезия, Малайзия, Сингапур, Таиланд</span></div></div></section><section class="detail-platform-group"><div class="detail-platform-title"><strong>XBOX SERIES X|S</strong><span>Xbox</span></div><div class="detail-price"><strong>8 000 ₽</strong><span>Цифровая версия для Xbox Series X|S</span></div><div class="detail-note">Активация доступна на аккаунтах всех регионов, кроме России, Беларуси, Казахстана и Турции. Перед покупкой обязательно уточни совместимость своего аккаунта и консоли у продавца.</div></section></div><div class="detail-kicker">Дополнительные услуги</div><div class="detail-service"><span>Создание аккаунта PlayStation или Xbox</span><strong>200 ₽</strong></div>';}else{content.innerHTML='<p class="product-detail-lead"></p>';content.querySelector('p').textContent=b.dataset.desc;}modal.classList.add('open')}));document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+
+const gtaVariantFields=document.getElementById('gta-variant-fields');
+const gtaVariantSelect=document.getElementById('gta-variant');
+const gtaVariantPrice=document.getElementById('gta-variant-price');
+const gtaPrices={P1:2000,P2:2500,P3:5000};
+const gtaVariantContent={
+ P1:'<p class="product-detail-lead">Игра запускается с вашего PSN-профиля. Трофеи и сохранения остаются на вашем аккаунте.</p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Запуск с вашего профиля<br>• Трофеи и сохранения остаются у вас<br>• После активации интернет для игры не требуется</div><div class="detail-kicker">Активация P1</div><div class="detail-note">1. Добавьте выданный аккаунт на PS5 и войдите в него.<br>2. Откройте: Настройки → Пользователи и учетные записи → Другое → Общий доступ к консоли и автономная игра → Включить.<br>3. Скачайте игру и запускайте её со своего профиля.</div><div class="detail-kicker">Важно</div><div class="detail-note">После активации играть можно только OFFLINE. До полного прохождения не подключайте консоль к интернету (Wi-Fi/LAN): при подключении на игре может появиться замок, а активация может быть потеряна. Такая ситуация не считается гарантийной, возврат средств при потере активации не производится. Не отключайте общий доступ и не меняйте настройки выданного аккаунта.</div>',
+ P2:'<p class="product-detail-lead">P2 — доступ к игре через предоставленный PSN-аккаунт. Запускать и проходить игру нужно именно с него; сохранения и трофеи остаются на предоставленном аккаунте.</p><div class="detail-kicker">Условия P2</div><div class="detail-note">• Для запуска используйте выданный аккаунт.<br>• После запуска игры отключите интернет на консоли и продолжайте играть автономно.<br>• Не переключайтесь на личный профиль во время игры.<br>• Не удаляйте выданный аккаунт и игру с консоли.<br>• При необходимости повторного запуска следуйте инструкции продавца по восстановлению доступа.</div><div class="detail-note">Обратите внимание: игра и прогресс не привязываются к вашему личному PSN-профилю.</div>',
+ P3:'<p class="product-detail-lead">P3 — игра запускается с вашего личного PSN-профиля. Трофеи и сохранения остаются на вашем аккаунте.</p><div class="detail-kicker">Преимущества P3</div><div class="detail-note">• Играйте со своего профиля.<br>• Сохранения и трофеи остаются у вас.<br>• Можно пользоваться интернетом и онлайн-функциями.<br>• Игру можно обновлять; ограничений по времени игры нет.</div><div class="detail-kicker">Активация P3</div><div class="detail-note">Добавьте выданный аккаунт на PS5, войдите в него и включите «Общий доступ к консоли и автономная игра». Начните загрузку игры. После этого можно переключиться на свой профиль; после завершения загрузки запускайте игру со своего аккаунта.</div><div class="detail-kicker">Срок и важные условия</div><div class="detail-note">Активация действует 6 месяцев (180 дней). По информации продавца, после этого предусмотрена бесплатная повторная активация; если не продлить доступ в течение 7 месяцев, он закрывается. В течение 12 часов после покупки нужно выполнить шаги инструкции, включить общий доступ и начать загрузку. Не удаляйте выданный аккаунт с консоли и не меняйте его данные — это приведёт к потере активации.</div>'
+};
+function renderGtaVariant(){
+ const v=gtaVariantSelect.value;
+ gtaVariantPrice.textContent=gtaPrices[v].toLocaleString('ru-RU')+' ₽';
+ document.getElementById('modal-content').innerHTML=gtaVariantContent[v];
+}
+gtaVariantSelect.addEventListener('change',renderGtaVariant);
+document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{
+ const title=b.dataset.title;
+ const isGtaVariants=title==='GTA VI — P1 / P2 / P3';
+ document.getElementById('modal-title').textContent=title;
+ document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
+ const card=b.closest('.product');
+ platformSelect.innerHTML='<option value="">Выбери платформу</option>';
+ card.dataset.platform.split(' ').forEach(p=>{const option=document.createElement('option');option.value=p==='Xbox'?'Xbox Series X|S':p;option.textContent=option.value;platformSelect.appendChild(option)});
+ if(card.dataset.platform==='PS5') platformSelect.value='PS5';
+ document.getElementById('modal-order-hint').textContent='После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут.';
+ regionInput.value='';xboxConfirm.checked=false;accountService.checked=false;
+ accountServiceWrap.hidden=title!=='Grand Theft Auto VI';
+ gtaVariantFields.hidden=!isGtaVariants;
+ gtaVariantSelect.required=isGtaVariants;
+ if(isGtaVariants){gtaVariantSelect.value='P1';renderGtaVariant();}else{
+   if(title==='GTA VI — аккаунт P2 без активации'){
+     document.getElementById('modal-content').innerHTML='<p class="product-detail-lead">P2-доступ к Grand Theft Auto VI на PlayStation 5. Игра запускается с предоставленного аккаунта.</p><div class="detail-note">Используйте выданный аккаунт для запуска. После запуска отключите интернет и продолжайте играть автономно. Сохранения и трофеи остаются на предоставленном аккаунте.</div>';
+   }else{
+     const content=document.getElementById('modal-content');content.innerHTML='<p class="product-detail-lead"></p>';content.querySelector('p').textContent=b.dataset.desc;
+   }
+ }
+ updatePlatformFields();
+ modal.classList.add('open');
+}));
+document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 
 const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
 const modalOrderForm=document.getElementById('modal-order-form');
 function orderProductNote(){
-  return document.getElementById('modal-order-product').value==='Grand Theft Auto VI P2'?'Товар: GTA VI — аккаунт P2 без активации, стоимость 2 500 ₽.':'';
+ if(document.getElementById('modal-order-product').value==='Grand Theft Auto VI'){
+   const v=gtaVariantSelect.value;
+   return 'Товар: GTA VI, вариант '+v+', стоимость '+gtaPrices[v].toLocaleString('ru-RU')+' ₽.';
+ }
+ return document.getElementById('modal-order-product').value==='Grand Theft Auto VI P2'?'Товар: GTA VI — аккаунт P2 без активации, стоимость 2 500 ₽.':'';
 }
 
 modalOrderForm.addEventListener('submit',async e=>{
@@ -195,7 +242,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     phone:data.get('phone'),
     platform:data.get('platform'),
     region:platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'),
-    comment:[orderProductNote(),data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
+    comment:[orderProductNote(),data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
   };
 
   button.disabled=true;
