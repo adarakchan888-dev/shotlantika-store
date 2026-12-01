@@ -624,7 +624,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  accountServiceWrap.hidden=!isGtaStandard;
  gtaVariantFields.hidden=!isGtaVariants;
  gtaVariantSelect.required=isGtaVariants;
- if(isGtaVariants){gtaVariantSelect.value='P1';renderGtaVariant();document.getElementById('modal-content').insertAdjacentHTML('beforeend',gtaVariantContent.instruction);}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else{
+ if(isGtaVariants){gtaVariantSelect.value='standard_p1';renderGtaVariant();document.getElementById('modal-content').insertAdjacentHTML('beforeend',gtaVariantContent.instruction);}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else{
    if(title==='GTA VI — аккаунт P2 без активации'){
      document.getElementById('modal-content').innerHTML='<p class="product-detail-lead">P2-доступ к Grand Theft Auto VI на PlayStation 5. Игра запускается с предоставленного аккаунта.</p><div class="detail-note">Используйте выданный аккаунт для запуска. После запуска отключите интернет и продолжайте играть автономно. Сохранения и трофеи остаются на предоставленном аккаунте.</div>';
    }else if(title==='Сборник игр на двоих'){
