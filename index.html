@@ -168,14 +168,16 @@ const accountService=document.getElementById('modal-account-service');
 const platformSelect=document.getElementById('modal-order-platform');
 function updatePlatformFields(){
   const isXbox=platformSelect.value.startsWith('Xbox');
-  const isP2=document.getElementById('modal-order-product').value==='Grand Theft Auto VI P2';
-  regionWrap.hidden=isXbox||isP2;
-  regionInput.disabled=isXbox||isP2;
-  regionInput.required=!isXbox&&!isP2&&platformSelect.value==='PS5';
-  xboxConfirmWrap.hidden=!isXbox;
-  xboxConfirm.disabled=!isXbox;
-  xboxConfirm.required=isXbox;
-  if(isXbox||isP2){regionInput.value='';}
+  const product=document.getElementById('modal-order-product').value;
+  const isP2=product==='Grand Theft Auto VI P2';
+  const isGtaVariants=product==='Grand Theft Auto VI';
+  regionWrap.hidden=isGtaVariants||isXbox||isP2;
+  regionInput.disabled=isGtaVariants||isXbox||isP2;
+  regionInput.required=!isGtaVariants&&!isXbox&&!isP2&&platformSelect.value==='PS5';
+  xboxConfirmWrap.hidden=isGtaVariants||!isXbox;
+  xboxConfirm.disabled=isGtaVariants||!isXbox;
+  xboxConfirm.required=!isGtaVariants&&isXbox;
+  if(isGtaVariants||isXbox||isP2){regionInput.value='';}
   if(isXbox){xboxConfirm.checked=false;}
 }
 platformSelect.addEventListener('change',updatePlatformFields);
