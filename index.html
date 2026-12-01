@@ -126,7 +126,7 @@ body{
 <section id="catalog"><div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2>Каталог игр</h2></div><div class="eyebrow">PLAYSTATION · XBOX</div></div>
 <div class="tools"><input id="search" type="search" placeholder="Поиск по каталогу…"><select id="platform"><option value="all">Все платформы</option><option>PS4</option><option>PS5</option><option>Xbox</option></select></div>
 <div class="grid" id="grid">
-<article class="product gta-product" data-name="gta vi grand theft auto 6" data-platform="PS5 Xbox"><div class="cover gta-cover"><div class="gta-cover-logo"><small>GRAND THEFT AUTO</small><strong>VI</strong></div></div><div class="info"><div class="tag">Самое ожидаемое</div><h3>Grand Theft Auto VI</h3><p>Вайс-Сити ждёт. Долгожданное возвращение в мир GTA. Масштаб, свобода и приключения, ради которых хочется снова взять геймпад в руки.<br><br><strong>PS5 — 8 500 ₽</strong> (Европа, Украина, Турция и другие регионы).<br><strong>PS5 — 8 000 ₽</strong> (Индонезия, Малайзия, Сингапур, Таиланд).<br><strong>Xbox Series X|S — 8 000 ₽</strong> (все регионы, кроме России, Беларуси, Казахстана и Турции).<br>Создание аккаунта — 200 ₽.</p><div class="details"><span>PS5 · Xbox</span><button data-title="Grand Theft Auto VI" data-desc="Цифровая версия GTA VI. PS5 — 8 500 ₽: Европа, Украина, Турция и другие регионы. PS5 — 8 000 ₽: Индонезия, Малайзия, Сингапур, Таиланд. Xbox Series X|S — 8 000 ₽: все регионы, кроме России, Беларуси, Казахстана и Турции. Создание аккаунта — 200 ₽.">Оставить заявку ↗</button></div></div></article>
+<article class="product gta-product" data-name="gta vi grand theft auto 6" data-platform="PS5 Xbox"><div class="cover gta-cover"><div class="gta-cover-logo"><small>GRAND THEFT AUTO</small><strong>VI</strong></div></div><div class="info"><div class="tag">Самое ожидаемое</div><h3>Grand Theft Auto VI</h3><p>Цифровая версия Grand Theft Auto VI для PlayStation 5 и Xbox Series X|S. Выберите платформу и подходящий регион покупки.</p><div class="details"><span>От 8 000 ₽ · PS5 / Xbox</span><button data-title="Grand Theft Auto VI" data-desc="Выберите платформу и регион покупки GTA VI.">Выбрать вариант ↗</button></div></div></article>
 <article class="product gta-product" data-name="gta vi grand theft auto 6 p1 p2 p3 playstation 5" data-platform="PS5"><div class="cover"><div class="gta-cover-logo"><small>GRAND THEFT AUTO</small><strong>VI</strong></div></div><div class="info"><div class="tag">Три варианта доступа · PS5</div><h3>GTA VI — аккаунты</h3><p>Выберите способ доступа к игре. У каждого варианта свои условия, ограничения и стоимость.</p><div class="details"><span>P1 · от 2 000 ₽</span><button data-title="GTA VI — аккаунты" data-desc="Выберите подходящий вариант доступа к GTA VI на PlayStation 5.">Выбрать вариант ↗</button></div></div></article>
 <article class="product" data-name="сборник гоночных игр" data-platform="PS4 PS5"><div class="cover"><div><strong>RACING</strong><small>DRIVE COLLECTION</small></div></div><div class="info"><div class="tag">Скорость</div><h3>Сборник гоночных игр</h3><p>Подборка гоночных игр. Состав будет добавлен.</p><div class="details"><span>PS4 · PS5</span><button data-title="Сборник гоночных игр" data-desc="Состав сборника и условия покупки будут указаны после получения списка игр.">Оставить заявку ↗</button></div></div></article>
 <article class="product" data-name="семейные игры 10" data-platform="PS4 PS5"><div class="cover"><div><strong>FAMILY 10</strong><small>FAMILY COLLECTION</small></div></div><div class="info"><div class="tag">Для всей семьи</div><h3>10 семейных игр</h3><p>Игровой сборник из 10 семейных игр.</p><div class="details"><span>PS4 · PS5</span><button data-title="10 семейных игр" data-desc="Состав из 10 игр будет опубликован отдельно.">Оставить заявку ↗</button></div></div></article>
@@ -159,6 +159,13 @@ const search=document.getElementById('search'),platform=document.getElementById(
 function filter(){let q=search.value.toLowerCase().trim(),p=platform.value,n=0;cards.forEach(c=>{let ok=c.dataset.name.includes(q)&&(p==='all'||c.dataset.platform.split(' ').includes(p));c.style.display=ok?'':'none';if(ok)n++});empty.style.display=n?'none':'block'}
 search.addEventListener('input',filter);platform.addEventListener('change',filter);
 const modal=document.getElementById('modal');
+let isGtaAccountsOrder=false;
+let isGtaStandardOrder=false;
+const gtaStandardOptions={ps5_other:{label:'PS5 — Европа, Украина, Турция и другие регионы',price:8500,platform:'PS5',region:'Европа, Украина, Турция и другие регионы'},ps5_asia:{label:'PS5 — Индонезия, Малайзия, Сингапур, Таиланд',price:8000,platform:'PS5',region:'Индонезия, Малайзия, Сингапур, Таиланд'},xbox:{label:'Xbox Series X|S — доступные регионы',price:8000,platform:'Xbox Series X|S',region:'Все регионы, кроме России, Беларуси, Казахстана и Турции'}};
+let gtaStandardChoice='ps5_other';
+function renderGtaStandard(){const o=gtaStandardOptions[gtaStandardChoice];document.getElementById('modal-content').innerHTML='<p class="product-detail-lead">Цифровая версия GTA VI. Выберите платформу и регион аккаунта.</p><div class="detail-kicker">Вариант покупки</div><label class="gta-standard-select-label">Платформа и регион<select id="gta-standard-select">'+Object.entries(gtaStandardOptions).map(([k,v])=>'<option value="'+k+'">'+v.label+' — '+v.price.toLocaleString('ru-RU')+' ₽</option>').join('')+'</select></label><div class="gta-total">Стоимость: <strong>'+o.price.toLocaleString('ru-RU')+' ₽</strong></div><div class="detail-note">'+o.region+'.</div>';
+const select=document.getElementById('gta-standard-select');select.value=gtaStandardChoice;select.addEventListener('change',()=>{gtaStandardChoice=select.value;renderGtaStandard();platformSelect.value=gtaStandardOptions[gtaStandardChoice].platform;updatePlatformFields();});
+}
 const regionWrap=document.getElementById('modal-region-wrap');
 const regionInput=document.getElementById('modal-order-region');
 const xboxConfirmWrap=document.getElementById('modal-xbox-confirm-wrap');
@@ -170,14 +177,14 @@ function updatePlatformFields(){
   const isXbox=platformSelect.value.startsWith('Xbox');
   const product=document.getElementById('modal-order-product').value;
   const isP2=product==='Grand Theft Auto VI P2';
-  const isGtaVariants=product==='Grand Theft Auto VI';
-  regionWrap.hidden=isGtaVariants||isXbox||isP2;
-  regionInput.disabled=isGtaVariants||isXbox||isP2;
-  regionInput.required=!isGtaVariants&&!isXbox&&!isP2&&platformSelect.value==='PS5';
+  const isGtaVariants=isGtaAccountsOrder;
+  regionWrap.hidden=isGtaVariants||isGtaStandardOrder||isXbox||isP2;
+  regionInput.disabled=isGtaVariants||isGtaStandardOrder||isXbox||isP2;
+  regionInput.required=!isGtaVariants&&!isGtaStandardOrder&&!isXbox&&!isP2&&platformSelect.value==='PS5';
   xboxConfirmWrap.hidden=isGtaVariants||!isXbox;
   xboxConfirm.disabled=isGtaVariants||!isXbox;
   xboxConfirm.required=!isGtaVariants&&isXbox;
-  if(isGtaVariants||isXbox||isP2){regionInput.value='';}
+  if(isGtaVariants||isGtaStandardOrder||isXbox||isP2){regionInput.value='';}
   if(isXbox){xboxConfirm.checked=false;}
 }
 platformSelect.addEventListener('change',updatePlatformFields);
@@ -201,10 +208,13 @@ gtaVariantSelect.addEventListener('change',renderGtaVariant);
 document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{
  const title=b.dataset.title;
  const isGtaVariants=title==='GTA VI — аккаунты';
+ const isGtaStandard=title==='Grand Theft Auto VI';
+ isGtaAccountsOrder=isGtaVariants;
+ isGtaStandardOrder=isGtaStandard;
  const card=b.closest('.product');
  document.getElementById('modal-title').textContent=title;
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
- platformSelect.closest('label').hidden=isGtaVariants;
+ platformSelect.closest('label').hidden=isGtaVariants||isGtaStandard;
  document.getElementById('modal-region-wrap').hidden=isGtaVariants;
  document.getElementById('modal-xbox-confirm-wrap').hidden=isGtaVariants;
  platformSelect.innerHTML='<option value="">Выбери платформу</option>';
@@ -212,10 +222,10 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  if(card.dataset.platform==='PS5') platformSelect.value='PS5';
  document.getElementById('modal-order-hint').textContent='После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут.';
  regionInput.value='';xboxConfirm.checked=false;accountService.checked=false;
- accountServiceWrap.hidden=title!=='Grand Theft Auto VI';
+ accountServiceWrap.hidden=!isGtaStandard;
  gtaVariantFields.hidden=!isGtaVariants;
  gtaVariantSelect.required=isGtaVariants;
- if(isGtaVariants){gtaVariantSelect.value='P1';renderGtaVariant();document.getElementById('modal-content').insertAdjacentHTML('beforeend',gtaVariantContent.instruction);}else{
+ if(isGtaVariants){gtaVariantSelect.value='P1';renderGtaVariant();document.getElementById('modal-content').insertAdjacentHTML('beforeend',gtaVariantContent.instruction);}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else{
    if(title==='GTA VI — аккаунт P2 без активации'){
      document.getElementById('modal-content').innerHTML='<p class="product-detail-lead">P2-доступ к Grand Theft Auto VI на PlayStation 5. Игра запускается с предоставленного аккаунта.</p><div class="detail-note">Используйте выданный аккаунт для запуска. После запуска отключите интернет и продолжайте играть автономно. Сохранения и трофеи остаются на предоставленном аккаунте.</div>';
    }else{
@@ -230,7 +240,8 @@ document.querySelector('.close').addEventListener('click',()=>modal.classList.re
 const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
 const modalOrderForm=document.getElementById('modal-order-form');
 function orderProductNote(){
- if(document.getElementById('modal-order-product').value==='Grand Theft Auto VI'){
+ if(isGtaStandard){const o=gtaStandardOptions[gtaStandardChoice];return 'Вариант покупки: '+o.label+'. Стоимость: '+o.price.toLocaleString('ru-RU')+' ₽. Регион: '+o.region+'.';}
+ if(isGtaAccountsOrder){
    const v=gtaVariantSelect.value;
    return 'Товар: GTA VI, вариант '+v+', стоимость '+gtaPrices[v].toLocaleString('ru-RU')+' ₽.';
  }
@@ -246,8 +257,8 @@ modalOrderForm.addEventListener('submit',async e=>{
     product:data.get('product')==='Grand Theft Auto VI P2'?'Grand Theft Auto VI':data.get('product'),
     name:data.get('name'),
     phone:data.get('phone'),
-    platform:document.getElementById('modal-order-product').value==='Grand Theft Auto VI'?'PS5':data.get('platform'),
-    region:document.getElementById('modal-order-product').value==='Grand Theft Auto VI'?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region')),
+    platform:isGtaStandard?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':data.get('platform')),
+    region:isGtaStandard?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
     comment:[orderProductNote(),document.getElementById('modal-order-product').value==='Grand Theft Auto VI'&&data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
   };
 
