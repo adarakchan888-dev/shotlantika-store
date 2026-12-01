@@ -1366,7 +1366,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <label id="modal-xbox-confirm-wrap" class="modal-xbox-confirm" hidden><input type="checkbox" name="xboxRegionConfirm" id="modal-xbox-confirm" value="yes" required><span>Подтверждаю, что мой аккаунт Xbox зарегистрирован не в России, Беларуси, Казахстане или Турции. Я проверил регион аккаунта и понимаю, что покупка для аккаунтов этих регионов недоступна.</span></label>
 <label id="modal-account-service-wrap" class="modal-account-service" hidden><input type="checkbox" name="accountService" id="modal-account-service" value="yes"><span>Мне нужно создать аккаунт PlayStation или Xbox.</span></label>
 <label>Комментарий<textarea name="comment" rows="3" placeholder="Дополнительные пожелания или вопросы" maxlength="500"></textarea></label>
-<button class="modal-contact" type="submit">ОТПРАВИТЬ ЗАЯВКУ ↗</button>
+<button class="modal-contact" type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
 <p class="modal-order-hint" id="modal-order-hint" aria-live="polite">После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут.</p>
 </form></div></div>
 <div class="success-modal" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title"><div class="success-box"><div class="success-check" aria-hidden="true">✓</div><div class="eyebrow"></div><h2 id="success-title">Заявка успешно отправлена!</h2><p>Продавец получил ваш заказ и сообщение в VK. Скоро с вами свяжутся, чтобы уточнить детали.</p><p class="success-wish">Спасибо за доверие! </p><button type="button" id="success-close">ПОНЯТНО</button></div></div>
@@ -1701,7 +1701,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     }
   }finally{
     clearTimeout(requestTimeout);
-    button.textContent='ОТПРАВИТЬ ЗАЯВКУ ↗';
+    button.textContent='ОТПРАВИТЬ ЗАЯВКУ';
     button.disabled=false;
   }
 });
