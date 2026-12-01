@@ -114,6 +114,31 @@ body{
 .gta-product .cover{background:linear-gradient(180deg,#00000008,#08090c55),url("gta6-my-image.jpg") center 35%/cover no-repeat}
 .gta-product .cover:before,.gta-product .cover:after{content:none;display:none}
 .gta-product .gta-cover-logo{display:none}
+
+/* Refined purchase windows across all product cards */
+.modal{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal-box{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;border:1px solid #80683e;border-radius:16px;padding:30px;background:linear-gradient(155deg,#1b1c23 0%,#111218 58%,#0d0e13 100%);box-shadow:0 24px 90px #000d,0 0 35px #d8b46a12;scrollbar-width:thin;scrollbar-color:#66532f #111218}
+.modal-box h2{color:#f4e7cd;font-size:clamp(24px,4vw,32px);letter-spacing:.2px;padding-bottom:14px;border-bottom:1px solid #ffffff16}
+.modal-box #modal-content{padding:2px 0 4px}
+.modal-box #modal-content>p:not(.product-detail-lead){padding:14px 16px;background:#191a20;border:1px solid #343039;border-radius:10px}
+.product-detail-lead{padding:14px 16px;background:linear-gradient(120deg,#252127,#17181e);border:1px solid #55472f;border-radius:10px;color:#e4dccd!important}
+.detail-kicker{font-weight:800;letter-spacing:1.6px;margin-top:18px}
+.detail-note,.detail-platform-group,.purchase-panel{border-radius:10px}
+.detail-platform-group{background:linear-gradient(145deg,#1d1e25,#15161c);border-color:#4b4132}
+.detail-price{border-radius:8px}
+.modal-order-form{margin-top:22px;padding:18px 0 0;border-top:1px solid #ffffff18}
+.modal-order-form label{gap:8px;font-weight:600}
+.modal-order-form input,.modal-order-form select,.modal-order-form textarea,.gta-standard-select-label select{border-radius:9px;background:#0d0e14;border:1px solid #45404a;padding:13px 14px;transition:border-color .18s,box-shadow .18s}
+.modal-order-form input:focus,.modal-order-form select:focus,.modal-order-form textarea:focus,.gta-standard-select-label select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b46a18}
+.modal-order-form .modal-contact{width:100%;border-radius:9px;padding:15px 18px;box-shadow:0 7px 22px #d8b46a20}
+.modal-contact:hover{filter:brightness(1.08)}
+.purchase-panel{padding:17px;background:linear-gradient(145deg,#1b1c23,#121319);border:1px solid #55472f;margin:12px 0 18px}
+.gta-standard-select-label{display:grid;gap:9px;color:#e5dfd2;font-size:12px;font-weight:700}
+.gta-standard-select-label select{width:100%;color:#f4e7cd;font:inherit;font-size:13px;line-height:1.45}
+.purchase-price{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18;color:#c9c2b5;font-size:12px}
+.purchase-price strong{color:var(--gold);font-size:24px;white-space:nowrap}
+.purchase-regions{padding:13px 14px;background:#101116;border:1px solid #343039;border-radius:9px;color:#d0c9bd;font-size:12px;line-height:1.75}
+@media(max-width:440px){.modal{padding:10px}.modal-box{max-height:calc(100dvh - 20px);padding:24px 18px;border-radius:13px}.purchase-panel{padding:13px}.purchase-price strong{font-size:21px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -126,7 +151,7 @@ body{
 <section id="catalog"><div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2>Каталог игр</h2></div><div class="eyebrow">PLAYSTATION · XBOX</div></div>
 <div class="tools"><input id="search" type="search" placeholder="Поиск по каталогу…"><select id="platform"><option value="all">Все платформы</option><option>PS4</option><option>PS5</option><option>Xbox</option></select></div>
 <div class="grid" id="grid">
-<article class="product gta-product" data-name="gta vi grand theft auto 6" data-platform="PS5 Xbox"><div class="cover gta-cover"><div class="gta-cover-logo"><small>GRAND THEFT AUTO</small><strong>VI</strong></div></div><div class="info"><div class="tag">Самое ожидаемое</div><h3>Grand Theft Auto VI</h3><p>Цифровая версия Grand Theft Auto VI для PlayStation 5 и Xbox Series X|S. Выберите платформу и подходящий регион покупки.</p><div class="details"><span>От 8 000 ₽ · PS5 / Xbox</span><button data-title="Grand Theft Auto VI" data-desc="Выберите платформу и регион покупки GTA VI.">Выбрать вариант ↗</button></div></div></article>
+<article class="product gta-product" data-name="gta vi grand theft auto 6" data-platform="PS5 Xbox"><div class="cover gta-cover"><div class="gta-cover-logo"><small>GRAND THEFT AUTO</small><strong>VI</strong></div></div><div class="info"><div class="tag">Самое ожидаемое</div><h3>Grand Theft Auto VI</h3><p>Вернитесь в Вайс-Сити в новой главе Grand Theft Auto. Выберите платформу и регион аккаунта — доступные варианты и стоимость появятся перед оформлением заявки.</p><div class="details"><span>От 8 000 ₽ · PS5 / Xbox</span><button data-title="Grand Theft Auto VI" data-desc="Выберите платформу и регион покупки GTA VI.">Выбрать вариант ↗</button></div></div></article>
 <article class="product gta-product" data-name="gta vi grand theft auto 6 p1 p2 p3 playstation 5" data-platform="PS5"><div class="cover"><div class="gta-cover-logo"><small>GRAND THEFT AUTO</small><strong>VI</strong></div></div><div class="info"><div class="tag">Три варианта доступа · PS5</div><h3>GTA VI — аккаунты</h3><p>Выберите способ доступа к игре. У каждого варианта свои условия, ограничения и стоимость.</p><div class="details"><span>P1 · от 2 000 ₽</span><button data-title="GTA VI — аккаунты" data-desc="Выберите подходящий вариант доступа к GTA VI на PlayStation 5.">Выбрать вариант ↗</button></div></div></article>
 <article class="product" data-name="сборник гоночных игр" data-platform="PS4 PS5"><div class="cover"><div><strong>RACING</strong><small>DRIVE COLLECTION</small></div></div><div class="info"><div class="tag">Скорость</div><h3>Сборник гоночных игр</h3><p>Подборка гоночных игр. Состав будет добавлен.</p><div class="details"><span>PS4 · PS5</span><button data-title="Сборник гоночных игр" data-desc="Состав сборника и условия покупки будут указаны после получения списка игр.">Оставить заявку ↗</button></div></div></article>
 <article class="product" data-name="семейные игры 10" data-platform="PS4 PS5"><div class="cover"><div><strong>FAMILY 10</strong><small>FAMILY COLLECTION</small></div></div><div class="info"><div class="tag">Для всей семьи</div><h3>10 семейных игр</h3><p>Игровой сборник из 10 семейных игр.</p><div class="details"><span>PS4 · PS5</span><button data-title="10 семейных игр" data-desc="Состав из 10 игр будет опубликован отдельно.">Оставить заявку ↗</button></div></div></article>
@@ -161,10 +186,36 @@ search.addEventListener('input',filter);platform.addEventListener('change',filte
 const modal=document.getElementById('modal');
 let isGtaAccountsOrder=false;
 let isGtaStandardOrder=false;
-const gtaStandardOptions={ps5_other:{label:'PS5 — Европа, Украина, Турция и другие регионы',price:8500,platform:'PS5',region:'Европа, Украина, Турция и другие регионы'},ps5_asia:{label:'PS5 — Индонезия, Малайзия, Сингапур, Таиланд',price:8000,platform:'PS5',region:'Индонезия, Малайзия, Сингапур, Таиланд'},xbox:{label:'Xbox Series X|S — доступные регионы',price:8000,platform:'Xbox Series X|S',region:'Все регионы, кроме России, Беларуси, Казахстана и Турции'}};
+const gtaStandardOptions={
+ ps5_other:{
+  label:'PS5 — Европа и другие регионы',
+  price:8500,
+  platform:'PS5',
+  region:'Турция, Украина, Индия, Австралия, ЮАР. Европа: Австрия, Бельгия, Болгария, Венгрия, Германия, Греция, Дания, Ирландия, Исландия, Испания, Италия, Кипр, Люксембург, Мальта, Нидерланды, Норвегия, Польша, Португалия, Румыния, Словакия, Словения, Финляндия, Франция, Хорватия, Чехия, Швейцария, Швеция.'
+ },
+ ps5_asia:{label:'PS5 — Юго-Восточная Азия',price:8000,platform:'PS5',region:'Индонезия, Малайзия, Сингапур, Таиланд.'},
+ xbox:{label:'Xbox Series X|S — доступные регионы',price:8000,platform:'Xbox Series X|S',region:'Все регионы, кроме России, Беларуси, Казахстана и Турции.'}
+};
 let gtaStandardChoice='ps5_other';
-function renderGtaStandard(){const o=gtaStandardOptions[gtaStandardChoice];document.getElementById('modal-content').innerHTML='<p class="product-detail-lead">Цифровая версия GTA VI. Выберите платформу и регион аккаунта.</p><div class="detail-kicker">Вариант покупки</div><label class="gta-standard-select-label">Платформа и регион<select id="gta-standard-select">'+Object.entries(gtaStandardOptions).map(([k,v])=>'<option value="'+k+'">'+v.label+' — '+v.price.toLocaleString('ru-RU')+' ₽</option>').join('')+'</select></label><div class="gta-total">Стоимость: <strong>'+o.price.toLocaleString('ru-RU')+' ₽</strong></div><div class="detail-note">'+o.region+'.</div>';
-const select=document.getElementById('gta-standard-select');select.value=gtaStandardChoice;select.addEventListener('change',()=>{gtaStandardChoice=select.value;renderGtaStandard();platformSelect.value=gtaStandardOptions[gtaStandardChoice].platform;updatePlatformFields();});
+function renderGtaStandard(){
+ const o=gtaStandardOptions[gtaStandardChoice];
+ document.getElementById('modal-content').innerHTML=
+  '<p class="product-detail-lead">Цифровая версия GTA VI. Выберите платформу и регион аккаунта.</p>'+
+  '<div class="purchase-panel">'+
+   '<div class="detail-kicker">1. Вариант покупки</div>'+
+   '<label class="gta-standard-select-label"><span>Платформа и регион</span><select id="gta-standard-select">'+Object.entries(gtaStandardOptions).map(([k,v])=>'<option value="'+k+'">'+v.label+' · '+v.price.toLocaleString('ru-RU')+' ₽</option>').join('')+'</select></label>'+
+   '<div class="purchase-price"><span>Стоимость выбранного варианта</span><strong>'+o.price.toLocaleString('ru-RU')+' ₽</strong></div>'+
+   '<div class="detail-kicker">2. Доступные регионы</div>'+
+   '<div class="purchase-regions">'+o.region+'</div>'+
+  '</div>';
+ const select=document.getElementById('gta-standard-select');
+ select.value=gtaStandardChoice;
+ select.addEventListener('change',()=>{
+  gtaStandardChoice=select.value;
+  renderGtaStandard();
+  platformSelect.value=gtaStandardOptions[gtaStandardChoice].platform;
+  updatePlatformFields();
+ });
 }
 const regionWrap=document.getElementById('modal-region-wrap');
 const regionInput=document.getElementById('modal-order-region');
