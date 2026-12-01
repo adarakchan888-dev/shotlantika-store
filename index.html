@@ -1019,6 +1019,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .product-detail-lead{font-size:14.5px!important}
  .detail-note{font-size:13.5px!important}
 }
+
+/* GTA VI account access comparison */
+.gta-access-help-toggle{display:block;width:100%;margin:12px 0 0;padding:12px 14px;border:1px solid rgba(89,166,239,.48);border-radius:10px;background:linear-gradient(110deg,rgba(24,92,157,.28),rgba(17,42,70,.55));color:#b9dcff;font:700 13px Manrope,Arial,sans-serif;text-align:left;cursor:pointer}
+.gta-access-help-toggle:hover{background:rgba(38,112,183,.28);border-color:#68b5ff}
+.gta-access-help{margin-top:10px;padding:14px;border:1px solid rgba(91,160,222,.25);border-radius:12px;background:#0c1929;color:#d7e6f7}
+.gta-access-help-item+.gta-access-help-item{margin-top:14px;padding-top:13px;border-top:1px solid rgba(117,166,214,.18)}
+.gta-access-help-item strong{display:block;color:#8ec8ff;font-size:13px;line-height:1.5}
+.gta-access-help-item p,.gta-access-help-foot{margin:5px 0 0;color:#c1d0e0;font-size:13px;line-height:1.65}
+.gta-access-help-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(117,166,214,.18);color:#9fb4ca}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1063,7 +1072,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <form id="modal-order-form" class="modal-order-form">
 <div class="detail-kicker">Оставить заявку</div>
 <input type="hidden" name="product" id="modal-order-product">
-<div id="gta-variant-fields" hidden><label>Выберите вариант<select name="variant" id="gta-variant" required><option value="standard_p1">Standard P1 — 2 700 ₽</option><option value="standard_p2">Standard P2 — 2 500 ₽</option><option value="ultimate_p2">Ultimate P2 — 2 600 ₽</option><option value="standard_p3">Standard P3 — 4 700 ₽</option><option value="ultimate_p3">Ultimate P3 — 5 800 ₽</option></select></label><div class="gta-total">Стоимость: <strong id="gta-variant-price">2 700 ₽</strong></div></div>
+<div id="gta-variant-fields" hidden><label>Выберите вариант<select name="variant" id="gta-variant" required><option value="standard_p1">Standard P1 — 2 700 ₽</option><option value="standard_p2">Standard P2 — 2 500 ₽</option><option value="ultimate_p2">Ultimate P2 — 2 600 ₽</option><option value="standard_p3">Standard P3 — 4 700 ₽</option><option value="ultimate_p3">Ultimate P3 — 5 800 ₽</option></select></label><button type="button" class="gta-access-help-toggle" id="gta-access-help-toggle" aria-expanded="false" aria-controls="gta-access-help">Чем отличаются P1, P2 и P3?</button><div class="gta-access-help" id="gta-access-help" hidden><div class="gta-access-help-item"><strong>P1 — игра со своего профиля, OFFLINE</strong><p>Запускаете GTA VI на личном PSN-профиле. Трофеи и сохранения остаются у вас. После активации играть можно без подключения к интернету.</p></div><div class="gta-access-help-item"><strong>P2 — игра через предоставленный аккаунт</strong><p>Запуск и игровой процесс проходят на выданном PSN-аккаунте. Не требуется активировать общий доступ к консоли. Трофеи и сохранения остаются на этом аккаунте, а не на вашем личном профиле.</p></div><div class="gta-access-help-item"><strong>P3 — игра со своего профиля, ONLINE</strong><p>Запускаете игру на личном PSN-профиле, можете пользоваться сетевыми функциями и обновлять игру. Активация рассчитана на 6 месяцев.</p></div><p class="gta-access-help-foot">Выберите способ доступа с учётом того, где будут храниться трофеи и сохранения и нужен ли вам интернет. Standard и Ultimate — варианты издания игры; P1, P2 и P3 — способы доступа.</p></div><div class="gta-total">Стоимость: <strong id="gta-variant-price">2 700 ₽</strong></div></div>
 <label>Ваше имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
 <label>Номер телефона<input name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" required maxlength="25"></label>
 <p class="modal-order-hint">Номер телефона не передаётся третьим лицам. Он нужен только продавцу для связи с вами и уточнения деталей заказа.</p>
@@ -1212,6 +1221,14 @@ function renderGtaVariant(){
  document.getElementById('modal-content').innerHTML=gtaVariantContent[selected.access];
 }
 gtaVariantSelect.addEventListener('change',renderGtaVariant);
+const gtaAccessHelpToggle=document.getElementById('gta-access-help-toggle');
+const gtaAccessHelp=document.getElementById('gta-access-help');
+gtaAccessHelpToggle.addEventListener('click',()=>{
+ const isOpen=!gtaAccessHelp.hidden;
+ gtaAccessHelp.hidden=isOpen;
+ gtaAccessHelpToggle.setAttribute('aria-expanded',String(!isOpen));
+ gtaAccessHelpToggle.textContent=isOpen?'Чем отличаются P1, P2 и P3?':'Скрыть сравнение P1, P2 и P3';
+});
 document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{
  const title=b.dataset.title;
  const isGtaVariants=title==='GTA VI — аккаунты';
