@@ -1563,9 +1563,8 @@ function renderGtaAccounts(){
  options.querySelectorAll('[data-edition]').forEach(button=>{
   button.addEventListener('click',()=>{
    gtaSelectedEdition=button.dataset.edition;
-   if(!available.some(([key])=>key===gtaVariantSelect.value)){
-    gtaVariantSelect.value=gtaSelectedEdition==='Standard'?'standard_p1':'ultimate_p2';
-   }
+   const firstAvailable=Object.entries(gtaVariantOptions).find(([,value])=>value.edition===gtaSelectedEdition);
+   gtaVariantSelect.value=firstAvailable[0];
    renderGtaAccounts();
   });
  });
