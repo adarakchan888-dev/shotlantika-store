@@ -1581,12 +1581,14 @@ gtaVariantSelect.addEventListener('change',()=>{
 });
 const gtaAccessHelpToggle=document.getElementById('gta-access-help-toggle');
 const gtaAccessHelp=document.getElementById('gta-access-help');
-gtaAccessHelpToggle.addEventListener('click',()=>{
- const isOpen=!gtaAccessHelp.hidden;
- gtaAccessHelp.hidden=isOpen;
- gtaAccessHelpToggle.setAttribute('aria-expanded',String(!isOpen));
- gtaAccessHelpToggle.textContent=isOpen?'Чем отличаются P1, P2 и P3?':'Скрыть сравнение P1, P2 и P3';
-});
+if(gtaAccessHelpToggle && gtaAccessHelp){
+ gtaAccessHelpToggle.addEventListener('click',()=>{
+  const isOpen=!gtaAccessHelp.hidden;
+  gtaAccessHelp.hidden=isOpen;
+  gtaAccessHelpToggle.setAttribute('aria-expanded',String(!isOpen));
+  gtaAccessHelpToggle.textContent=isOpen?'Чем отличаются P1, P2 и P3?':'Скрыть сравнение P1, P2 и P3';
+ });
+}
 document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{
  const title=b.dataset.title;
  const isGtaVariants=title==='GTA VI — аккаунты';
