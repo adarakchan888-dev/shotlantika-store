@@ -927,8 +927,11 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  modalCover.appendChild(cover);
  document.getElementById('modal-title').textContent=title;
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
- platformSelect.closest('label').hidden=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder||isFightingBundleOrder;
- platformSelect.disabled=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder||isFightingBundleOrder;
+ const platformLabel=platformSelect.closest('label');
+ const hidePlatformField=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder||isFightingBundleOrder;
+ platformLabel.hidden=hidePlatformField;
+ platformLabel.style.display=hidePlatformField?'none':'';
+ platformSelect.disabled=hidePlatformField;
  platformSelect.required=!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandard;
  document.getElementById('modal-region-wrap').hidden=isGtaVariants||isTwoPlayerBundleOrder||isFightingBundleOrder;
  document.getElementById('modal-xbox-confirm-wrap').hidden=isGtaVariants;
