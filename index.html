@@ -379,6 +379,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   #grid .product .cover{height:220px!important;min-height:220px!important}
 }
 
+
+/* Mobile ordering and browser-back behaviour */
+html{overscroll-behavior-y:contain}
+.modal{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal-box{
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+.modal-order-form{padding-bottom:12px}
+.modal-order-form input,.modal-order-form select,.modal-order-form textarea{min-height:48px;font-size:16px}
+.modal-order-form textarea{min-height:92px}
+.modal-order-form .modal-contact{min-height:52px;position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 8px #111218,0 8px 24px #d8b46a30}
+@media(max-width:560px){
+  .modal{align-items:flex-start;padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));}
+  .modal-box{width:100%;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);padding:20px 16px calc(24px + env(safe-area-inset-bottom));border-radius:14px;}
+  .modal-brand{margin-bottom:12px}
+  #modal-cover{margin-bottom:12px}
+  #modal-cover .modal-product-cover{height:190px!important;width:min(150px,48%)!important}
+  .modal-order-form{gap:14px;margin-top:18px}
+  .modal-order-form label{font-size:13px}
+  .modal-order-form .modal-contact{position:static;box-shadow:0 7px 22px #d8b46a20}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -424,6 +449,25 @@ const search=document.getElementById('search'),platform=document.getElementById(
 function filter(){let q=search.value.toLowerCase().trim(),p=platform.value,n=0;cards.forEach(c=>{let ok=c.dataset.name.includes(q)&&(p==='all'||c.dataset.platform.split(' ').includes(p));c.style.display=ok?'':'none';if(ok)n++});empty.style.display=n?'none':'block'}
 search.addEventListener('input',filter);platform.addEventListener('change',filter);
 const modal=document.getElementById('modal');
+let modalHistoryOpen=false;
+function openProductModal(){
+  modal.classList.add('open');
+  if(!modalHistoryOpen){
+    history.pushState({shotlantikaProductModal:true},'','#product');
+    modalHistoryOpen=true;
+  }
+}
+function closeProductModal(fromHistory=false){
+  modal.classList.remove('open');
+  if(modalHistoryOpen){
+    modalHistoryOpen=false;
+    if(!fromHistory && history.state && history.state.shotlantikaProductModal) history.back();
+  }
+}
+window.addEventListener('popstate',()=>{
+  if(modal.classList.contains('open')) closeProductModal(true);
+  else modalHistoryOpen=false;
+});
 let isGtaAccountsOrder=false;
 let isTwoPlayerBundleOrder=false;
 let isGtaStandardOrder=false;
@@ -546,7 +590,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
    }
  }
  updatePlatformFields();
- modal.classList.add('open');
+ openProductModal();
 }));
 /* Open product details when any non-control area of its card is clicked */
 document.querySelectorAll('.product').forEach(card=>{
@@ -557,7 +601,7 @@ document.querySelectorAll('.product').forEach(card=>{
  });
 });
 
-document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.querySelector('.close').addEventListener('click',()=>closeProductModal());modal.addEventListener('click',e=>{if(e.target===modal)closeProductModal()});
 
 const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
 const modalOrderForm=document.getElementById('modal-order-form');
@@ -600,7 +644,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     }
     modalOrderForm.reset();
     document.getElementById('modal-order-product').value=order.product;
-    modal.classList.remove('open');
+    closeProductModal();
     document.getElementById('success-modal').classList.add('open');
   }catch(error){
     hint.textContent='Ошибка отправки: '+error.message+' Свяжись с продавцом через VK.';
