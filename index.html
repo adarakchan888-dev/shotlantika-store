@@ -440,7 +440,7 @@ html{overscroll-behavior-y:contain}
 <form id="modal-order-form" class="modal-order-form">
 <div class="detail-kicker">Оставить заявку</div>
 <input type="hidden" name="product" id="modal-order-product">
-<div id="gta-variant-fields" hidden><label>Вариант доступа<select name="variant" id="gta-variant" required><option value="P1">P1 — 2 000 ₽</option><option value="P2">P2 — 2 500 ₽</option><option value="P3">P3 — 5 000 ₽</option></select></label><div class="gta-total">Итого: <strong id="gta-variant-price">2 000 ₽</strong></div></div>
+<div id="gta-variant-fields" hidden><label>Выберите вариант<select name="variant" id="gta-variant" required><option value="standard_p1">Standard P1 — 2 700 ₽</option><option value="standard_p2">Standard P2 — 2 500 ₽</option><option value="ultimate_p2">Ultimate P2 — 2 600 ₽</option><option value="standard_p3">Standard P3 — 4 700 ₽</option><option value="ultimate_p3">Ultimate P3 — 5 800 ₽</option></select></label><div class="gta-total">Стоимость: <strong id="gta-variant-price">2 700 ₽</strong></div></div>
 <label>Ваше имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
 <label>Номер телефона<input name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" required maxlength="25"></label>
 <p class="modal-order-hint">Номер телефона не передаётся третьим лицам. Он нужен только продавцу для связи с вами и уточнения деталей заказа.</p>
@@ -569,17 +569,24 @@ platformSelect.addEventListener('change',updatePlatformFields);
 const gtaVariantFields=document.getElementById('gta-variant-fields');
 const gtaVariantSelect=document.getElementById('gta-variant');
 const gtaVariantPrice=document.getElementById('gta-variant-price');
-const gtaPrices={P1:2000,P2:2500,P3:5000};
+const gtaVariantOptions={
+ standard_p1:{label:'Standard P1',access:'P1',edition:'Standard',price:2700},
+ standard_p2:{label:'Standard P2',access:'P2',edition:'Standard',price:2500},
+ ultimate_p2:{label:'Ultimate P2',access:'P2',edition:'Ultimate',price:2600},
+ standard_p3:{label:'Standard P3',access:'P3',edition:'Standard',price:4700},
+ ultimate_p3:{label:'Ultimate P3',access:'P3',edition:'Ultimate',price:5800}
+};
 const gtaVariantContent={
  P1:'<p class="product-detail-lead"><strong>P1 — игра на вашем личном PSN-профиле в автономном режиме.</strong></p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Запускаете игру со своего профиля.<br>• Трофеи и сохранения остаются у вас.<br>• После активации можно играть без подключения к интернету.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">P1 подходит тем, кто хочет играть со своего аккаунта, но готов проходить игру полностью OFFLINE.</div>',
- P2:'<p class="product-detail-lead"><strong>P2 — игра через предоставленный PSN-аккаунт.</strong> Запуск и игровой процесс проходят на этом аккаунте.</p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Самая доступная цена из трёх вариантов.<br>• Не требуется активировать общий доступ к консоли.<br>• Не нужно использовать личный PSN-профиль для запуска.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">Трофеи и сохранения остаются на предоставленном аккаунте, а не на вашем личном профиле.</div>',
+ P2:'<p class="product-detail-lead"><strong>P2 — игра через предоставленный PSN-аккаунт.</strong> Запуск и игровой процесс проходят на этом аккаунте.</p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Не требуется активировать общий доступ к консоли.<br>• Не нужно использовать личный PSN-профиль для запуска.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">Трофеи и сохранения остаются на предоставленном аккаунте, а не на вашем личном профиле.</div>',
  P3:'<p class="product-detail-lead"><strong>P3 — игра на вашем личном PSN-профиле с доступом к интернету.</strong></p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Запускаете игру со своего профиля.<br>• Трофеи и сохранения остаются у вас.<br>• Можно играть онлайн, пользоваться сетевыми функциями и обновлять игру.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">Активация рассчитана на 6 месяцев. P3 подойдёт тем, кому важно играть со своего аккаунта без ограничения режимом OFFLINE.</div>',
- instruction:'<div class="detail-kicker">Инструкция по активации</div><div class="detail-note">Для выбранного варианта отдельно предоставляется полная пошаговая инструкция: как добавить выданный аккаунт на PS5, войти в него, выполнить необходимые настройки и активировать игру.</div>'
+ instruction:'<div class="detail-kicker">Инструкция по активации</div><div class="detail-note">Для выбранного варианта отдельно предоставляется полная пошаговая инструкция по добавлению аккаунта, настройке консоли и запуску игры. Отличия Standard и Ultimate уточняются при согласовании заказа.</div>'
 };
 function renderGtaVariant(){
- const v=gtaVariantSelect.value;
- gtaVariantPrice.textContent=gtaPrices[v].toLocaleString('ru-RU')+' ₽';
- document.getElementById('modal-content').innerHTML=gtaVariantContent[v];
+ const selected=gtaVariantOptions[gtaVariantSelect.value];
+ gtaVariantPrice.textContent=selected.price.toLocaleString('ru-RU')+' ₽';
+ document.getElementById('modal-content').innerHTML=gtaVariantContent[selected.access]+
+  '<div class="purchase-panel"><div class="detail-kicker">Выбранное издание</div><div class="purchase-regions">'+selected.edition+' · '+selected.access+'</div><div class="purchase-price"><span>Стоимость</span><strong>'+selected.price.toLocaleString('ru-RU')+' ₽</strong></div></div>';
 }
 gtaVariantSelect.addEventListener('change',renderGtaVariant);
 document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{
@@ -649,8 +656,8 @@ const modalOrderForm=document.getElementById('modal-order-form');
 function orderProductNote(){
  if(isGtaStandardOrder){const o=gtaStandardOptions[gtaStandardChoice];return 'Вариант покупки: '+o.label+'. Стоимость: '+o.price.toLocaleString('ru-RU')+' ₽. Регион: '+o.region+'.';}
  if(isGtaAccountsOrder){
-   const v=gtaVariantSelect.value;
-   return 'Товар: GTA VI, вариант '+v+', стоимость '+gtaPrices[v].toLocaleString('ru-RU')+' ₽.';
+   const v=gtaVariantOptions[gtaVariantSelect.value];
+   return 'Товар: GTA VI, вариант '+v.label+', стоимость '+v.price.toLocaleString('ru-RU')+' ₽.';
  }
  return document.getElementById('modal-order-product').value==='Grand Theft Auto VI P2'?'Товар: GTA VI — аккаунт P2 без активации, стоимость 2 500 ₽.':'';
 }
