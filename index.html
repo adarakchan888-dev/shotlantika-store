@@ -1083,17 +1083,86 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .home-main .home-feature .poster-gallery a{padding:3px}
 }
 
+
+/* FINAL HOME HERO FIX: keep GTA VI posters in a full-width row at the bottom of the banner */
+.home-feature{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-end!important;
+  gap:26px!important;
+  min-height:0!important;
+  padding:clamp(24px,4vw,42px)!important;
+  overflow:hidden!important;
+}
+.home-feature .feature-layout{
+  display:block!important;
+  width:100%!important;
+  flex:0 0 auto!important;
+}
+.home-feature .feature-copy{max-width:620px!important}
+.home-feature .poster-gallery{
+  display:grid!important;
+  width:100%!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+  margin:0!important;
+  flex:0 0 auto!important;
+}
+.home-feature .poster-gallery a{
+  min-width:0!important;
+  border:1px solid rgba(139,199,255,.28)!important;
+  border-radius:12px!important;
+  background:rgba(5,13,24,.76)!important;
+  overflow:hidden!important;
+}
+.home-feature .poster-gallery img{
+  display:block!important;
+  width:100%!important;
+  height:clamp(150px,22vw,260px)!important;
+  max-height:none!important;
+  aspect-ratio:3/4!important;
+  object-fit:contain!important;
+  background:transparent!important;
+}
+@media(max-width:700px){
+  .home-feature{gap:18px!important;padding:20px!important}
+  .home-feature .poster-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  .home-feature .poster-gallery img{height:clamp(112px,34vw,190px)!important;aspect-ratio:3/4!important}
+  .home-feature .poster-gallery a{border-radius:8px!important}
+}
+/* Keep the legal notice readable and visibly separated at the bottom of every page */
+.footer>.legal-notice{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:8px 0 0!important;
+  padding:18px 0 0!important;
+  border-top:1px solid rgba(77,163,255,.28)!important;
+  color:#aebfd2!important;
+  font-size:11px!important;
+  line-height:1.75!important;
+}
+.footer>.legal-notice strong{
+  display:block!important;
+  color:#dcecff!important;
+  margin:0 0 7px!important;
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&display=swap" rel="stylesheet"></head>
 <body>
-<header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html#catalog">Каталог</a><a href="about.html">О магазине</a><a href="contacts.html">Контакты</a></nav></header>
+<header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html#catalog">Каталог</a><a href="about.html">О магазине</a><a href="/shotlantika-store/contacts.html">Контакты</a></nav></header>
 <main class="wrap home-main">
 <section class="feature home-feature"><div class="feature-layout"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h1 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h1><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории.</p><a class="btn" href="catalog.html#catalog">ПЕРЕЙТИ В КАТАЛОГ ↗</a></div></div>
 <section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" target="_blank" rel="noopener"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" target="_blank" rel="noopener"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" target="_blank" rel="noopener"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section></section>
 
 <section class="faq" id="faq"><div class="eyebrow">HELP CENTER</div><h2>Частые вопросы</h2><details><summary>Как оформить заказ?</summary><p>Выберите игру или сборник в каталоге и откройте карточку товара. Если предусмотрены варианты покупки, сначала укажите подходящую платформу, регион или тип доступа — стоимость обновится автоматически. Затем заполните форму: имя и номер телефона обязательны, в комментарии можно оставить дополнительные вопросы. Для некоторых товаров доступны дополнительные опции, например создание аккаунта. Нажмите «Отправить заявку» — заказ поступит продавцу, который свяжется с вами в VK. Заявка не является оплатой: перед покупкой продавец подтвердит наличие, итоговую стоимость и условия получения товара.</p></details><details><summary>Как получить помощь после покупки?</summary><p>По вопросам запуска игры, активации или использования приобретённого товара обратитесь к продавцу через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">VK — раздел «Контакты»</a>. В сообщении укажите название товара, выбранный вариант доступа и опишите, что именно не получается. Если появилась ошибка, приложите её текст. Так продавцу будет проще разобраться в ситуации и подсказать дальнейшие действия. Для некоторых сборников также предусмотрены инструкция и поддержка после покупки.</p></details></section>
 </main>
-<footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><a class="vk" href="contacts.html">Контакты ↗</a><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются продавцом при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает продавца передать товар на указанных на сайте условиях.</p></footer>
+<footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><a class="vk" href="/shotlantika-store/contacts.html">Контакты ↗</a><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются продавцом при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает продавца передать товар на указанных на сайте условиях.</p></footer>
 </body></html>
