@@ -916,8 +916,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     white-space:nowrap;
   }
 }
+
+/* Neon blue typography for the GTA VI hero title */
+.feature .gta-logo{
+  font-family:"Orbitron","Arial",sans-serif!important;
+  font-size:clamp(30px,4.35vw,54px)!important;
+  font-weight:800!important;
+  line-height:1.18!important;
+  letter-spacing:.015em!important;
+  color:#eaf7ff!important;
+  -webkit-text-fill-color:#eaf7ff!important;
+  -webkit-text-stroke:.45px rgba(112,196,255,.7)!important;
+  text-shadow:0 0 2px #fff,0 0 8px rgba(89,190,255,.95),0 0 18px rgba(31,143,255,.75),0 0 34px rgba(31,105,255,.42)!important;
+  max-width:100%!important;
+}
+.feature .gta-logo span{
+  font-family:"Orbitron","Arial",sans-serif!important;
+  font-size:1em!important;
+  font-weight:800!important;
+  letter-spacing:.015em!important;
+  margin-left:3px!important;
+  padding:0!important;
+  background:linear-gradient(180deg,#f3fdff 0%,#a9eaff 35%,#55baff 68%,#2585ff 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:.65px #8bd5ff!important;
+  text-shadow:0 0 8px rgba(76,183,255,.95),0 0 20px rgba(35,137,255,.85),0 0 36px rgba(27,91,255,.55)!important;
+  filter:none!important;
+  transform:none!important;
+}
+@media(max-width:760px){
+  .feature .gta-logo{
+    font-size:clamp(25px,6.6vw,39px)!important;
+    line-height:1.22!important;
+    letter-spacing:0!important;
+  }
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="#catalog">Каталог</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a></nav></header>
