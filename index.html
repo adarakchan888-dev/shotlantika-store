@@ -606,7 +606,7 @@ document.querySelector('.close').addEventListener('click',()=>closeProductModal(
 const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
 const modalOrderForm=document.getElementById('modal-order-form');
 function orderProductNote(){
- if(isGtaStandard){const o=gtaStandardOptions[gtaStandardChoice];return 'Вариант покупки: '+o.label+'. Стоимость: '+o.price.toLocaleString('ru-RU')+' ₽. Регион: '+o.region+'.';}
+ if(isGtaStandardOrder){const o=gtaStandardOptions[gtaStandardChoice];return 'Вариант покупки: '+o.label+'. Стоимость: '+o.price.toLocaleString('ru-RU')+' ₽. Регион: '+o.region+'.';}
  if(isGtaAccountsOrder){
    const v=gtaVariantSelect.value;
    return 'Товар: GTA VI, вариант '+v+', стоимость '+gtaPrices[v].toLocaleString('ru-RU')+' ₽.';
@@ -623,8 +623,8 @@ modalOrderForm.addEventListener('submit',async e=>{
     product:data.get('product')==='Grand Theft Auto VI P2'?'Grand Theft Auto VI':data.get('product'),
     name:data.get('name'),
     phone:data.get('phone'),
-    platform:isGtaStandard?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':(isTwoPlayerBundleOrder?'PS4 / PS5':data.get('platform'))),
-    region:isGtaStandard?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isTwoPlayerBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
+    platform:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':(isTwoPlayerBundleOrder?'PS4 / PS5':data.get('platform'))),
+    region:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isTwoPlayerBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
     comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
   };
 
