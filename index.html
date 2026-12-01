@@ -411,6 +411,14 @@ html{overscroll-behavior-y:contain}
 #poster-lightbox img{display:block;max-width:min(94vw,1500px);max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 20px 70px #000b}
 #poster-lightbox-close{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));width:48px;height:48px;border:1px solid #ffffff55;border-radius:50%;background:#15161dcc;color:#fff;font-size:32px;line-height:1;cursor:pointer;z-index:1}
 @media(max-width:600px){#poster-lightbox{padding:12px}#poster-lightbox img{max-width:96vw;max-height:86vh}#poster-lightbox-close{top:max(12px,env(safe-area-inset-top));right:12px}}
+
+/* Keep all three promotional posters in one horizontal row on phones */
+@media(max-width:700px){
+ .poster-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 54px!important;align-items:stretch}
+ .poster-gallery a{min-width:0;border-radius:8px}
+ .poster-gallery img{width:100%;height:auto;max-height:none;aspect-ratio:3/4;object-fit:contain}
+}
+@media(max-width:380px){.poster-gallery{gap:5px!important}.poster-gallery a{border-radius:6px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
