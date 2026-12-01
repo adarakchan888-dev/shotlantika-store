@@ -316,6 +316,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 .racing-cover{aspect-ratio:auto;padding:0!important;background:#080b18!important;display:block!important}.racing-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.racing-cover:before,.racing-cover:after{content:none!important;display:none!important}
+
+#modal-cover{display:flex;justify-content:center;margin:0 0 18px}
+#modal-cover .modal-product-cover{width:min(190px,48%);height:auto;aspect-ratio:3/4;flex:none;border-radius:10px;overflow:hidden;padding:0}
+#modal-cover .modal-product-cover img{display:block;width:100%;height:100%;object-fit:cover}
+#modal-cover .modal-product-cover .gta-cover-logo{transform:scale(.72)}
+#modal-cover .modal-product-cover:before{max-width:100%}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -339,7 +345,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="faq" id="faq"><div class="eyebrow">HELP CENTER</div><h2>Частые вопросы</h2><details><summary>Как происходит покупка?</summary><p>Откройте карточку нужной игры, нажмите «Подробнее» и заполните форму заказа прямо в окне товара. После отправки заявки продавец свяжется с вами в VK. Среднее время ответа — 5–15 минут. Номер телефона используется только для связи и уточнения деталей заказа и не передаётся третьим лицам. До оплаты уточните все условия покупки.</p></details><details><summary>По вопросам технического характера после покупки</summary><p>Если после покупки возникли технические вопросы или сложности с запуском игры, напишите продавцу в VK через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">«Контакты»</a>. Укажите название приобретённого товара и подробно опишите проблему, чтобы продавец мог быстрее помочь.</p></details></section>
 </main>
 <footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><a class="vk" href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">Контакты ↗</a><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются продавцом при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает продавца передать товар на указанных на сайте условиях.</p></footer>
-<div class="modal" id="modal"><div class="modal-box"><button class="close" aria-label="Закрыть">×</button><div class="brand modal-brand"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></div><h2 id="modal-title"></h2><div id="modal-content"></div>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" aria-label="Закрыть">×</button><div class="brand modal-brand"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></div><div id="modal-cover" aria-hidden="true"></div><h2 id="modal-title"></h2><div id="modal-content"></div>
 <form id="modal-order-form" class="modal-order-form">
 <div class="detail-kicker">Оставить заявку</div>
 <input type="hidden" name="product" id="modal-order-product">
@@ -440,6 +446,11 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  isGtaAccountsOrder=isGtaVariants;
  isGtaStandardOrder=isGtaStandard;
  const card=b.closest('.product');
+ const modalCover=document.getElementById('modal-cover');
+ modalCover.innerHTML='';
+ const cover=card.querySelector('.cover').cloneNode(true);
+ cover.classList.add('modal-product-cover');
+ modalCover.appendChild(cover);
  document.getElementById('modal-title').textContent=title;
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
  platformSelect.closest('label').hidden=isGtaVariants||isGtaStandard;
