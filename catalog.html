@@ -1062,6 +1062,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 
+
+/* GTA VI: visible platform/region choices below the cover */
+#modal.gta-market-modal #modal-cover{display:flex;flex-direction:column;gap:18px}
+#modal.gta-market-modal #gta-market-options{width:100%;min-width:0}
+#modal.gta-market-modal .gta-market-option-list{display:grid;gap:9px}
+#modal.gta-market-modal .gta-market-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 12px;border:1px solid #315477;border-radius:9px;background:linear-gradient(120deg,#14263d,#0c192a);color:#dcecff;text-align:left;font:600 12px/1.45 Manrope,Arial,sans-serif;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+#modal.gta-market-modal .gta-market-option strong{font-size:12px;font-weight:700}
+#modal.gta-market-modal .gta-market-option span{flex:0 0 auto;color:#a8d5ff;font-size:13px;font-weight:800;white-space:nowrap}
+#modal.gta-market-modal .gta-market-option:hover{border-color:#69b8ff;background:#183352}
+#modal.gta-market-modal .gta-market-option.active{border-color:#68b7ff;background:linear-gradient(120deg,#174675,#102b49);box-shadow:0 0 0 2px #4da3ff25,inset 0 0 18px #168cff18}
+#modal.gta-market-modal .gta-market-regions{padding:13px 14px;border:1px solid #29415e;border-radius:9px;background:#0d1929;color:#b9cce0;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+#modal.gta-market-modal .gta-market-regions .detail-kicker{margin:0 0 7px}
+#modal.gta-market-modal .gta-market-price{margin:0 0 18px;background:linear-gradient(110deg,#12365b,#102238);border-color:#3479b4}
+#modal.gta-market-modal .gta-market-price>div{display:grid;gap:7px}
+#modal.gta-market-modal .gta-market-price strong{display:block;font-size:clamp(28px,3.5vw,38px);color:#8bcaff}
+#modal.gta-market-modal .gta-market-description{margin:0 0 16px;font-size:15px;line-height:1.8;color:#d5e4f4}
+@media(max-width:680px){#modal.gta-market-modal #modal-cover{max-width:100%;margin:0 auto 20px}#modal.gta-market-modal #gta-market-options{max-width:100%}#modal.gta-market-modal .gta-market-option{padding:12px 13px}}
+
 /* GTA VI marketplace-style product detail inside the catalogue */
 #modal.gta-market-modal{padding:18px;align-items:center}
 #modal.gta-market-modal .modal-box{width:min(1040px,100%);padding:26px 30px;display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);grid-template-areas:"brand brand" "cover title" "cover content" "cover form";column-gap:34px;align-content:start}
@@ -1221,22 +1239,34 @@ const gtaStandardOptions={
 let gtaStandardChoice='ps5_other';
 function renderGtaStandard(){
  const o=gtaStandardOptions[gtaStandardChoice];
+ const cover=document.getElementById('modal-cover');
+ let options=document.getElementById('gta-market-options');
+ if(!options){
+   options=document.createElement('div');
+   options.id='gta-market-options';
+   cover.appendChild(options);
+ }
+ options.innerHTML=
+  '<div class="detail-kicker">1. Вариант покупки</div>'+
+  '<div class="gta-market-option-list">'+
+   Object.entries(gtaStandardOptions).map(([k,v])=>
+    '<button type="button" class="gta-market-option'+(k===gtaStandardChoice?' active':'')+'" data-choice="'+k+'" aria-pressed="'+(k===gtaStandardChoice?'true':'false')+'">'+
+     '<strong>'+v.label+'</strong><span>'+v.price.toLocaleString('ru-RU')+' ₽</span>'+
+    '</button>'
+   ).join('')+
+  '</div>'+
+  '<div class="gta-market-regions"><div class="detail-kicker">Доступные регионы</div>'+o.region+'</div>';
  document.getElementById('modal-content').innerHTML=
-  '<p class="product-detail-lead">Стандартное издание GTA VI (Standard Edition). Выберите платформу и регион аккаунта.</p>'+
-  '<div class="purchase-panel">'+
-   '<div class="detail-kicker">1. Вариант покупки</div>'+
-   '<label class="gta-standard-select-label"><span>Платформа и регион</span><select id="gta-standard-select">'+Object.entries(gtaStandardOptions).map(([k,v])=>'<option value="'+k+'">'+v.label+' · '+v.price.toLocaleString('ru-RU')+' ₽</option>').join('')+'</select></label>'+
-   '<div class="purchase-price"><span>Стоимость выбранного варианта</span><strong>'+o.price.toLocaleString('ru-RU')+' ₽</strong></div>'+
-   '<div class="detail-kicker">2. Доступные регионы</div>'+
-   '<div class="purchase-regions">'+o.region+'</div>'+
-  '</div>';
- const select=document.getElementById('gta-standard-select');
- select.value=gtaStandardChoice;
- select.addEventListener('change',()=>{
-  gtaStandardChoice=select.value;
-  renderGtaStandard();
-  platformSelect.value=gtaStandardOptions[gtaStandardChoice].platform;
-  updatePlatformFields();
+  '<div class="gta-market-price"><div><span>Стоимость выбранного варианта</span><strong>'+o.price.toLocaleString('ru-RU')+' ₽</strong></div></div>'+
+  '<div class="gta-market-description"><strong>Стандартное издание GTA VI (Standard Edition).</strong> Выберите подходящую платформу и регион в блоке под обложкой. После выбора здесь отобразится стоимость выбранного варианта.</div>'+
+  '<div class="detail-note">Перед отправкой заявки проверьте выбранную платформу и регион. Итоговые условия и наличие продавец подтвердит при согласовании заказа.</div>';
+ options.querySelectorAll('.gta-market-option').forEach(button=>{
+  button.addEventListener('click',()=>{
+   gtaStandardChoice=button.dataset.choice;
+   renderGtaStandard();
+   platformSelect.value=gtaStandardOptions[gtaStandardChoice].platform;
+   updatePlatformFields();
+  });
  });
 }
 const regionWrap=document.getElementById('modal-region-wrap');
