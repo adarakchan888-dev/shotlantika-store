@@ -1357,7 +1357,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <form id="modal-order-form" class="modal-order-form">
 <div class="detail-kicker">Оставить заявку</div>
 <input type="hidden" name="product" id="modal-order-product">
-<div id="gta-variant-fields" hidden><label>Выберите вариант<select name="variant" id="gta-variant"><option value="standard_p1">P1 — 2 700 ₽</option><option value="standard_p2">P2 — 2 500 ₽</option><option value="standard_p3">P3 — 4 700 ₽</option></select></label><button type="button" class="gta-access-help-toggle" id="gta-access-help-toggle" aria-expanded="false" aria-controls="gta-access-help">Чем отличаются P1, P2 и P3?</button><div class="gta-access-help" id="gta-access-help" hidden><div class="gta-access-help-item"><strong>P1 — игра со своего профиля, OFFLINE</strong><p>Запускаете GTA VI на личном PSN-профиле. Трофеи и сохранения остаются у вас. После активации играть можно без подключения к интернету.</p></div><div class="gta-access-help-item"><strong>P2 — игра через предоставленный аккаунт</strong><p>Запуск и игровой процесс проходят на выданном PSN-аккаунте. Не требуется активировать общий доступ к консоли. Трофеи и сохранения остаются на этом аккаунте, а не на вашем личном профиле.</p></div><div class="gta-access-help-item"><strong>P3 — игра со своего профиля, ONLINE</strong><p>Запускаете игру на личном PSN-профиле, можете пользоваться сетевыми функциями и обновлять игру. Активация рассчитана на 6 месяцев.</p></div><p class="gta-access-help-foot">Выберите способ доступа с учётом того, где будут храниться трофеи и сохранения и нужен ли вам интернет. Standard и Ultimate — варианты издания игры; P1, P2 и P3 — способы доступа.</p></div><div class="gta-total">Стоимость: <strong id="gta-variant-price">2 700 ₽</strong></div></div>
+<div id="gta-variant-fields" hidden><label>Выбранный вариант<select name="variant" id="gta-variant"><option value="standard_p1">Standard · P1 — 2 700 ₽</option><option value="standard_p2">Standard · P2 — 2 500 ₽</option><option value="standard_p3">Standard · P3 — 4 700 ₽</option><option value="ultimate_p2">Ultimate · P2 — 2 600 ₽</option><option value="ultimate_p3">Ultimate · P3 — 5 800 ₽</option></select></label><div class="gta-total">Стоимость: <strong id="gta-variant-price">2 700 ₽</strong></div></div>
 <label>Ваше имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
 <label>Номер телефона<input name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" required maxlength="25"></label>
 <p class="modal-order-hint">Номер телефона не передаётся третьим лицам. Он нужен только продавцу для связи с вами и уточнения деталей заказа.</p>
@@ -1515,20 +1515,24 @@ const gtaVariantPrice=document.getElementById('gta-variant-price');
 const gtaVariantOptions={
  standard_p1:{label:'P1',access:'P1',edition:'Standard',price:2700},
  standard_p2:{label:'P2',access:'P2',edition:'Standard',price:2500},
- standard_p3:{label:'P3',access:'P3',edition:'Standard',price:4700}
+ standard_p3:{label:'P3',access:'P3',edition:'Standard',price:4700},
+ ultimate_p2:{label:'P2',access:'P2',edition:'Ultimate',price:2600},
+ ultimate_p3:{label:'P3',access:'P3',edition:'Ultimate',price:5800}
 };
+let gtaSelectedEdition='Standard';
 const gtaVariantContent={
- P1:'<p class="product-detail-lead"><strong>Стандартное издание GTA VI (Standard Edition).</strong> P1 — игра на вашем личном PSN-профиле в автономном режиме.</p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Запускаете игру со своего профиля.<br>• Трофеи и сохранения остаются у вас.<br>• После активации можно играть без подключения к интернету.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">P1 подходит тем, кто хочет играть со своего аккаунта, но готов проходить игру полностью OFFLINE.</div>',
- P2:'<p class="product-detail-lead"><strong>P2 — игра через предоставленный PSN-аккаунт.</strong> Запуск и игровой процесс проходят на этом аккаунте.</p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Не требуется активировать общий доступ к консоли.<br>• Не нужно использовать личный PSN-профиль для запуска.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">Трофеи и сохранения остаются на предоставленном аккаунте, а не на вашем личном профиле.</div>',
- P3:'<p class="product-detail-lead"><strong>P3 — игра на вашем личном PSN-профиле с доступом к интернету.</strong></p><div class="detail-kicker">Преимущества</div><div class="detail-note">• Запускаете игру со своего профиля.<br>• Трофеи и сохранения остаются у вас.<br>• Можно играть онлайн, пользоваться сетевыми функциями и обновлять игру.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">Активация рассчитана на 6 месяцев. P3 подойдёт тем, кому важно играть со своего аккаунта без ограничения режимом OFFLINE.</div>',
- instruction:'<div class="detail-kicker">Инструкция по активации</div><div class="detail-note">Для выбранного варианта отдельно предоставляется полная пошаговая инструкция по добавлению аккаунта, настройке консоли и запуску игры. Отличия Standard и Ultimate уточняются при согласовании заказа.</div>'
+ P1:'<p class="product-detail-lead"><strong>P1 — игра на вашем личном PSN-профиле в автономном режиме.</strong></p><div class="detail-kicker">Как это работает</div><div class="detail-note">• Запускаете GTA VI со своего профиля.<br>• Трофеи и сохранения остаются на вашем личном профиле.<br>• Для активации используется предоставленный PSN-аккаунт и включается общий доступ к консоли.<br>• После активации интернет для игры не требуется.</div><div class="detail-kicker">Важное ограничение</div><div class="detail-note">P1 работает только OFFLINE. Не подключайте консоль к интернету и не меняйте настройки активации: это может привести к потере доступа. В таком случае возврат не предусмотрен.</div>',
+ P2:'<p class="product-detail-lead"><strong>P2 — игра через предоставленный PSN-аккаунт.</strong> Запуск и игровой процесс проходят непосредственно на выданном аккаунте.</p><div class="detail-kicker">Как это работает</div><div class="detail-note">• Не требуется активировать общий доступ к консоли.<br>• Не нужно использовать личный PSN-профиль для запуска игры.<br>• Трофеи и сохранения остаются на предоставленном аккаунте, а не на вашем личном профиле.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">Вы играете именно на выданном аккаунте. Если важно сохранять трофеи и прогресс на личном профиле, рассмотрите P1 или P3.</div>',
+ P3:'<p class="product-detail-lead"><strong>P3 — игра на вашем личном PSN-профиле с доступом к интернету.</strong></p><div class="detail-kicker">Как это работает</div><div class="detail-note">• Запускаете игру со своего профиля.<br>• Трофеи и сохранения остаются у вас.<br>• Можно играть онлайн, пользоваться сетевыми функциями и обновлять игру.</div><div class="detail-kicker">Главное отличие</div><div class="detail-note">Активация рассчитана на 6 месяцев. P3 подойдёт тем, кому важно играть со своего аккаунта без ограничения режимом OFFLINE.</div>'
 };
 function renderGtaVariant(){
  const selected=gtaVariantOptions[gtaVariantSelect.value];
  gtaVariantPrice.textContent=selected.price.toLocaleString('ru-RU')+' ₽';
  document.getElementById('modal-content').innerHTML=
-  '<div class="gta-market-price"><div><span>Стоимость выбранного варианта</span><strong>'+selected.price.toLocaleString('ru-RU')+' ₽</strong></div></div>'+
-  gtaVariantContent[selected.access]+gtaVariantContent.instruction;
+  '<div class="gta-market-price"><div><span>'+selected.edition+' Edition · '+selected.access+'</span><strong>'+selected.price.toLocaleString('ru-RU')+' ₽</strong></div></div>'+
+  gtaVariantContent[selected.access]+
+  '<div class="detail-kicker">Об издании</div><div class="detail-note">'+(selected.edition==='Ultimate'?'Ultimate Edition — выбранное расширенное издание GTA VI.':'Standard Edition — стандартное издание GTA VI.')+' Способ доступа P1, P2 или P3 определяет, как запускается игра и где хранятся трофеи и сохранения.</div>'+
+  '<div class="detail-kicker">Инструкция по активации</div><div class="detail-note">Для выбранного варианта предоставляется пошаговая инструкция по добавлению аккаунта, настройке консоли и запуску игры.</div>';
 }
 function renderGtaAccounts(){
  const cover=document.getElementById('modal-cover');
@@ -1539,25 +1543,43 @@ function renderGtaAccounts(){
   cover.appendChild(options);
  }
  const selected=gtaVariantOptions[gtaVariantSelect.value];
+ const editions=['Standard','Ultimate'];
+ const available=Object.entries(gtaVariantOptions).filter(([,value])=>value.edition===gtaSelectedEdition);
  options.innerHTML=
-  '<div class="detail-kicker">1. Выберите способ доступа</div>'+
+  '<div class="detail-kicker">1. Выберите издание</div>'+
+  '<div class="gta-market-option-list gta-edition-list">'+
+   editions.map(edition=>'<button type="button" class="gta-market-option gta-edition-option'+(edition===gtaSelectedEdition?' active':'')+'" data-edition="'+edition+'" aria-pressed="'+(edition===gtaSelectedEdition?'true':'false')+'"><strong>'+edition+' Edition</strong><span>'+(edition==='Standard'?'3 варианта':'2 варианта')+'</span></button>').join('')+
+  '</div>'+
+  '<div class="detail-kicker">2. Выберите способ доступа</div>'+
   '<div class="gta-market-option-list">'+
-   Object.entries(gtaVariantOptions).map(([key,value])=>
+   available.map(([key,value])=>
     '<button type="button" class="gta-market-option'+(key===gtaVariantSelect.value?' active':'')+'" data-variant="'+key+'" aria-pressed="'+(key===gtaVariantSelect.value?'true':'false')+'">'+
-     '<strong>Аккаунт · '+value.label+'</strong><span>от '+value.price.toLocaleString('ru-RU')+' ₽</span>'+
+     '<strong>Аккаунт · '+value.label+'</strong><span>'+value.price.toLocaleString('ru-RU')+' ₽</span>'+
     '</button>'
    ).join('')+
   '</div>'+
-  '<div class="gta-market-regions"><div class="detail-kicker">Обратите внимание</div>Во всех вариантах доступно стандартное издание GTA VI (Standard Edition). У каждого способа доступа свои условия и ограничения.</div>';
+  '<div class="gta-market-regions"><div class="detail-kicker">Важно</div>Издание Standard или Ultimate выбирается отдельно от способа доступа. P1, P2 и P3 отличаются способом запуска игры, возможностью играть онлайн и тем, где сохраняются трофеи и прогресс.</div>';
  renderGtaVariant();
- options.querySelectorAll('.gta-market-option').forEach(button=>{
+ options.querySelectorAll('[data-edition]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   gtaSelectedEdition=button.dataset.edition;
+   if(!available.some(([key])=>key===gtaVariantSelect.value)){
+    gtaVariantSelect.value=gtaSelectedEdition==='Standard'?'standard_p1':'ultimate_p2';
+   }
+   renderGtaAccounts();
+  });
+ });
+ options.querySelectorAll('[data-variant]').forEach(button=>{
   button.addEventListener('click',()=>{
    gtaVariantSelect.value=button.dataset.variant;
    renderGtaAccounts();
   });
  });
 }
-gtaVariantSelect.addEventListener('change',renderGtaAccounts);
+gtaVariantSelect.addEventListener('change',()=>{
+ gtaSelectedEdition=gtaVariantOptions[gtaVariantSelect.value].edition;
+ renderGtaAccounts();
+});
 const gtaAccessHelpToggle=document.getElementById('gta-access-help-toggle');
 const gtaAccessHelp=document.getElementById('gta-access-help');
 gtaAccessHelpToggle.addEventListener('click',()=>{
@@ -1599,7 +1621,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  accountServiceWrap.hidden=!isGtaStandard;
  gtaVariantFields.hidden=true;
  gtaVariantSelect.required=false;
- if(isGtaVariants){gtaVariantSelect.value='standard_p1';renderGtaAccounts();}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else{
+ if(isGtaVariants){gtaSelectedEdition='Standard';gtaVariantSelect.value='standard_p1';renderGtaAccounts();}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else{
    if(title==='GTA VI — аккаунт P2 без активации'){
      document.getElementById('modal-content').innerHTML='<p class="product-detail-lead">P2-доступ к Grand Theft Auto VI на PlayStation 5. Игра запускается с предоставленного аккаунта.</p><div class="detail-note">Используйте выданный аккаунт для запуска. После запуска отключите интернет и продолжайте играть автономно. Сохранения и трофеи остаются на предоставленном аккаунте.</div>';
    }else if(title==='Игровой сборник — 11 файтинговых игр'){
@@ -1653,7 +1675,7 @@ function orderProductNote(){
  if(isGtaStandardOrder){const o=gtaStandardOptions[gtaStandardChoice];return 'Вариант покупки: '+o.label+'. Стоимость: '+o.price.toLocaleString('ru-RU')+' ₽. Регион: '+o.region+'.';}
  if(isGtaAccountsOrder){
    const v=gtaVariantOptions[gtaVariantSelect.value];
-   return 'Товар: GTA VI, вариант '+v.label+', стоимость '+v.price.toLocaleString('ru-RU')+' ₽.';
+   return 'Товар: GTA VI, издание '+v.edition+' Edition, способ доступа '+v.access+', стоимость '+v.price.toLocaleString('ru-RU')+' ₽.';
  }
  return document.getElementById('modal-order-product').value==='Grand Theft Auto VI P2'?'Товар: GTA VI — аккаунт P2 без активации, стоимость 2 500 ₽.':'';
 }
@@ -1669,7 +1691,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     phone:data.get('phone'),
     platform:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':((isTwoPlayerBundleOrder||isFightingBundleOrder)?'PS4 / PS5':data.get('platform'))),
     region:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isTwoPlayerBundleOrder||isFightingBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
-    comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
+    comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+gtaVariantOptions[data.get('variant')].edition+' Edition, '+gtaVariantOptions[data.get('variant')].access+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
   };
 
   button.disabled=true;
