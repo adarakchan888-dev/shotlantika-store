@@ -632,11 +632,14 @@ modalOrderForm.addEventListener('submit',async e=>{
   button.textContent='ОТПРАВЛЯЕМ...';
   hint.textContent='Отправляем заказ. Не закрывай окно.';
 
+  const controller=new AbortController();
+  const requestTimeout=setTimeout(()=>controller.abort(),20000);
   try{
     const response=await fetch(ORDER_API_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(order)
+      body:JSON.stringify(order),
+      signal:controller.signal
     });
     const result=await response.json().catch(()=>({}));
     if(!response.ok||!result.success){
@@ -647,9 +650,14 @@ modalOrderForm.addEventListener('submit',async e=>{
     closeProductModal();
     document.getElementById('success-modal').classList.add('open');
   }catch(error){
-    hint.textContent='Ошибка отправки: '+error.message+' Свяжись с продавцом через VK.';
+    if(error.name==='AbortError'){
+      hint.textContent='Сервер не ответил за 20 секунд. Проверь VK: заявка могла уже поступить. Если её нет, попробуй отправить ещё раз или напиши продавцу напрямую.';
+    }else{
+      hint.textContent='Не удалось отправить заявку: '+error.message+' Проверь соединение и попробуй ещё раз.';
+    }
   }finally{
-    if(button.textContent!=='ОТПРАВЛЕНО ✓') button.textContent='ОТПРАВИТЬ ЗАЯВКУ ↗';
+    clearTimeout(requestTimeout);
+    button.textContent='ОТПРАВИТЬ ЗАЯВКУ ↗';
     button.disabled=false;
   }
 });
