@@ -645,8 +645,8 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
      const content=document.getElementById('modal-content');content.innerHTML='<p class="product-detail-lead"></p>';content.querySelector('p').textContent=b.dataset.desc;
    }
  }
- updatePlatformFields();
  openProductModal();
+ try{updatePlatformFields();}catch(error){console.error('Ошибка обновления полей заказа:',error);}
 }));
 /* Open product details when any non-control area of its card is clicked */
 document.querySelectorAll('.product').forEach(card=>{
