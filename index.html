@@ -242,7 +242,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     phone:data.get('phone'),
     platform:data.get('platform'),
     region:platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'),
-    comment:[orderProductNote(),data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
+    comment:[orderProductNote(),document.getElementById('modal-order-product').value==='Grand Theft Auto VI'&&data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
   };
 
   button.disabled=true;
