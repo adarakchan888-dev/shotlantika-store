@@ -407,7 +407,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="detail-kicker">Оставить заявку</div>
 <input type="hidden" name="product" id="modal-order-product">
 <div id="gta-variant-fields" hidden><label>Вариант доступа<select name="variant" id="gta-variant" required><option value="P1">P1 — 2 000 ₽</option><option value="P2">P2 — 2 500 ₽</option><option value="P3">P3 — 5 000 ₽</option></select></label><div class="gta-total">Итого: <strong id="gta-variant-price">2 000 ₽</strong></div></div>
-<label>Твоё имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
+<label>Ваше имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
 <label>Номер телефона<input name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" required maxlength="25"></label>
 <p class="modal-order-hint">Номер телефона не передаётся третьим лицам. Он нужен только продавцу для связи с вами и уточнения деталей заказа.</p>
 <label>Платформа<select name="platform" id="modal-order-platform" required><option value="">Выбери платформу</option></select></label>
@@ -425,6 +425,7 @@ function filter(){let q=search.value.toLowerCase().trim(),p=platform.value,n=0;c
 search.addEventListener('input',filter);platform.addEventListener('change',filter);
 const modal=document.getElementById('modal');
 let isGtaAccountsOrder=false;
+let isTwoPlayerBundleOrder=false;
 let isGtaStandardOrder=false;
 const gtaStandardOptions={
  ps5_other:{
@@ -469,9 +470,9 @@ function updatePlatformFields(){
   const product=document.getElementById('modal-order-product').value;
   const isP2=product==='Grand Theft Auto VI P2';
   const isGtaVariants=isGtaAccountsOrder;
-  regionWrap.hidden=isGtaVariants||isGtaStandardOrder||isXbox||isP2;
-  regionInput.disabled=isGtaVariants||isGtaStandardOrder||isXbox||isP2;
-  regionInput.required=!isGtaVariants&&!isGtaStandardOrder&&!isXbox&&!isP2&&platformSelect.value==='PS5';
+  regionWrap.hidden=isTwoPlayerBundleOrder||isGtaVariants||isGtaStandardOrder||isXbox||isP2;
+  regionInput.disabled=isTwoPlayerBundleOrder||isGtaVariants||isGtaStandardOrder||isXbox||isP2;
+  regionInput.required=!isTwoPlayerBundleOrder&&!isGtaVariants&&!isGtaStandardOrder&&!isXbox&&!isP2&&platformSelect.value==='PS5';
   xboxConfirmWrap.hidden=isGtaVariants||!isXbox;
   xboxConfirm.disabled=isGtaVariants||!isXbox;
   xboxConfirm.required=!isGtaVariants&&isXbox;
@@ -500,6 +501,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  const title=b.dataset.title;
  const isGtaVariants=title==='GTA VI — аккаунты';
  const isGtaStandard=title==='Grand Theft Auto VI';
+ isTwoPlayerBundleOrder=title==='Сборник игр на двоих';
  isGtaAccountsOrder=isGtaVariants;
  isGtaStandardOrder=isGtaStandard;
  const card=b.closest('.product');
@@ -510,8 +512,9 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  modalCover.appendChild(cover);
  document.getElementById('modal-title').textContent=title;
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
- platformSelect.closest('label').hidden=isGtaVariants||isGtaStandard;
- document.getElementById('modal-region-wrap').hidden=isGtaVariants;
+ platformSelect.closest('label').hidden=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder;
+ platformSelect.required=!isTwoPlayerBundleOrder&&!isGtaVariants&&!isGtaStandard;
+ document.getElementById('modal-region-wrap').hidden=isGtaVariants||isTwoPlayerBundleOrder;
  document.getElementById('modal-xbox-confirm-wrap').hidden=isGtaVariants;
  platformSelect.innerHTML='<option value="">Выбери платформу</option>';
  card.dataset.platform.split(' ').forEach(p=>{const option=document.createElement('option');option.value=p==='Xbox'?'Xbox Series X|S':p;option.textContent=option.value;platformSelect.appendChild(option)});
@@ -576,8 +579,8 @@ modalOrderForm.addEventListener('submit',async e=>{
     product:data.get('product')==='Grand Theft Auto VI P2'?'Grand Theft Auto VI':data.get('product'),
     name:data.get('name'),
     phone:data.get('phone'),
-    platform:isGtaStandard?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':data.get('platform')),
-    region:isGtaStandard?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
+    platform:isGtaStandard?gtaStandardOptions[gtaStandardChoice].platform:(isGtaAccountsOrder?'PS5':(isTwoPlayerBundleOrder?'PS4 / PS5':data.get('platform'))),
+    region:isGtaStandard?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isTwoPlayerBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
     comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+data.get('variant')+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
   };
 
