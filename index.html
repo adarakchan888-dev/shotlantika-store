@@ -1152,6 +1152,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   margin:0 0 7px!important;
 }
 
+
+/* In-page poster viewer */
+.poster-lightbox{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(3,7,13,.94);backdrop-filter:blur(8px)}
+.poster-lightbox.is-open{display:flex}
+.poster-lightbox img{display:block;max-width:min(100%,1100px);max-height:calc(100vh - 64px);width:auto;height:auto;object-fit:contain;box-shadow:0 20px 80px #000b;border-radius:8px}
+.poster-lightbox-close{position:absolute;top:18px;right:22px;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(10,18,30,.8);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.poster-lightbox-close:hover{background:#2469a8;border-color:#8bc7ff}
+.poster-gallery a{cursor:zoom-in}
+.poster-gallery a:hover img{filter:brightness(1.08)}
+/* Comfortable separation between hero posters, help center and legal footer */
+.home-main>.faq{margin:clamp(42px,6vw,76px) 0 clamp(42px,6vw,64px);padding:clamp(22px,3vw,34px);border:1px solid rgba(77,163,255,.2);border-radius:14px;background:linear-gradient(145deg,rgba(15,27,43,.78),rgba(8,12,19,.9))}
+.home-main>.faq h2{margin:8px 0 22px}
+.home-main>.faq details{padding:20px 2px}
+.home-main>.faq details:last-child{border-bottom:1px solid var(--line)}
+.home-main+.footer{margin-top:0;padding-top:30px;gap:18px}
+.home-main+.footer>span,.home-main+.footer>.vk{align-self:center}
+.home-main+.footer>.legal-notice{margin-top:10px!important;padding-top:20px!important}
+@media(max-width:700px){
+ .poster-lightbox{padding:14px}
+ .poster-lightbox img{max-width:100%;max-height:calc(100vh - 90px)}
+ .poster-lightbox-close{top:12px;right:12px;width:42px;height:42px}
+ .home-main>.faq{padding:20px 16px}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1160,9 +1184,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html#catalog">Каталог</a><a href="about.html">О магазине</a><a href="/shotlantika-store/contacts.html">Контакты</a></nav></header>
 <main class="wrap home-main">
 <section class="feature home-feature"><div class="feature-layout"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h1 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h1><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории.</p><a class="btn" href="catalog.html#catalog">ПЕРЕЙТИ В КАТАЛОГ ↗</a></div></div>
-<section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" target="_blank" rel="noopener"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" target="_blank" rel="noopener"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" target="_blank" rel="noopener"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section></section>
+<section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" class="poster-open" data-poster="gta6-poster-1.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" class="poster-open" data-poster="gta6-poster-2.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" class="poster-open" data-poster="gta6-poster-3.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section></section>
 
 <section class="faq" id="faq"><div class="eyebrow">HELP CENTER</div><h2>Частые вопросы</h2><details><summary>Как оформить заказ?</summary><p>Выберите игру или сборник в каталоге и откройте карточку товара. Если предусмотрены варианты покупки, сначала укажите подходящую платформу, регион или тип доступа — стоимость обновится автоматически. Затем заполните форму: имя и номер телефона обязательны, в комментарии можно оставить дополнительные вопросы. Для некоторых товаров доступны дополнительные опции, например создание аккаунта. Нажмите «Отправить заявку» — заказ поступит продавцу, который свяжется с вами в VK. Заявка не является оплатой: перед покупкой продавец подтвердит наличие, итоговую стоимость и условия получения товара.</p></details><details><summary>Как получить помощь после покупки?</summary><p>По вопросам запуска игры, активации или использования приобретённого товара обратитесь к продавцу через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">VK — раздел «Контакты»</a>. В сообщении укажите название товара, выбранный вариант доступа и опишите, что именно не получается. Если появилась ошибка, приложите её текст. Так продавцу будет проще разобраться в ситуации и подсказать дальнейшие действия. Для некоторых сборников также предусмотрены инструкция и поддержка после покупки.</p></details></section>
 </main>
 <footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><a class="vk" href="/shotlantika-store/contacts.html">Контакты ↗</a><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются продавцом при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает продавца передать товар на указанных на сайте условиях.</p></footer>
+
+<div class="poster-lightbox" id="posterLightbox" role="dialog" aria-modal="true" aria-label="Просмотр рекламного постера" aria-hidden="true">
+  <button class="poster-lightbox-close" type="button" aria-label="Закрыть просмотр">&times;</button>
+  <img src="" alt="Постер GTA VI">
+</div>
+<script>
+(function(){
+  const viewer=document.getElementById('posterLightbox');
+  if(!viewer) return;
+  const image=viewer.querySelector('img');
+  const closeButton=viewer.querySelector('.poster-lightbox-close');
+  let previousFocus=null;
+  function closeViewer(){
+    viewer.classList.remove('is-open');
+    viewer.setAttribute('aria-hidden','true');
+    image.src='';
+    document.body.style.overflow='';
+    if(previousFocus && typeof previousFocus.focus==='function') previousFocus.focus();
+  }
+  document.querySelectorAll('.poster-open').forEach(function(link){
+    link.addEventListener('click',function(event){
+      event.preventDefault();
+      previousFocus=link;
+      image.src=link.dataset.poster;
+      image.alt=link.querySelector('img')?.alt || 'Постер GTA VI';
+      viewer.classList.add('is-open');
+      viewer.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+      closeButton.focus();
+    });
+  });
+  closeButton.addEventListener('click',closeViewer);
+  viewer.addEventListener('click',function(event){
+    if(event.target===viewer) closeViewer();
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape' && viewer.classList.contains('is-open')) closeViewer();
+  });
+})();
+</script>
+
 </body></html>
