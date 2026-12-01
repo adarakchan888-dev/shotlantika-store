@@ -992,6 +992,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 
+
+/* Mobile performance: use the lightweight GTA image instead of the 2.45 MB hero background */
+@media(max-width:760px){
+  .feature{
+    background:
+      linear-gradient(90deg,rgba(5,10,20,.94) 0%,rgba(5,10,20,.78) 58%,rgba(5,10,20,.48) 100%),
+      url("gta6-my-image.jpg") center 35%/cover no-repeat!important;
+  }
+}
+
 /* Mobile performance: avoid downloading the decorative full-page texture */
 @media(max-width:760px){
   body{
@@ -1037,7 +1047,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <main class="wrap">
 
 <section class="feature"><div class="feature-layout"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h2 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h2><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории. Хочешь быть ближе к релизу? Загляни в каталог SHOTLANTIKA.</p></div><aside class="feature-offers"><div class="feature-offers-kicker">В SHOTLANTIKA МОЖНО ПРИОБРЕСТИ</div><a class="feature-offer" href="#gta-vi-product"><span><strong>Ключи GTA VI</strong><small>Ключи для активации игры</small></span></a><a class="feature-offer" href="#gta-vi-accounts"><span><strong>Готовые аккаунты</strong><small>Выберите подходящий вариант доступа</small></span></a><div class="feature-offers-foot">Выберите удобный способ покупки</div></aside></div></section>
-<section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" target="_blank" rel="noopener"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy"></a><a href="gta6-poster-2.jpg" target="_blank" rel="noopener"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy"></a><a href="gta6-poster-3.jpg" target="_blank" rel="noopener"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy"></a></section>
+<section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" target="_blank" rel="noopener"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" target="_blank" rel="noopener"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" target="_blank" rel="noopener"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section>
 <div id="poster-lightbox" aria-hidden="true"><button id="poster-lightbox-close" type="button" aria-label="Закрыть">×</button><img id="poster-lightbox-image" src="" alt=""></div>
 
 
