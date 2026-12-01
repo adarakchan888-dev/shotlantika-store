@@ -1038,6 +1038,99 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .gta-access-help-item strong{display:block;color:#8ec8ff;font-size:13px;line-height:1.5}
 .gta-access-help-item p,.gta-access-help-foot{margin:5px 0 0;color:#c1d0e0;font-size:13px;line-height:1.65}
 .gta-access-help-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(117,166,214,.18);color:#9fb4ca}
+
+/* ABOUT PAGE — editorial information blocks */
+.about.about-redesign{
+  margin:68px 0 70px!important;
+  padding:clamp(24px,4.5vw,52px)!important;
+  border:1px solid rgba(91,166,245,.34)!important;
+  border-radius:22px!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(48,139,231,.18),transparent 48%),
+    linear-gradient(145deg,rgba(16,32,52,.97),rgba(7,15,27,.98))!important;
+  box-shadow:inset 0 1px 0 rgba(220,239,255,.07),0 22px 65px #0007,0 0 35px #168cff12!important;
+}
+.about-redesign>.eyebrow{text-align:center!important;color:#82c3ff!important;letter-spacing:5px!important}
+.about-redesign h2{
+  margin:16px auto 16px!important;
+  text-align:center!important;
+  white-space:normal!important;
+  font-size:clamp(42px,8vw,88px)!important;
+  letter-spacing:clamp(2px,.65vw,8px)!important;
+}
+.about-redesign .about-intro{
+  max-width:700px!important;
+  margin:0 auto 34px!important;
+  text-align:center!important;
+  color:#e4f2ff!important;
+  font-size:clamp(16px,2.2vw,21px)!important;
+  font-weight:700!important;
+  line-height:1.55!important;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.about-card{
+  min-width:0;
+  padding:24px;
+  border:1px solid rgba(104,166,226,.22);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(24,46,71,.88),rgba(12,25,42,.92));
+  box-shadow:inset 0 1px 0 rgba(220,239,255,.035);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.about-card:hover{transform:translateY(-3px);border-color:rgba(105,185,255,.55);background:linear-gradient(145deg,rgba(29,57,87,.94),rgba(13,29,49,.96))}
+.about-card-main{grid-column:1/-1;background:linear-gradient(110deg,rgba(26,67,108,.62),rgba(12,27,46,.94))}
+.about-number,.about-note-mark{
+  display:block;
+  color:#78bfff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.about-card h3{
+  margin:13px 0 9px;
+  color:#edf6ff;
+  font-size:clamp(18px,2.2vw,23px);
+  letter-spacing:-.4px;
+}
+.about-redesign .about-card p{
+  max-width:unset!important;
+  margin:0!important;
+  color:#b9cce0!important;
+  font-size:14px!important;
+  line-height:1.8!important;
+}
+.about-redesign .about-note{
+  display:grid;
+  grid-template-columns: minmax(130px,.32fr) 1fr;
+  align-items:start;
+  gap:18px;
+  margin:18px 0 0!important;
+  padding:20px 22px!important;
+  border:1px solid rgba(105,174,238,.2)!important;
+  border-left:3px solid #55aaff!important;
+  border-radius:13px;
+  background:rgba(8,21,37,.78)!important;
+}
+.about-redesign .about-note p{
+  max-width:unset!important;
+  margin:0!important;
+  color:#c6d9ec!important;
+  font-size:13px!important;
+  line-height:1.75!important;
+}
+@media(max-width:620px){
+  .about.about-redesign{margin:42px 0 48px!important;padding:25px 17px!important;border-radius:17px}
+  .about-grid{grid-template-columns:1fr;gap:11px}
+  .about-card-main{grid-column:auto}
+  .about-card{padding:20px}
+  .about-redesign .about-intro{margin-bottom:24px!important}
+  .about-redesign .about-note{grid-template-columns:1fr;gap:9px;padding:17px!important}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1045,7 +1138,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <body>
 <header class="wrap top"><a class="brand" href="index.html" aria-label="На главную SHOTLANTIKA"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html#catalog">Каталог</a><a href="about.html" aria-current="page">О магазине</a><a href="/shotlantika-store/contacts.html">Контакты</a></nav></header>
 <main class="wrap">
-<section class="about"><div class="eyebrow">О МАГАЗИНЕ</div><h2>SHOTLANTIKA</h2><p class="about-lead">SHOTLANTIKA — каталог цифровых игр и тематических сборников для PlayStation и Xbox.</p><p>Здесь собраны отдельные игры и подборки на разные жанры и игровые интересы. Мы стремимся делать выбор понятным: у каждого товара есть описание, а доступные варианты покупки и их стоимость можно уточнить до оформления заказа.</p><p>Мы ценим качество работы на каждом этапе: внимательно относимся к заявкам, подробно объясняем условия получения и помогаем разобраться с вопросами по покупке и активации. Наша задача — чтобы вы понимали, что приобретаете, и получали необходимую поддержку.</p><p class="about-note">Перед заказом уточняйте у продавца совместимость с консолью, регион аккаунта, способ получения и актуальную стоимость.</p></section>
+<section class="about about-redesign">
+  <div class="eyebrow">О МАГАЗИНЕ</div>
+  <h2>SHOTLANTIKA</h2>
+  <p class="about-intro">Игры, которые хочется проходить. Подборки, которые помогают найти своё.</p>
+  <div class="about-grid">
+    <article class="about-card about-card-main">
+      <span class="about-number">01 / МАГАЗИН</span>
+      <h3>Цифровой игровой каталог</h3>
+      <p>SHOTLANTIKA — каталог цифровых игр и тематических сборников для PlayStation и Xbox. Здесь собраны отдельные игры и подборки для разных жанров, игровых интересов и компаний.</p>
+    </article>
+    <article class="about-card">
+      <span class="about-number">02 / ВЫБОР</span>
+      <h3>Понятно до заказа</h3>
+      <p>У каждого товара есть описание. Доступные варианты покупки и актуальную стоимость можно уточнить заранее, чтобы понимать, что именно входит в предложение.</p>
+    </article>
+    <article class="about-card">
+      <span class="about-number">03 / ПОДДЕРЖКА</span>
+      <h3>Помощь на каждом этапе</h3>
+      <p>Мы внимательно относимся к заявкам, объясняем условия получения и помогаем разобраться с вопросами по покупке, активации и использованию товара.</p>
+    </article>
+  </div>
+  <div class="about-note">
+    <span class="about-note-mark">ПЕРЕД ПОКУПКОЙ</span>
+    <p>Уточните совместимость с консолью, регион аккаунта, способ получения и актуальную стоимость. Так вы заранее будете знать все важные условия заказа.</p>
+  </div>
+</section>
 <section class="faq" id="faq"><div class="eyebrow">HELP CENTER</div><h2>Частые вопросы</h2><details><summary>Как оформить заказ?</summary><p>Выберите игру или сборник в каталоге и откройте карточку товара. Если предусмотрены варианты покупки, сначала укажите подходящую платформу, регион или тип доступа — стоимость обновится автоматически. Затем заполните форму: имя и номер телефона обязательны, в комментарии можно оставить дополнительные вопросы. Для некоторых товаров доступны дополнительные опции, например создание аккаунта. Нажмите «Отправить заявку» — заказ поступит продавцу, который свяжется с вами в VK. Заявка не является оплатой: перед покупкой продавец подтвердит наличие, итоговую стоимость и условия получения товара.</p></details><details><summary>Как получить помощь после покупки?</summary><p>По вопросам запуска игры, активации или использования приобретённого товара обратитесь к продавцу через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">VK — раздел «Контакты»</a>. В сообщении укажите название товара, выбранный вариант доступа и опишите, что именно не получается. Если появилась ошибка, приложите её текст. Так продавцу будет проще разобраться в ситуации и подсказать дальнейшие действия. Для некоторых сборников также предусмотрены инструкция и поддержка после покупки.</p></details></section>
 </main>
 <footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются продавцом при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает продавца передать товар на указанных на сайте условиях.</p></footer>
