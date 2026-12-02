@@ -1607,6 +1607,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .news-art-releases{background:radial-gradient(circle at 78% 25%,#80623b 0,#392b20 38%,#151419 78%)}
 @media(max-width:520px){.news-art{height:150px}}
 
+
+/* Compact FAQ at the end of the homepage */
+.faq-bottom{
+  width:min(900px,100%);
+  margin:76px auto 58px!important;
+  padding:30px 32px;
+  border:1px solid #29313d;
+  background:linear-gradient(145deg,rgba(18,23,32,.96),rgba(10,13,19,.96));
+}
+.faq-bottom .faq-heading{margin-bottom:20px}
+.faq-bottom .faq-heading h2{font-size:clamp(25px,3vw,32px);margin:8px 0}
+.faq-bottom .faq-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.faq-bottom .faq-list{border-top:1px solid #29313d}
+.faq-bottom details{padding:18px 4px;border-top:0;border-bottom:1px solid #29313d}
+.faq-bottom summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;font-size:14px;font-weight:700;cursor:pointer}
+.faq-bottom summary::-webkit-details-marker{display:none}
+.faq-bottom summary:after{content:"+";flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border:1px solid #5b4b32;color:var(--gold);font-size:18px;font-weight:400}
+.faq-bottom details[open] summary:after{content:"−"}
+.faq-bottom details p{max-width:760px;margin:12px 40px 2px 0;color:#aeb5c0;font-size:13px;line-height:1.75}
+.faq-bottom details p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){
+ .faq-bottom{margin:54px auto 38px!important;padding:22px 18px}
+ .faq-bottom details{padding:16px 2px}
+ .faq-bottom details p{margin-right:0}
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1615,7 +1640,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html">Каталог</a><a href="news.html">Новости</a><a href="about.html">О магазине</a><a href="/contacts.html">Контакты</a></nav></header>
 <main class="wrap home-main">
 <section class="feature home-feature"><div class="feature-layout"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h1 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h1><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории.</p><a class="btn" href="catalog.html">ПЕРЕЙТИ В КАТАЛОГ</a></div></div>
-<section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" class="poster-open" data-poster="gta6-poster-1.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" class="poster-open" data-poster="gta6-poster-2.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" class="poster-open" data-poster="gta6-poster-3.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section><section class="faq" id="faq" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;max-height:none!important;overflow:visible!important;"><h2>Частые вопросы</h2><details><summary>Как оформить заказ?</summary><p>Выберите игру или сборник в каталоге и откройте карточку товара. Если предусмотрены варианты покупки, сначала укажите подходящую платформу, регион или тип доступа — стоимость обновится автоматически. Затем заполните форму: имя и номер телефона обязательны, в комментарии можно оставить дополнительные вопросы. Для некоторых товаров доступны дополнительные опции, например создание аккаунта. Нажмите «Отправить заявку» — заказ поступит продавцу, который свяжется с вами в VK. Заявка не является оплатой: перед покупкой продавец подтвердит наличие, итоговую стоимость и условия получения товара.</p></details><details><summary>Как получить помощь после покупки?</summary><p>По вопросам запуска игры, активации или использования приобретённого товара обратитесь к продавцу через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">VK — раздел «Контакты»</a>. В сообщении укажите название товара, выбранный вариант доступа и опишите, что именно не получается. Если появилась ошибка, приложите её текст. Так продавцу будет проще разобраться в ситуации и подсказать дальнейшие действия. Для некоторых сборников также предусмотрены инструкция и поддержка после покупки.</p></details></section>
+<section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" class="poster-open" data-poster="gta6-poster-1.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" class="poster-open" data-poster="gta6-poster-2.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" class="poster-open" data-poster="gta6-poster-3.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section>
 </section>
 
 
@@ -1688,6 +1713,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       </article>
     </div>
     <p class="media-source-note">Краткие пересказы подготовлены SHOTLANTIKA своими словами. Факты и даты сверяйте по публикациям источников; переходите по ссылкам, чтобы прочитать оригиналы. Иллюстрации блока — собственное оформление сайта.</p>
+  </div>
+</section>
+
+<section class="faq faq-bottom" id="faq">
+  <div class="faq-heading">
+    <div class="media-kicker">ПОМОЩЬ ПОКУПАТЕЛЯМ</div>
+    <h2>Частые вопросы</h2>
+    <p>Коротко о заказе и поддержке после покупки.</p>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>Как оформить заказ?</summary>
+      <p>Выберите товар в каталоге, укажите нужный вариант и заполните форму. После отправки заявки продавец свяжется с вами в VK, подтвердит наличие, итоговую стоимость и условия получения. Оплата на этом этапе не производится.</p>
+    </details>
+    <details>
+      <summary>Как получить помощь после покупки?</summary>
+      <p>Напишите продавцу через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">VK — раздел «Контакты»</a>. Укажите название товара и опишите проблему. Если появилась ошибка, приложите её текст.</p>
+    </details>
   </div>
 </section>
 
