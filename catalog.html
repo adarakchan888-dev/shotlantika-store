@@ -1390,14 +1390,19 @@ function filter(){
   const query=normalizeSearch(search.value),terms=query.split(/\s+/).filter(Boolean),p=platform.value;
   let n=0;
   cards.forEach(c=>{
-    const details=[...c.querySelectorAll('.details,.access-type,.tag,h3,p,[data-title],[data-desc],img')].map(el=>[
+    const accessLabel=normalizeSearch(c.querySelector('.access-type')?.textContent||'');
+    const accessTerms=terms.filter(term=>['ключ','ключи','key','аккаунт','аккаунты','account'].includes(term));
+    const accessMatches=accessTerms.every(term=>
+      (['ключ','ключи','key'].includes(term)?accessLabel==='ключ':accessLabel==='аккаунт')
+    );
+    const details=[...c.querySelectorAll('.details,.tag,h3,p,[data-title],[data-desc],img')].map(el=>[
       el.textContent||'',el.getAttribute('alt')||'',el.getAttribute('title')||'',
       el.dataset.title||'',el.dataset.desc||''
     ].join(' ')).join(' ');
-    const attributes=[...c.attributes].map(a=>a.value).join(' ');
-    const searchable=normalizeSearch([c.dataset.name,c.dataset.keywords,c.textContent,details,attributes].join(' '));
+    const attributes=[c.dataset.name,c.dataset.keywords,c.dataset.platform].join(' ');
+    const searchable=normalizeSearch([attributes,c.textContent,details].join(' '));
     const words=searchable.split(/\s+/);
-    const matches=!query||searchable.includes(query)||terms.every(term=>words.some(word=>word.startsWith(term)));
+    const matches=accessMatches&&(!query||searchable.includes(query)||terms.every(term=>words.some(word=>word.startsWith(term))));
     const ok=matches&&(p==='all'||c.dataset.platform.split(' ').includes(p));
     c.style.display=ok?'':'none';
     if(ok)n++;
