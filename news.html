@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="Новости PlayStation и игровой индустрии: свежие анонсы, релизы и события от SHOTLANTIKA.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Новости игровой индустрии — SHOTLANTIKA</title>
+<style>
+:root{--bg:#08090c;--panel:#111319;--gold:#d8b46a;--muted:#92939b;--line:#282a31;--white:#f4f2ec}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#08080d url("fon.png") center top/cover fixed no-repeat;color:var(--white);font-family:Manrope,Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:3px;font-weight:800}
+.mark{width:42px;height:42px;border:1px solid var(--gold);color:#e3c58a;display:grid;place-items:center;font-family:Georgia,serif;font-size:30px;background:linear-gradient(145deg,#211b12,#0b0c10);box-shadow:inset 0 0 0 2px #d8b46a20}
+.brand-name{font-family:Georgia,serif;font-size:27px;letter-spacing:1.5px;color:#e3c58a}
+nav{display:flex;gap:26px;color:#c5c4c0;font-size:13px}nav a:hover,.source-link:hover{color:var(--gold)}
+.page-hero{padding:68px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);letter-spacing:-2px;line-height:1.02;margin:14px 0}
+.page-hero p{max-width:680px;color:#a8a8ae;font-size:14px;line-height:1.8;margin:0}
+.news-list{padding:42px 0 80px}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.news-card{display:flex;flex-direction:column;min-width:0;background:#11151d;border:1px solid #29313d;overflow:hidden;transition:.2s}
+.news-card:hover{transform:translateY(-3px);border-color:#7899b8}
+.news-art{height:180px;display:flex;flex-direction:column;justify-content:space-between;padding:19px 20px;overflow:hidden;position:relative;border-bottom:1px solid #29313d;background:#111b2b;color:#eaf3ff}
+.news-art:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff24;border-radius:50%;right:-42px;bottom:-105px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06}
+.news-art>span{position:relative;z-index:1;font-size:9px;letter-spacing:2.5px;font-weight:800;color:#b9d8f5}
+.news-art>strong{position:relative;z-index:1;font-size:clamp(25px,3vw,38px);line-height:.95;letter-spacing:1px;font-weight:900}
+.news-art>strong small{font-size:.58em;letter-spacing:4px}
+.news-art-awards{background:radial-gradient(circle at 80% 25%,#3e5b7c 0,#17283f 36%,#10141e 78%)}
+.news-art-plus{background:radial-gradient(circle at 78% 25%,#314b8c 0,#18264c 38%,#10131e 78%)}
+.news-art-releases{background:radial-gradient(circle at 78% 25%,#80623b 0,#392b20 38%,#151419 78%)}
+.news-body{display:flex;flex:1;flex-direction:column;padding:20px}
+.news-meta{font-size:10px;letter-spacing:1.3px;color:#9bc9ef;text-transform:uppercase}
+.news-body h2{font-size:18px;line-height:1.35;margin:11px 0}
+.news-body p{font-size:13px;line-height:1.75;color:#a4a7ae;margin:0 0 18px}
+.news-source{margin-top:auto;padding-top:14px;border-top:1px solid #29313d;font-size:11px;letter-spacing:.7px;font-weight:800;color:#d9bd83}
+.editorial-note{margin-top:24px;padding:18px 20px;border:1px solid #292d35;background:#0d1016;color:#858b95;font-size:11px;line-height:1.75}
+.footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.wrap{width:calc(100% - 28px)}.top{height:auto;min-height:70px;gap:12px}.brand{gap:8px}.brand-name{font-size:21px} .mark{width:36px;height:36px}nav{gap:11px;font-size:10px;flex-wrap:wrap;justify-content:flex-end}.page-hero{padding:48px 0 30px}.news-list{padding-top:28px}.news-grid{grid-template-columns:1fr}.news-art{height:155px}.news-body{padding:18px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a>
+  <nav><a href="catalog.html">Каталог</a><a href="news.html">Новости</a><a href="about.html">О магазине</a><a href="contacts.html">Контакты</a></nav>
+</header>
+<main class="wrap">
+  <section class="page-hero">
+    <div class="kicker">SHOTLANTIKA · ИГРОВАЯ ИНДУСТРИЯ</div>
+    <h1>Новости и события</h1>
+    <p>Главное из мира PlayStation и видеоигр. Короткие авторские пересказы, даты релизов и важные анонсы — с прямыми ссылками на публикации, по которым подготовлен материал.</p>
+  </section>
+  <section class="news-list" aria-label="Последние новости">
+    <div class="news-grid">
+      <article class="news-card">
+        <div class="news-art news-art-awards"><span>PLAYSTATION BLOG</span><strong>GAME<br>OF THE YEAR<br><small>2026</small></strong></div>
+        <div class="news-body">
+          <div class="news-meta">2 ДЕКАБРЯ 2026 · PLAYSTATION</div>
+          <h2>PlayStation открыла голосование за лучшие игры 2026 года</h2>
+          <p>Sony объявила номинантов премии PlayStation Blog Game of the Year Awards. Победителей в 19 категориях определят сами игроки. Среди заметных претендентов — Grand Theft Auto VI, Saros и Onimusha: Way of the Sword. Голосование открыто до 9 декабря по тихоокеанскому времени.</p>
+          <a class="news-source" href="https://itc.ua/news/gta-6-saros-y-onimusha-poluchyly-po-9-nomynatsyj-na-playstation-blog-nachalos-golosovanye/" target="_blank" rel="noopener noreferrer">ИСТОЧНИК: ITC.UA ↗</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-art news-art-plus"><span>PLAYSTATION PLUS</span><strong>3 ИГРЫ<br><small>ДЕКАБРЬ</small></strong></div>
+        <div class="news-body">
+          <div class="news-meta">2 ДЕКАБРЯ 2026 · PS PLUS</div>
+          <h2>В декабрьскую подборку PS Plus вошли три игры</h2>
+          <p>В ежемесячную подборку вошли Tony Hawk’s Pro Skater 3+4, Dragon Ball Xenoverse 2 и Amnesia: The Bunker. Игры можно добавить в библиотеку с 1 декабря по 4 января 2027 года. После добавления они останутся доступны, пока активна подписка.</p>
+          <a class="news-source" href="https://vgtimes.ru/gaming-news/175754-tony-hawks-pro-skater-34-s-lokaciyami-iz-chastey-3-i-4-voydet-v-ps-plus-s-1-dekabrya.html" target="_blank" rel="noopener noreferrer">ИСТОЧНИК: VGTIMES ↗</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-art news-art-releases"><span>PLAYSTATION STORE</span><strong>18<br><small>НОВЫХ ИГР</small></strong></div>
+        <div class="news-body">
+          <div class="news-meta">2 ДЕКАБРЯ 2026 · РЕЛИЗЫ</div>
+          <h2>На этой неделе в PlayStation Store выйдет 18 игр</h2>
+          <p>В расписании недели — Rayman Legends Retold, Edge of Memories, Hela: of Mice &amp; Magic и другие проекты для PS4 и PS5. Релизы распределены на первые дни декабря, часть игр уже появилась в магазине.</p>
+          <a class="news-source" href="https://ixbt.games/news/2026/12/01/na-etoi-nedele-v-playstation-store-vyidet-18-igr.html" target="_blank" rel="noopener noreferrer">ИСТОЧНИК: IXBT.GAMES ↗</a>
+        </div>
+      </article>
+    </div>
+    <p class="editorial-note">Материалы на этой странице — краткие пересказы, подготовленные SHOTLANTIKA своими словами. Права на оригинальные статьи принадлежат их авторам и издателям. Мы не копируем тексты и изображения сторонних редакций: графические обложки созданы средствами оформления сайта. Ссылки ведут на исходные публикации.</p>
+  </section>
+</main>
+<footer class="wrap footer">© 2026 SHOTLANTIKA</footer>
+</body>
+</html>
