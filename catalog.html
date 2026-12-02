@@ -1512,9 +1512,9 @@ function updatePlatformFields(){
   const product=document.getElementById('modal-order-product').value;
   const isP2=product==='Grand Theft Auto VI P2';
   const isGtaVariants=isGtaAccountsOrder;
-  regionWrap.hidden=isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isXbox||isP2;
-  regionInput.disabled=isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isXbox||isP2;
-  regionInput.required=!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandardOrder&&!isXbox&&!isP2&&platformSelect.value==='PS5';
+  regionWrap.hidden=isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isUfc6Order||isXbox||isP2;
+  regionInput.disabled=isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isUfc6Order||isXbox||isP2;
+  regionInput.required=!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandardOrder&&!isUfc6Order&&!isXbox&&!isP2&&platformSelect.value==='PS5';
   xboxConfirmWrap.hidden=isGtaVariants||!isXbox;
   xboxConfirm.disabled=isGtaVariants||!isXbox;
   xboxConfirm.required=!isGtaVariants&&isXbox;
