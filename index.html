@@ -1595,12 +1595,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .media-spotlight h2{font-size:clamp(30px,8vw,38px)}
 }
 
+
+/* SHOTLANTIKA NEWS ARTWORK */
+.news-art{height:170px;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;overflow:hidden;position:relative;border-bottom:1px solid #29313d;background:#111b2b;color:#eaf3ff}
+.news-art:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff24;border-radius:50%;right:-42px;bottom:-105px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06}
+.news-art>span{position:relative;z-index:1;font-size:9px;letter-spacing:2.5px;font-weight:800;color:#b9d8f5}
+.news-art>strong{position:relative;z-index:1;font-size:clamp(25px,3vw,38px);line-height:.95;letter-spacing:1px;font-weight:900}
+.news-art>strong small{font-size:.58em;letter-spacing:4px}
+.news-art-awards{background:radial-gradient(circle at 80% 25%,#3e5b7c 0,#17283f 36%,#10141e 78%)}
+.news-art-plus{background:radial-gradient(circle at 78% 25%,#314b8c 0,#18264c 38%,#10131e 78%)}
+.news-art-releases{background:radial-gradient(circle at 78% 25%,#80623b 0,#392b20 38%,#151419 78%)}
+@media(max-width:520px){.news-art{height:150px}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800;900&display=swap" rel="stylesheet"></head>
 <body>
-<header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html">Каталог</a><a href="about.html">О магазине</a><a href="/contacts.html">Контакты</a></nav></header>
+<header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html">Каталог</a><a href="news.html">Новости</a><a href="about.html">О магазине</a><a href="/contacts.html">Контакты</a></nav></header>
 <main class="wrap home-main">
 <section class="feature home-feature"><div class="feature-layout"><div class="feature-copy"><div class="eyebrow">СОБЫТИЕ, КОТОРОГО ЖДАЛИ · GTA VI</div><h1 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h1><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории.</p><a class="btn" href="catalog.html">ПЕРЕЙТИ В КАТАЛОГ</a></div></div>
 <section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" class="poster-open" data-poster="gta6-poster-1.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" class="poster-open" data-poster="gta6-poster-2.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" class="poster-open" data-poster="gta6-poster-3.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section><section class="faq" id="faq" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;max-height:none!important;overflow:visible!important;"><h2>Частые вопросы</h2><details><summary>Как оформить заказ?</summary><p>Выберите игру или сборник в каталоге и откройте карточку товара. Если предусмотрены варианты покупки, сначала укажите подходящую платформу, регион или тип доступа — стоимость обновится автоматически. Затем заполните форму: имя и номер телефона обязательны, в комментарии можно оставить дополнительные вопросы. Для некоторых товаров доступны дополнительные опции, например создание аккаунта. Нажмите «Отправить заявку» — заказ поступит продавцу, который свяжется с вами в VK. Заявка не является оплатой: перед покупкой продавец подтвердит наличие, итоговую стоимость и условия получения товара.</p></details><details><summary>Как получить помощь после покупки?</summary><p>По вопросам запуска игры, активации или использования приобретённого товара обратитесь к продавцу через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">VK — раздел «Контакты»</a>. В сообщении укажите название товара, выбранный вариант доступа и опишите, что именно не получается. Если появилась ошибка, приложите её текст. Так продавцу будет проще разобраться в ситуации и подсказать дальнейшие действия. Для некоторых сборников также предусмотрены инструкция и поддержка после покупки.</p></details></section>
@@ -1649,34 +1661,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
     <div class="media-news-grid">
       <article class="media-news-card">
-        <img src="https://i.ytimg.com/vi/RYoEk21DgBY/maxresdefault.jpg" alt="Second Stone — анонс игры для PS5" loading="lazy" decoding="async">
+        <div class="news-art news-art-awards"><span>PLAYSTATION BLOG</span><strong>GAME<br>OF THE YEAR<br><small>2026</small></strong></div>
         <div class="media-news-body">
-          <div class="media-news-meta">1 ДЕКАБРЯ 2026 · АНОНС</div>
-          <h3>Second Stone — новая action RPG для PS5</h3>
-          <p>Приключение с двумя отражёнными мирами, головоломками и сражениями. Разработчики показали первые детали проекта.</p>
-          <a href="https://blog.playstation.com/2026/12/01/action-rpg-second-stone-announced-for-ps5/" target="_blank" rel="noopener noreferrer">ЧИТАТЬ В PLAYSTATION BLOG ↗</a>
+          <div class="media-news-meta">2 ДЕКАБРЯ 2026 · PLAYSTATION</div>
+          <h3>PlayStation открыла голосование за лучшие игры 2026 года</h3>
+          <p>Sony представила номинантов премии PlayStation Blog Game of the Year Awards. Игроки выбирают победителей в 19 категориях — среди претендентов есть GTA VI, Saros и Onimusha.</p>
+          <a href="https://itc.ua/news/gta-6-saros-y-onimusha-poluchyly-po-9-nomynatsyj-na-playstation-blog-nachalos-golosovanye/" target="_blank" rel="noopener noreferrer">ИСТОЧНИК: ITC.UA ↗</a>
         </div>
       </article>
       <article class="media-news-card">
-        <img src="https://i.ytimg.com/vi/kI9IT2QJX7A/maxresdefault.jpg" alt="Where Winds Meet — мир игры" loading="lazy" decoding="async">
+        <div class="news-art news-art-plus"><span>PLAYSTATION PLUS</span><strong>3 ИГРЫ<br><small>ДЕКАБРЬ</small></strong></div>
         <div class="media-news-body">
-          <div class="media-news-meta">30 НОЯБРЯ 2026 · ОБНОВЛЕНИЕ</div>
-          <h3>Where Winds Meet получит крупное расширение Jiangnan</h3>
-          <p>Новый регион с городом на воде, исследованием каналов и дополнительными сюжетными историями заявлен на 25 декабря.</p>
-          <a href="https://blog.playstation.com/2026/11/30/where-winds-meets-jiangnan-expansion-launches-dec-25" target="_blank" rel="noopener noreferrer">ЧИТАТЬ В PLAYSTATION BLOG ↗</a>
+          <div class="media-news-meta">2 ДЕКАБРЯ 2026 · PS PLUS</div>
+          <h3>В декабрьскую подборку PS Plus вошли три игры</h3>
+          <p>Подписчикам доступны Tony Hawk’s Pro Skater 3+4, Dragon Ball Xenoverse 2 и Amnesia: The Bunker. Добавить игры в библиотеку можно до 4 января 2027 года.</p>
+          <a href="https://vgtimes.ru/gaming-news/175754-tony-hawks-pro-skater-34-s-lokaciyami-iz-chastey-3-i-4-voydet-v-ps-plus-s-1-dekabrya.html" target="_blank" rel="noopener noreferrer">ИСТОЧНИК: VGTIMES ↗</a>
         </div>
       </article>
       <article class="media-news-card">
-        <img src="https://blog.playstation.com/tachyon/2026/11/393a7151bd4ebdcfaec45d08f6598f81ccc842af-scaled.jpg?fit=1024%2C1024" alt="Tony Hawk's Pro Skater 3+4" loading="lazy" decoding="async">
+        <div class="news-art news-art-releases"><span>PLAYSTATION STORE</span><strong>18<br><small>НОВЫХ ИГР</small></strong></div>
         <div class="media-news-body">
-          <div class="media-news-meta">25 НОЯБРЯ 2026 · PLAYSTATION PLUS</div>
-          <h3>Три игры декабря в PlayStation Plus</h3>
-          <p>Tony Hawk’s Pro Skater 3+4, Dragon Ball Xenoverse 2 и Amnesia: The Bunker доступны подписчикам с 1 декабря.</p>
-          <a href="https://blog.playstation.com/2026/11/25/playstation-plus-monthly-games-for-december-tony-hawks-pro-skater-34-dragon-ball-xenoverse-2-amnesia-the-bunker/" target="_blank" rel="noopener noreferrer">ЧИТАТЬ В PLAYSTATION BLOG ↗</a>
+          <div class="media-news-meta">2 ДЕКАБРЯ 2026 · РЕЛИЗЫ</div>
+          <h3>На этой неделе в PlayStation Store выйдет 18 игр</h3>
+          <p>В расписании недели — Rayman Legends Retold, Edge of Memories, Hela: of Mice &amp; Magic и другие проекты для PS4 и PS5. Часть релизов уже доступна.</p>
+          <a href="https://ixbt.games/news/2026/12/01/na-etoi-nedele-v-playstation-store-vyidet-18-igr.html" target="_blank" rel="noopener noreferrer">ИСТОЧНИК: IXBT.GAMES ↗</a>
         </div>
       </article>
     </div>
-    <p class="media-source-note">Новости подготовлены по официальным публикациям PlayStation Blog. Доступность игр и подписок может зависеть от региона.</p>
+    <p class="media-source-note">Краткие пересказы подготовлены SHOTLANTIKA своими словами. Факты и даты сверяйте по публикациям источников; переходите по ссылкам, чтобы прочитать оригиналы. Иллюстрации блока — собственное оформление сайта.</p>
   </div>
 </section>
 
