@@ -1495,6 +1495,45 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .top nav a{font-size:14px!important;}
 @media(max-width:760px){.top nav a{font-size:13px!important;}}
 @media(max-width:420px){.top nav a{font-size:12px!important;}}
+
+/* SHOTLANTIKA media zone */
+.media-zone{margin:76px 0 84px}
+.media-kicker{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.media-heading{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-1.3px;margin:10px 0 12px}
+.media-intro{max-width:620px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.media-spotlight{position:relative;overflow:hidden;min-height:290px;margin:0 0 28px;border:1px solid #354354;background:linear-gradient(90deg,rgba(5,9,16,.96) 0%,rgba(5,9,16,.78) 48%,rgba(5,9,16,.12) 100%),url("gta6-poster-1.jpg") center 42%/cover no-repeat;display:flex;align-items:center;padding:clamp(24px,5vw,52px);box-shadow:0 18px 50px #0006}
+.media-spotlight:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07090f88,transparent 55%),linear-gradient(110deg,transparent 50%,#8eb9e51a)}
+.media-spotlight-copy{position:relative;z-index:1;max-width:580px}
+.media-spotlight h2{font-size:clamp(32px,5.6vw,62px);line-height:.98;letter-spacing:-2px;margin:14px 0 16px;text-transform:uppercase}
+.media-spotlight h2 span{color:#9bc9ef;text-shadow:0 0 25px #67b9ff66}
+.media-spotlight p{max-width:440px;color:#c5cfdb;line-height:1.65;font-size:14px;margin:0}
+.media-spotlight .btn{background:#a9cce9;color:#08111c}
+.media-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:22px;align-items:stretch}
+.media-player{background:#10141c;border:1px solid #2a3544;overflow:hidden}
+.media-player-frame{position:relative;aspect-ratio:16/9;background:#05070b}
+.media-player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media-player-caption{padding:18px 20px}
+.media-player-caption strong{display:block;font-size:16px;margin-bottom:6px}
+.media-player-caption span{color:var(--muted);font-size:12px;line-height:1.6}
+.media-side{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:24px;border:1px solid #2a3544;background:linear-gradient(145deg,#141b27,#0c1018)}
+.media-side .media-kicker{color:#9bc9ef}
+.media-side h3{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:12px 0}
+.media-side p{color:#aab4c1;font-size:13px;line-height:1.7;margin:0}
+.media-side a{color:#a9cce9;font-size:12px;font-weight:800;letter-spacing:1px}
+.media-news{margin-top:62px}
+.media-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.media-news-card{display:flex;flex-direction:column;min-width:0;background:#11151d;border:1px solid #29313d;overflow:hidden;transition:transform .2s,border-color .2s}
+.media-news-card:hover{transform:translateY(-4px);border-color:#7899b8}
+.media-news-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#090d14}
+.media-news-body{display:flex;flex:1;flex-direction:column;padding:17px}
+.media-news-meta{font-size:10px;letter-spacing:1.3px;color:#9bc9ef;text-transform:uppercase}
+.media-news-body h3{font-size:17px;line-height:1.35;margin:10px 0}
+.media-news-body p{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 18px}
+.media-news-body a{margin-top:auto;color:#d9bd83;font-size:11px;font-weight:800;letter-spacing:.8px}
+.media-source-note{font-size:10px;color:#777f8b;line-height:1.6;margin-top:14px}
+@media(max-width:760px){.media-layout{grid-template-columns:1fr}.media-side{min-height:190px}.media-news-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.media-zone{margin:54px 0 62px}.media-spotlight{min-height:300px;background-position:58% center;padding:24px}.media-spotlight h2{font-size:38px}.media-news-grid{grid-template-columns:1fr}.media-news-card img{aspect-ratio:16/9}.media-news{margin-top:46px}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1506,6 +1545,79 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" class="poster-open" data-poster="gta6-poster-1.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" class="poster-open" data-poster="gta6-poster-2.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" class="poster-open" data-poster="gta6-poster-3.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section><section class="faq" id="faq" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;max-height:none!important;overflow:visible!important;"><h2>Частые вопросы</h2><details><summary>Как оформить заказ?</summary><p>Выберите игру или сборник в каталоге и откройте карточку товара. Если предусмотрены варианты покупки, сначала укажите подходящую платформу, регион или тип доступа — стоимость обновится автоматически. Затем заполните форму: имя и номер телефона обязательны, в комментарии можно оставить дополнительные вопросы. Для некоторых товаров доступны дополнительные опции, например создание аккаунта. Нажмите «Отправить заявку» — заказ поступит продавцу, который свяжется с вами в VK. Заявка не является оплатой: перед покупкой продавец подтвердит наличие, итоговую стоимость и условия получения товара.</p></details><details><summary>Как получить помощь после покупки?</summary><p>По вопросам запуска игры, активации или использования приобретённого товара обратитесь к продавцу через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">VK — раздел «Контакты»</a>. В сообщении укажите название товара, выбранный вариант доступа и опишите, что именно не получается. Если появилась ошибка, приложите её текст. Так продавцу будет проще разобраться в ситуации и подсказать дальнейшие действия. Для некоторых сборников также предусмотрены инструкция и поддержка после покупки.</p></details></section>
 </section>
 
+
+
+<section class="media-zone" id="media">
+  <div class="media-spotlight">
+    <div class="media-spotlight-copy">
+      <div class="media-kicker">SHOTLANTIKA · ИГРОВАЯ АФИША</div>
+      <h2>МИР ИГР <span>БЛИЖЕ,</span><br>ЧЕМ КАЖЕТСЯ</h2>
+      <p>Большие премьеры, громкие трейлеры и события игровой индустрии. Смотри, что происходит в мире игр.</p>
+      <a class="btn" href="#media-trailer">СМОТРЕТЬ ТРЕЙЛЕР</a>
+    </div>
+  </div>
+
+  <div class="media-layout" id="media-trailer">
+    <div class="media-player">
+      <div class="media-player-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/QdBZY2fkU-0?rel=0" title="Официальный трейлер Grand Theft Auto VI" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="media-player-caption">
+        <strong>Grand Theft Auto VI — официальный трейлер 2</strong>
+        <span>Rockstar Games · Видеоролик YouTube</span>
+      </div>
+    </div>
+    <aside class="media-side">
+      <div>
+        <div class="media-kicker">ВИДЕО НЕДЕЛИ</div>
+        <h3>Сначала смотри.<br>Потом выбирай.</h3>
+        <p>Трейлеры помогают оценить атмосферу, мир и игровой процесс ещё до покупки. Открывай ролики и выбирай, во что погрузиться дальше.</p>
+      </div>
+      <a href="https://www.youtube.com/@RockstarGames" target="_blank" rel="noopener noreferrer">КАНАЛ ROCKSTAR GAMES ↗</a>
+    </aside>
+  </div>
+
+  <div class="media-news">
+    <div class="section-head">
+      <div>
+        <div class="media-kicker">СВЕЖЕЕ ИЗ ИГРОВОГО МИРА</div>
+        <h2 class="media-heading">Новости и события</h2>
+        <p class="media-intro">Коротко о том, что происходит в игровой индустрии. Материалы ведут на официальные публикации издателей.</p>
+      </div>
+      <a class="vk" href="https://blog.playstation.com/" target="_blank" rel="noopener noreferrer">ВСЕ НОВОСТИ ↗</a>
+    </div>
+    <div class="media-news-grid">
+      <article class="media-news-card">
+        <img src="https://i.ytimg.com/vi/RYoEk21DgBY/maxresdefault.jpg" alt="Second Stone — анонс игры для PS5" loading="lazy" decoding="async">
+        <div class="media-news-body">
+          <div class="media-news-meta">1 ДЕКАБРЯ 2026 · АНОНС</div>
+          <h3>Second Stone — новая action RPG для PS5</h3>
+          <p>Приключение с двумя отражёнными мирами, головоломками и сражениями. Разработчики показали первые детали проекта.</p>
+          <a href="https://blog.playstation.com/2026/12/01/action-rpg-second-stone-announced-for-ps5/" target="_blank" rel="noopener noreferrer">ЧИТАТЬ В PLAYSTATION BLOG ↗</a>
+        </div>
+      </article>
+      <article class="media-news-card">
+        <img src="https://i.ytimg.com/vi/kI9IT2QJX7A/maxresdefault.jpg" alt="Where Winds Meet — мир игры" loading="lazy" decoding="async">
+        <div class="media-news-body">
+          <div class="media-news-meta">30 НОЯБРЯ 2026 · ОБНОВЛЕНИЕ</div>
+          <h3>Where Winds Meet получит крупное расширение Jiangnan</h3>
+          <p>Новый регион с городом на воде, исследованием каналов и дополнительными сюжетными историями заявлен на 25 декабря.</p>
+          <a href="https://blog.playstation.com/2026/11/30/where-winds-meets-jiangnan-expansion-launches-dec-25" target="_blank" rel="noopener noreferrer">ЧИТАТЬ В PLAYSTATION BLOG ↗</a>
+        </div>
+      </article>
+      <article class="media-news-card">
+        <img src="https://blog.playstation.com/tachyon/2026/11/393a7151bd4ebdcfaec45d08f6598f81ccc842af-scaled.jpg?fit=1024%2C1024" alt="Tony Hawk's Pro Skater 3+4" loading="lazy" decoding="async">
+        <div class="media-news-body">
+          <div class="media-news-meta">25 НОЯБРЯ 2026 · PLAYSTATION PLUS</div>
+          <h3>Три игры декабря в PlayStation Plus</h3>
+          <p>Tony Hawk’s Pro Skater 3+4, Dragon Ball Xenoverse 2 и Amnesia: The Bunker доступны подписчикам с 1 декабря.</p>
+          <a href="https://blog.playstation.com/2026/11/25/playstation-plus-monthly-games-for-december-tony-hawks-pro-skater-34-dragon-ball-xenoverse-2-amnesia-the-bunker/" target="_blank" rel="noopener noreferrer">ЧИТАТЬ В PLAYSTATION BLOG ↗</a>
+        </div>
+      </article>
+    </div>
+    <p class="media-source-note">Новости подготовлены по официальным публикациям PlayStation Blog. Доступность игр и подписок может зависеть от региона.</p>
+  </div>
+</section>
 
 </main>
 <footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><p class="legal-notice" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;max-height:none!important;overflow:visible!important;"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются продавцом при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает продавца передать товар на указанных на сайте условиях.</p><p class="legal-notice"><strong>ИСПОЛЬЗОВАНИЕ ТОВАРНЫХ ЗНАКОВ</strong>Любые сторонние товарные знаки, названия брендов и продуктов, упомянутые на этом сайте, используются исключительно для идентификации соответствующих товаров и услуг и, где это применимо, для указания целевого назначения или совместимости. Упоминание таких обозначений не подразумевает аффилированности, разрешения, спонсорства или одобрения со стороны их владельцев, если прямо не указано иное.</p></footer>
