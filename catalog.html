@@ -1703,7 +1703,7 @@ document.querySelectorAll('.product').forEach(card=>{
 
 document.querySelector('.close').addEventListener('click',()=>closeProductModal());modal.addEventListener('click',e=>{if(e.target===modal)closeProductModal()});
 
-const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
+const ORDER_API_URL='https://xn--shotlantika--89ja7hc3c2u.adarakchan888.workers.dev';
 const modalOrderForm=document.getElementById('modal-order-form');
 function orderProductNote(){
  if(isTwoPlayerBundleOrder){const price=twoPlayerBundleChoice==='PS4'?2000:2200;return 'Выбран вариант: аккаунт с играми для '+twoPlayerBundleChoice+'. Стоимость: '+price.toLocaleString('ru-RU')+' ₽. Полный сборник из 21 игры, P3-активация.';}
