@@ -1387,12 +1387,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 const search=document.getElementById('search'),platform=document.getElementById('platform'),cards=[...document.querySelectorAll('.product')],empty=document.getElementById('empty');
 const normalizeSearch=value=>String(value||'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/gi,' ').trim();
 function filter(){
-  const terms=normalizeSearch(search.value).split(/\s+/).filter(Boolean),p=platform.value;
+  const query=normalizeSearch(search.value),terms=query.split(/\s+/).filter(Boolean),p=platform.value;
   let n=0;
   cards.forEach(c=>{
-    const extra=[...c.querySelectorAll('[data-title],[data-desc]')].map(el=>(el.dataset.title||'')+' '+(el.dataset.desc||'')).join(' ');
-    const words=normalizeSearch([c.dataset.name,c.dataset.keywords,c.textContent,extra].join(' ')).split(/\s+/);
-    const matches=terms.every(term=>words.some(word=>word.startsWith(term)));
+    const details=[...c.querySelectorAll('.details,.access-type,.tag,h3,p,[data-title],[data-desc],img')].map(el=>[
+      el.textContent||'',el.getAttribute('alt')||'',el.getAttribute('title')||'',
+      el.dataset.title||'',el.dataset.desc||''
+    ].join(' ')).join(' ');
+    const attributes=[...c.attributes].map(a=>a.value).join(' ');
+    const searchable=normalizeSearch([c.dataset.name,c.dataset.keywords,c.textContent,details,attributes].join(' '));
+    const words=searchable.split(/\s+/);
+    const matches=!query||searchable.includes(query)||terms.every(term=>words.some(word=>word.startsWith(term)));
     const ok=matches&&(p==='all'||c.dataset.platform.split(' ').includes(p));
     c.style.display=ok?'':'none';
     if(ok)n++;
