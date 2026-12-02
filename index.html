@@ -1636,6 +1636,44 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .faq-bottom details p{margin-right:0}
  .legal-notice{padding-inline:8px}
 }
+
+/* Primary navigation: larger, clearer, and visually prominent */
+.top nav{gap:10px!important}
+.top nav a{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:46px!important;
+  padding:12px 21px!important;
+  border:1px solid rgba(105,180,255,.22)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,rgba(49,119,190,.18),rgba(22,52,84,.34))!important;
+  color:#e4efff!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  letter-spacing:.01em!important;
+  box-shadow:inset 0 1px 0 rgba(220,238,255,.07),0 4px 14px rgba(0,0,0,.14)!important;
+}
+.top nav a[aria-current="page"]{
+  color:#fff!important;
+  border-color:rgba(112,185,255,.58)!important;
+  background:linear-gradient(135deg,rgba(54,143,229,.34),rgba(29,78,130,.42))!important;
+  box-shadow:inset 0 1px 0 rgba(230,244,255,.12),0 0 18px rgba(48,139,226,.16)!important;
+}
+.top nav a:hover{
+  color:#fff!important;
+  border-color:rgba(130,197,255,.58)!important;
+  background:linear-gradient(135deg,rgba(57,145,235,.32),rgba(25,82,145,.24))!important;
+  box-shadow:0 0 20px rgba(45,137,231,.2)!important;
+}
+@media(max-width:760px){
+  .top nav{gap:7px!important}
+  .top nav a{min-height:42px!important;padding:10px 15px!important;font-size:13px!important}
+}
+@media(max-width:420px){
+  .top nav a{padding:9px 12px!important;font-size:12px!important}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
