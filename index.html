@@ -1534,6 +1534,67 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){.media-layout{grid-template-columns:1fr}.media-side{min-height:190px}.media-news-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.media-zone{margin:54px 0 62px}.media-spotlight{min-height:300px;background-position:58% center;padding:24px}.media-spotlight h2{font-size:38px}.media-news-grid{grid-template-columns:1fr}.media-news-card img{aspect-ratio:16/9}.media-news{margin-top:46px}}
 
+
+/* FINAL HOMEPAGE LAYOUT NORMALIZATION */
+.home-main,.media-zone,.home-feature,.feature-layout,.feature-copy,
+.poster-gallery,.faq,.media-layout,.media-player,.media-side,
+.media-news,.media-news-grid,.media-news-card{min-width:0;max-width:100%}
+.home-main{display:block;width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.home-main .home-feature{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:28px!important;width:100%!important;
+  min-height:0!important;height:auto!important;overflow:hidden!important;
+}
+.home-main .home-feature .feature-layout{display:block!important;flex:0 0 auto!important;width:100%!important}
+.home-main .home-feature .feature-copy{width:min(100%,680px)!important;max-width:680px!important}
+.home-main .home-feature .poster-gallery{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:14px!important;width:100%!important;
+  margin:0!important;padding-top:22px!important;
+}
+.home-main .home-feature .poster-gallery a{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:auto!important;min-width:0!important;aspect-ratio:3/4!important;
+  padding:8px!important;overflow:hidden!important;
+}
+.home-main .home-feature .poster-gallery img{
+  display:block!important;width:100%!important;height:100%!important;max-height:none!important;
+  aspect-ratio:auto!important;object-fit:contain!important;
+}
+.home-main .home-feature>.faq{width:100%!important;margin:0!important;max-width:none!important}
+.media-zone{width:100%;margin:64px 0 76px}
+.media-layout{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)!important;gap:20px!important;align-items:stretch!important}
+.media-player,.media-side{width:100%;min-width:0}
+.media-player-frame{width:100%;aspect-ratio:16/9}
+.media-player-frame iframe{width:100%;height:100%}
+.media-side{justify-content:space-between}
+.media-news-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important}
+.media-news-card{width:100%;min-width:0}
+.media-news-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.media-news-body{min-width:0;overflow-wrap:anywhere}
+.media-news-body h3{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .home-main{width:calc(100% - 30px)}
+ .home-main .home-feature{padding:22px 18px!important;gap:22px!important}
+ .home-main .home-feature .poster-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .home-main .home-feature .poster-gallery a{aspect-ratio:3/4!important;padding:4px!important}
+ .media-layout{grid-template-columns:minmax(0,1fr)!important}
+ .media-side{min-height:0;gap:20px;padding:20px}
+ .media-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+ .home-main{width:calc(100% - 24px)}
+ .home-main .home-feature{padding:18px 14px!important}
+ .home-main .home-feature .poster-gallery{gap:6px!important}
+ .home-main .home-feature .poster-gallery a{padding:3px!important}
+ .media-zone{margin:46px 0 56px}
+ .media-news-grid{grid-template-columns:minmax(0,1fr)!important}
+ .media-news-card{display:grid;grid-template-columns:minmax(0,1fr)!important}
+ .media-news-card img{aspect-ratio:16/9}
+ .media-spotlight{min-height:270px;padding:22px}
+ .media-spotlight h2{font-size:clamp(30px,8vw,38px)}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
