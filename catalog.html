@@ -1412,6 +1412,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .top nav a{font-size:14px!important;}
 @media(max-width:760px){.top nav a{font-size:13px!important;}}
 @media(max-width:420px){.top nav a{font-size:12px!important;}}
+/* Compact FAQ at the end of the homepage */
+.faq-bottom{
+  width:min(900px,100%);
+  margin:76px auto 58px!important;
+  padding:34px 42px;
+  border:1px solid #29313d;
+  background:linear-gradient(145deg,rgba(18,23,32,.96),rgba(10,13,19,.96));
+}
+.faq-bottom .faq-heading{text-align:center;margin:0 auto 28px;max-width:760px}
+.faq-bottom .faq-heading h2{font-size:clamp(25px,3vw,32px);margin:8px 0}
+.faq-bottom .faq-heading p{margin:0 auto;color:var(--muted);font-size:13px;line-height:1.6;max-width:560px}
+.faq-bottom .faq-list{max-width:860px;margin:0 auto;border:0;display:grid;gap:10px}
+.faq-bottom details{padding:0;border:1px solid #29313d;border-radius:10px;background:rgba(255,255,255,.018);overflow:hidden;transition:border-color .2s,background .2s}
+.faq-bottom details:hover{border-color:#b9975b88;background:rgba(255,255,255,.035)}
+.faq-bottom details[open]{border-color:#b9975b;background:linear-gradient(120deg,rgba(185,151,91,.09),rgba(255,255,255,.018))}
+.faq-bottom summary{display:block;list-style:none;text-align:center;font-size:14px;font-weight:700;line-height:1.5;cursor:pointer;padding:19px 24px;color:#eee8dc}
+.faq-bottom summary::-webkit-details-marker{display:none}
+.faq-bottom summary:after{content:none!important;display:none!important}
+.faq-bottom details p{max-width:700px;margin:0 auto;padding:0 24px 14px;text-align:left;color:#aeb5c0;font-size:13px;line-height:1.8}
+.faq-bottom details p:last-child{padding-bottom:22px}
+.faq-bottom details p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.faq-bottom .faq-heading,.faq-bottom .faq-list{padding-inline:4px}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1459,7 +1482,44 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </form>
 </section>
 
-<section class="faq" id="faq"><h2>Частые вопросы</h2><details><summary>Как оформить заказ?</summary><p>Выберите игру или сборник в каталоге и откройте карточку товара. Если предусмотрены варианты покупки, сначала укажите подходящую платформу, регион или тип доступа — стоимость обновится автоматически. Затем заполните форму: имя и номер телефона обязательны, в комментарии можно оставить дополнительные вопросы. Для некоторых товаров доступны дополнительные опции, например создание аккаунта. Нажмите «Отправить заявку» — заказ поступит администратору, который свяжется с вами в VK. Заявка не является оплатой: перед покупкой администратор подтвердит наличие, итоговую стоимость и условия получения товара.</p></details><details><summary>Как получить помощь после покупки?</summary><p>По вопросам запуска игры, активации или использования приобретённого товара обратитесь к администратору через <a href="https://vk.ru/bigzzziii" target="_blank" rel="noopener">VK — раздел «Контакты»</a>. В сообщении укажите название товара, выбранный вариант доступа и опишите, что именно не получается. Если появилась ошибка, приложите её текст. Так администратору будет проще разобраться в ситуации и подсказать дальнейшие действия. Для некоторых сборников также предусмотрены инструкция и поддержка после покупки.</p></details></section>
+<section class="faq faq-bottom" id="faq">
+  <div class="faq-heading">
+    <div class="media-kicker">ПОМОЩЬ ПОКУПАТЕЛЯМ</div>
+    <h2>Частые вопросы</h2>
+    <p>Пошаговая инструкция по оформлению заказа, оплате и получению помощи.</p>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>Как оформить заказ — пошаговая инструкция</summary>
+      <p><strong>Шаг 1. Выберите товар.</strong> Откройте каталог, найдите нужную игру или предложение и изучите описание.</p>
+      <p><strong>Шаг 2. Откройте карточку товара.</strong> Нажмите на товар, чтобы посмотреть доступные варианты и подробности предложения.</p>
+      <p><strong>Шаг 3. Укажите подходящий вариант.</strong> Если в карточке есть выбор платформы, издания или другого параметра, внимательно выберите нужный вариант. Перед отправкой проверьте свой выбор.</p>
+      <p><strong>Шаг 4. Заполните форму.</strong> Введите запрашиваемые контактные данные и дополнительную информацию, если она необходима для заказа. Проверьте правильность контакта, чтобы администратор мог с вами связаться.</p>
+      <p><strong>Шаг 5. Отправьте заявку.</strong> Нажмите кнопку отправки и дождитесь сообщения об успешной отправке. Заявка — это запрос администратору, а не подтверждённая покупка.</p>
+      <p><strong>Шаг 6. Дождитесь подтверждения.</strong> Администратор свяжется с вами в VK, уточнит наличие, окончательную стоимость и условия получения. До согласования этих условий ничего оплачивать не нужно.</p>
+    </details>
+    <details>
+      <summary>Что происходит после отправки заявки?</summary>
+      <p>Заявка поступает администратору для обработки. Он связывается с вами по указанному контакту, уточняет детали, подтверждает наличие выбранного варианта, итоговую цену и способ получения. Если какие-либо условия вам не подходят, обсудите их с администратором до оплаты.</p>
+    </details>
+    <details>
+      <summary>Когда и как оплачивать заказ?</summary>
+      <p>При отправке заявки оплата не производится. Сначала дождитесь ответа администратора и согласуйте товар, окончательную стоимость и условия получения. Способ и порядок оплаты уточняйте непосредственно у администратора. Не переводите деньги, пока не получили подтверждение деталей заказа.</p>
+    </details>
+    <details>
+      <summary>Что делать, если администратор не связался со мной?</summary>
+      <p>Проверьте, правильно ли вы указали контактные данные, и посмотрите входящие сообщения и запросы. Если администратор не связался с вами, самостоятельно напишите администратору через раздел <a href="https://shotlantika.ru/contacts.html">«Контакты»</a> сайта. Укажите, какой товар выбрали и когда отправили заявку.</p>
+    </details>
+    <details>
+      <summary>Можно ли изменить или отменить заявку?</summary>
+      <p>Если вы ошиблись при выборе товара или варианта, сообщите об этом администратору до оплаты. Укажите, что именно нужно исправить. Возможность изменения или отмены уже согласованного заказа уточняйте у администратора.</p>
+    </details>
+    <details>
+      <summary>Как получить помощь после покупки?</summary>
+      <p>Напишите администратору через раздел <a href="https://shotlantika.ru/contacts.html">«Контакты»</a> сайта. Укажите название товара, дату покупки и подробно опишите проблему. Если появилась ошибка, приложите её точный текст или скриншот. Не отправляйте пароли и другие конфиденциальные данные.</p>
+    </details>
+  </div>
+</section>
 </main>
 <footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются администратором при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает администратора передать товар на указанных на сайте условиях.</p><p class="legal-notice"><strong>ИСПОЛЬЗОВАНИЕ ТОВАРНЫХ ЗНАКОВ</strong>Любые сторонние товарные знаки, названия брендов и продуктов, упомянутые на этом сайте, используются исключительно для идентификации соответствующих товаров и услуг и, где это применимо, для указания целевого назначения или совместимости. Упоминание таких обозначений не подразумевает аффилированности, разрешения, спонсорства или одобрения со стороны их владельцев, если прямо не указано иное.</p></footer>
 <div class="modal" id="modal"><div class="modal-box"><button class="close" aria-label="Закрыть">×</button><div class="brand modal-brand"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></div><div id="modal-cover" aria-hidden="true"></div><h2 id="modal-title"></h2><div id="modal-content"></div>
