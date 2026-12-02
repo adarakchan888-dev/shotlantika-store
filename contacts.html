@@ -1262,6 +1262,87 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   #modal.gta-market-modal .gta-market-option span { padding-top: 1px; }
 }
 
+
+/* SHOTLANTIKA responsive refinement: desktop, tablet and mobile */
+:root{color-scheme:dark;scroll-padding-top:18px}
+html{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:clip}
+img,video,iframe{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #8bc7ff;outline-offset:3px}
+.wrap{width:min(1200px,calc(100% - 48px))}
+.top{gap:24px}
+.top nav{align-items:center;flex-wrap:wrap}
+.top nav a{min-height:42px;display:inline-flex;align-items:center;white-space:nowrap}
+.btn,.order-submit,.wish-submit,.modal-contact,.contact-card{touch-action:manipulation}
+.btn,.order-submit,.wish-submit{min-height:46px;align-items:center;justify-content:center}
+.product{min-width:0;display:flex;flex-direction:column}
+.product .cover{flex:0 0 auto;min-height:180px}
+.product .cover img{display:block;width:100%;height:100%;object-fit:cover}
+.product .info{display:flex;flex:1;flex-direction:column;min-width:0}
+.product .info p{min-height:0}
+.product .details{margin-top:auto;gap:12px;flex-wrap:wrap}
+.product .details>span{min-width:0;overflow-wrap:anywhere}
+.product .details button{min-height:40px;padding:8px 2px}
+.tools input,.tools select,.order-form input,.order-form select,.order-form textarea,.wish-form input,.wish-form textarea,.modal-order-form input,.modal-order-form select,.modal-order-form textarea{min-width:0;max-width:100%}
+.order-form input,.order-form select,.order-form textarea,.wish-form input,.wish-form textarea,.modal-order-form input,.modal-order-form select,.modal-order-form textarea{border-radius:9px}
+.modal{overscroll-behavior:contain}
+.modal-box{max-height:min(90vh,900px);overflow-y:auto;overscroll-behavior:contain}
+.footer{align-items:flex-start}
+.legal-notice{overflow-wrap:anywhere}
+@media(min-width:1100px){
+  .hero{padding-top:82px}
+  .feature{min-height:410px;border-radius:18px}
+  #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  #grid .product .cover{height:auto;aspect-ratio:16/9}
+  #grid .product .info{padding:22px}
+  .about,.about-redesign,.wish-section,.order-section{border-radius:18px}
+}
+@media(min-width:761px) and (max-width:1099px){
+  .wrap{width:min(100% - 40px,980px)}
+  #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .top{gap:16px}
+  .top nav{gap:18px}
+  .feature{min-height:340px;padding:30px}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:10px}
+  .wrap{width:calc(100% - 30px)!important}
+  .top{width:100%;gap:8px 12px}
+  .top nav a{min-height:42px}
+  .feature,.about,.about-redesign,.wish-section,.order-section{border-radius:14px}
+  #grid{grid-template-columns:minmax(0,1fr)!important}
+  #grid .product{width:100%;min-width:0}
+  #grid .product .cover{width:100%;aspect-ratio:16/9}
+  #grid .product .cover img{object-fit:cover}
+  .product .details{justify-content:space-between}
+  .product .details button{min-height:44px}
+  .order-form,.wish-form{width:100%;min-width:0}
+  .order-fields{grid-template-columns:minmax(0,1fr)}
+  .order-submit,.wish-submit{width:100%;max-width:none}
+  .modal-box{max-height:calc(100dvh - 16px);min-height:0}
+  .modal-order-form input:not([type=checkbox]),.modal-order-form select,.modal-order-form textarea,
+  .order-form input,.order-form select,.order-form textarea,.wish-form input,.wish-form textarea,.tools input,.tools select{font-size:16px!important}
+  .footer{width:calc(100% - 30px)!important}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 24px)!important}
+  .top .brand{gap:7px}
+  .top .brand-name{font-size:20px!important;letter-spacing:.5px!important}
+  .top nav{gap:2px!important}
+  .top nav a{padding:7px 8px!important;font-size:11px!important}
+  .hero .hero-title{letter-spacing:0!important}
+  .section-head{gap:10px}
+  .product .info{padding:14px!important}
+  .product .details{align-items:flex-start}
+  .modal{padding-left:6px!important;padding-right:6px!important}
+  .modal-box{padding-left:14px!important;padding-right:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
