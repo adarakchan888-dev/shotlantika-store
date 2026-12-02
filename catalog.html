@@ -2036,7 +2036,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')successModal.classLi
 
 // Clicking the active Catalog item always returns to the top of this page.
 document.querySelectorAll('header.top nav a, header.wrap.top nav a').forEach(link=>{
-  if(new URL(link.href,location.href).pathname.replace(/\\/$/,'')===location.pathname.replace(/\\/$/,'')){
+  if(new URL(link.href,location.href).pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'')){
     link.addEventListener('click',event=>{
       event.preventDefault();
       if(location.hash) history.replaceState(null,'',location.pathname+location.search);
