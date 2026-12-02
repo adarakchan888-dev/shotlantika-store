@@ -1615,15 +1615,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   border:1px solid #29313d;
   background:linear-gradient(145deg,rgba(18,23,32,.96),rgba(10,13,19,.96));
 }
-.faq-bottom .faq-heading{margin-bottom:22px}
+.faq-bottom .faq-heading{text-align:center;margin:0 auto 28px;max-width:760px}
 .faq-bottom .faq-heading h2{font-size:clamp(25px,3vw,32px);margin:8px 0}
-.faq-bottom .faq-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
-.faq-bottom .faq-list{border-top:1px solid #29313d}
-.faq-bottom details{padding:20px 8px;border-top:0;border-bottom:1px solid #29313d}
-.faq-bottom summary{display:block;list-style:none;font-size:14px;font-weight:700;line-height:1.5;cursor:pointer;padding:2px 0}
+.faq-bottom .faq-heading p{margin:0 auto;color:var(--muted);font-size:13px;line-height:1.6;max-width:560px}
+.faq-bottom .faq-list{max-width:860px;margin:0 auto;border:0;display:grid;gap:10px}
+.faq-bottom details{padding:0;border:1px solid #29313d;border-radius:10px;background:rgba(255,255,255,.018);overflow:hidden;transition:border-color .2s,background .2s}
+.faq-bottom details:hover{border-color:#b9975b88;background:rgba(255,255,255,.035)}
+.faq-bottom details[open]{border-color:#b9975b;background:linear-gradient(120deg,rgba(185,151,91,.09),rgba(255,255,255,.018))}
+.faq-bottom summary{display:block;list-style:none;text-align:center;font-size:14px;font-weight:700;line-height:1.5;cursor:pointer;padding:19px 24px;color:#eee8dc}
 .faq-bottom summary::-webkit-details-marker{display:none}
 .faq-bottom summary:after{content:none!important;display:none!important}
-.faq-bottom details p{max-width:760px;margin:14px 0 3px;color:#aeb5c0;font-size:13px;line-height:1.8}
+.faq-bottom details p{max-width:700px;margin:0 auto;padding:0 24px 14px;text-align:left;color:#aeb5c0;font-size:13px;line-height:1.8}
+.faq-bottom details p:last-child{padding-bottom:22px}
 .faq-bottom details p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .faq-bottom .faq-heading,.faq-bottom .faq-list{padding-inline:4px}
 .legal-notice{padding-inline:14px}
