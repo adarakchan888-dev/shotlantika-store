@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b111b">
+<title>Отзывы SHOTLANTIKA</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--panel:#141f2d;--line:rgba(105,180,255,.23);--text:#edf5ff;--muted:#aebfd1;--blue:#8fcaff;--blue2:#287fc7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#172b40 0,#0b111b 55%,#080d14 100%);color:var(--text);font-family:Arial, sans-serif;min-height:100vh}
+.wrap{width:min(760px,100%);margin:auto;padding:24px 18px 40px}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;border:1px solid #6ebaff;border-radius:12px;display:grid;place-items:center;color:#b9ddff;font-weight:800;font-size:20px;background:#172b40}
+.brand strong{letter-spacing:2px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px;letter-spacing:0}
+header{padding:30px 0 22px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--blue)}
+h1{font-size:clamp(29px,7vw,42px);line-height:1.08;margin:12px 0}
+.intro{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.summary{display:flex;align-items:center;gap:14px;padding:18px 20px;margin:8px 0 28px;background:linear-gradient(135deg,#172b40,#111c2a);border:1px solid var(--line);border-radius:16px}
+.score{font-size:34px;font-weight:800}.stars{color:#8fcaff;letter-spacing:2px}.summary small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.section-title{font-size:17px;margin:0 0 14px}
+.list{display:grid;gap:12px}
+.card{padding:18px;background:linear-gradient(145deg,#172332,#101923);border:1px solid var(--line);border-radius:14px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.name{font-size:14px;font-weight:700}.rating{color:var(--blue);white-space:nowrap;letter-spacing:1px}
+.message{margin:0;color:#d0dce9;font-size:14px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.date{font-size:11px;color:#91a5b9;margin-top:13px}
+.empty,.error{padding:20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.6}
+.actions{margin-top:24px;padding:18px;background:#111c2a;border:1px solid var(--line);border-radius:14px}
+.actions p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+.btn{display:block;text-align:center;padding:14px 16px;border-radius:10px;background:linear-gradient(135deg,#287fc7,#18558e);border:1px solid rgba(133,198,255,.5);color:white;text-decoration:none;font-size:13px;font-weight:700}
+.foot{text-align:center;color:#8296aa;font-size:11px;padding:25px 0 0}
+@media(min-width:600px){.wrap{padding-top:30px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><div class="logo">S</div><div><strong>SHOTLANTIKA STORE</strong><small>Отзывы покупателей</small></div></div>
+<header><div class="eyebrow">МНЕНИЕ ПОКУПАТЕЛЕЙ</div><h1>Отзывы SHOTLANTIKA</h1><p class="intro">Реальные отзывы покупателей магазина. Здесь отображаются отзывы, прошедшие проверку.</p></header>
+<section class="summary" aria-label="Общая оценка"><div class="score" id="score">—</div><div><div class="stars" id="averageStars">☆☆☆☆☆</div><small id="count">Загружаем оценки…</small></div></section>
+<h2 class="section-title">Последние отзывы</h2>
+<div class="list" id="reviewsList"><div class="empty">Загружаем опубликованные отзывы…</div></div>
+<section class="actions"><p>Хотите поделиться впечатлениями о покупке? Оставьте отзыв на сайте SHOTLANTIKA STORE. После проверки он появится здесь.</p><a class="btn" href="https://shotlantika.ru/reviews.html" target="_blank" rel="noopener">ОСТАВИТЬ ОТЗЫВ НА САЙТЕ</a></section>
+<div class="foot">© 2026 SHOTLANTIKA STORE</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const SUPABASE_URL="https://eaimhwgiuzcwchnblqjt.supabase.co";
+ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_myH9ILyckh13NCcvkQkFFA_kR9lZGwM";
+ const list=document.getElementById("reviewsList");
+ if(!window.supabase){list.innerHTML='<div class="error">Не удалось подключить сервис отзывов. Попробуйте обновить страницу.</div>';return;}
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ function render(rows){
+  list.replaceChildren();
+  if(!rows.length){list.innerHTML='<div class="empty">Пока нет опубликованных отзывов.</div>';document.getElementById("score").textContent="—";document.getElementById("count").textContent="Пока нет оценок";return;}
+  const average=rows.reduce((sum,r)=>sum+Number(r.rating),0)/rows.length;
+  document.getElementById("score").textContent=average.toFixed(1);
+  document.getElementById("averageStars").textContent="★".repeat(Math.round(average))+"☆".repeat(5-Math.round(average));
+  document.getElementById("count").textContent=rows.length+" "+(rows.length===1?"отзыв":rows.length<5?"отзыва":"отзывов");
+  rows.forEach(function(r){
+   const card=document.createElement("article");card.className="card";
+   const top=document.createElement("div");top.className="card-top";
+   const name=document.createElement("div");name.className="name";name.textContent=r.name;
+   const stars=document.createElement("div");stars.className="rating";stars.textContent="★".repeat(r.rating)+"☆".repeat(5-r.rating);
+   top.append(name,stars);
+   const message=document.createElement("p");message.className="message";message.textContent=r.message;
+   const date=document.createElement("div");date.className="date";date.textContent=new Date(r.created_at).toLocaleDateString("ru-RU");
+   card.append(top,message,date);list.append(card);
+  });
+ }
+ async function load(){
+  const {data,error}=await client.from("reviews").select("id,name,rating,message,created_at").eq("status","published").order("created_at",{ascending:false}).limit(100);
+  if(error){list.innerHTML='<div class="error">Не удалось загрузить отзывы. Обновите страницу позже.</div>';return;}
+  render(data||[]);
+ }
+ load();
+})();
+</script>
+</body>
+</html>
