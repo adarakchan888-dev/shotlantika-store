@@ -1799,36 +1799,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div>
       <div class="media-kicker">ОТЗЫВЫ ПОКУПАТЕЛЕЙ</div>
       <h2>Мнение тех, кто уже с нами</h2>
-      <p class="reviews-intro">Расскажите о своём опыте покупки. Каждый отзыв проходит проверку перед публикацией.</p>
+      <p class="reviews-intro">Опубликованные отзывы покупателей SHOTLANTIKA. Все отзывы проходят проверку администратором.</p>
     </div>
+    <a class="btn" href="reviews.html">ВСЕ ОТЗЫВЫ</a>
   </div>
-  <div class="reviews-layout">
-    <div>
-      <div class="reviews-list" id="reviewsList" aria-live="polite">
-        <div class="reviews-empty">Загружаем опубликованные отзывы…</div>
-      </div>
-    </div>
-    <form class="review-form" id="reviewForm">
-      <div class="media-kicker">ВАШ ОТЗЫВ</div>
-      <label>Ваше имя
-        <input name="name" type="text" minlength="2" maxlength="50" autocomplete="name" required placeholder="Как к вам обращаться">
-      </label>
-      <label>Оценка
-        <select name="rating" required>
-          <option value="5" selected>5 — Отлично</option>
-          <option value="4">4 — Хорошо</option>
-          <option value="3">3 — Нормально</option>
-          <option value="2">2 — Плохо</option>
-          <option value="1">1 — Очень плохо</option>
-        </select>
-      </label>
-      <label>Текст отзыва
-        <textarea name="message" minlength="5" maxlength="1000" required placeholder="Поделитесь впечатлениями о покупке"></textarea>
-      </label>
-      <button class="review-submit" type="submit">ОТПРАВИТЬ НА ПРОВЕРКУ</button>
-      <p class="reviews-note">Отзыв появится на сайте после проверки администратором. Не указывайте пароли и личные данные.</p>
-      <p class="review-status" id="reviewStatus" role="status" aria-live="polite"></p>
-    </form>
+  <div class="reviews-list" id="reviewsList" aria-live="polite">
+    <div class="reviews-empty">Загружаем опубликованные отзывы…</div>
   </div>
 </section>
 
@@ -1926,21 +1902,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   const SUPABASE_URL = "https://eaimhwgiuzcwchnblqjt.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_myH9ILyckh13NCcvkQkFFA_kR9lZGwM";
   const list = document.getElementById('reviewsList');
-  const form = document.getElementById('reviewForm');
-  if (!list || !form || !window.supabase) return;
+  if (!list || !window.supabase) return;
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  const status = document.getElementById('reviewStatus');
-
-  function showMessage(message, isError){
-    status.textContent = message;
-    status.style.color = isError ? '#e58a8a' : '#d8b46a';
-  }
   function renderReviews(reviews){
     list.replaceChildren();
     if (!reviews || reviews.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'reviews-empty';
-      empty.textContent = 'Пока нет опубликованных отзывов. Вы можете стать первым.';
+      empty.textContent = 'Пока нет опубликованных отзывов.';
       list.appendChild(empty);
       return;
     }
@@ -1975,32 +1944,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     }
     renderReviews(result.data);
   }
-  form.addEventListener('submit', async function(event){
-    event.preventDefault();
-    const button = form.querySelector('button[type="submit"]');
-    const data = new FormData(form);
-    const payload = {
-      name: String(data.get('name') || '').trim(),
-      rating: Number(data.get('rating')),
-      message: String(data.get('message') || '').trim(),
-      status: 'pending'
-    };
-    if (payload.name.length < 2 || payload.message.length < 5) {
-      showMessage('Проверьте имя и текст отзыва.', true);
-      return;
-    }
-    button.disabled = true;
-    showMessage('Отправляем отзыв…', false);
-    const result = await client.from('reviews').insert(payload);
-    button.disabled = false;
-    if (result.error) {
-      console.error('Review submit error:', result.error);
-      showMessage('Не удалось отправить отзыв. Попробуйте ещё раз позже.', true);
-      return;
-    }
-    form.reset();
-    showMessage('Спасибо! Отзыв отправлен и появится после проверки.', false);
-  });
   loadReviews();
 })();
 </script>
