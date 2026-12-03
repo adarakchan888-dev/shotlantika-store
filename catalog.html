@@ -1577,7 +1577,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <label>Платформа<select name="platform" id="modal-order-platform" required><option value="">Выбери платформу</option></select></label>
 <div id="modal-region-wrap"><label id="modal-region-label">Регион аккаунта<input name="region" id="modal-order-region" type="text" placeholder="Например: Украина, Индонезия, Европа" maxlength="80"></label></div>
 <label id="modal-xbox-confirm-wrap" class="modal-xbox-confirm" hidden><input type="checkbox" name="xboxRegionConfirm" id="modal-xbox-confirm" value="yes" required><span>Подтверждаю, что мой аккаунт Xbox зарегистрирован не в России, Беларуси, Казахстане или Турции. Я проверил регион аккаунта и понимаю, что покупка для аккаунтов этих регионов недоступна.</span></label>
-<label id="modal-account-service-wrap" class="modal-account-service" hidden><input type="checkbox" name="accountService" id="modal-account-service" value="yes"><span>Мне нужно создать аккаунт PlayStation или Xbox.</span></label>
+<label id="modal-account-service-wrap" class="modal-account-service" hidden><input type="checkbox" name="accountService" id="modal-account-service" value="yes"><span>Мне нужно создать аккаунт PlayStation или Xbox (+150 ₽).</span></label>
 <label>Комментарий<textarea name="comment" rows="3" placeholder="Дополнительные пожелания или вопросы" maxlength="500"></textarea></label>
 <button class="modal-contact" type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
 <p class="modal-order-hint" id="modal-order-hint" aria-live="polite">После отправки заявки администратор свяжется с вами в VK. Среднее время ответа — 5–15 минут.</p>
@@ -1698,7 +1698,7 @@ function renderGtaStandard(){
   '</div>'+
   '<div class="gta-market-regions"><div class="detail-kicker">Доступные регионы</div>'+o.region+'</div>';
  document.getElementById('modal-content').innerHTML=
-  '<div class="gta-market-price"><div><span>Стоимость выбранного варианта</span><strong>'+o.price.toLocaleString('ru-RU')+' ₽</strong></div></div>'+
+  '<div class="gta-market-price"><div><span>Стоимость выбранного варианта</span><strong>'+(o.price+(accountService.checked?150:0)).toLocaleString('ru-RU')+' ₽</strong></div></div>'+ 
   '<div class="gta-market-description"><strong>Стандартное издание GTA VI (Standard Edition).</strong> Выберите подходящую платформу и регион в блоке под обложкой. После выбора здесь отобразится стоимость выбранного варианта.</div>'+
   '<div class="detail-note">Перед отправкой заявки проверьте выбранную платформу и регион. Итоговые условия и наличие администратор подтвердит при согласовании заказа.</div>';
  options.querySelectorAll('.gta-market-option').forEach(button=>{
@@ -1716,6 +1716,7 @@ const xboxConfirmWrap=document.getElementById('modal-xbox-confirm-wrap');
 const xboxConfirm=document.getElementById('modal-xbox-confirm');
 const accountServiceWrap=document.getElementById('modal-account-service-wrap');
 const accountService=document.getElementById('modal-account-service');
+accountService.addEventListener('change',()=>{if(isGtaStandardOrder)renderGtaStandard();});
 const platformSelect=document.getElementById('modal-order-platform');
 function updatePlatformFields(){
   const isXbox=platformSelect.value.startsWith('Xbox');
@@ -1940,7 +1941,7 @@ const modalOrderForm=document.getElementById('modal-order-form');
 function orderProductNote(){
  if(isUfc6Order){return 'Товар: UFC 6, аккаунт, способ активации '+ufc6Choice+', стоимость '+(ufc6Choice==='P2'?'1 000':'2 900')+' ₽.';}
  if(isTwoPlayerBundleOrder){const price=twoPlayerBundleChoice==='PS4'?2000:2200;return 'Выбран вариант: аккаунт с играми для '+twoPlayerBundleChoice+'. Стоимость: '+price.toLocaleString('ru-RU')+' ₽. Полный сборник из 21 игры, P3-активация.';}
- if(isGtaStandardOrder){const o=gtaStandardOptions[gtaStandardChoice];return 'Вариант покупки: '+o.label+'. Стоимость: '+o.price.toLocaleString('ru-RU')+' ₽. Регион: '+o.region+'.';}
+ if(isGtaStandardOrder){const o=gtaStandardOptions[gtaStandardChoice];const total=o.price+(accountService.checked?150:0);return 'Вариант покупки: '+o.label+'. Стоимость: '+o.price.toLocaleString('ru-RU')+' ₽.'+(accountService.checked?' Создание аккаунта: +150 ₽.':'')+' Итого: '+total.toLocaleString('ru-RU')+' ₽. Регион: '+o.region+'.';}
  if(isGtaAccountsOrder){
    const v=gtaVariantOptions[gtaVariantSelect.value];
    return 'Товар: GTA VI, издание '+v.edition+' Edition, способ доступа '+v.access+', стоимость '+v.price.toLocaleString('ru-RU')+' ₽.';
@@ -1959,7 +1960,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     phone:data.get('phone'),
     platform:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].platform:((isGtaAccountsOrder||isUfc6Order)?'PS5':(isTwoPlayerBundleOrder?twoPlayerBundleChoice:(isFightingBundleOrder?'PS4 / PS5':data.get('platform')))),
     region:isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isUfc6Order||isTwoPlayerBundleOrder||isFightingBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region'))),
-    comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+gtaVariantOptions[data.get('variant')].edition+' Edition, '+gtaVariantOptions[data.get('variant')].access+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+200 ₽).':''].filter(Boolean).join(' | ')
+    comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+gtaVariantOptions[data.get('variant')].edition+' Edition, '+gtaVariantOptions[data.get('variant')].access+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+150 ₽).':''].filter(Boolean).join(' | ')
   };
 
   button.disabled=true;
