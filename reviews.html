@@ -119,6 +119,179 @@ main{padding:72px 0 70px}
 .reviews-empty{border-color:rgba(105,150,195,.35)!important;background:rgba(13,23,36,.78)!important;color:#aebfd1!important}
 .kicker{color:#c3d4e2!important}
 
+
+/* Match the shared SHOTLANTIKA site layout and blue theme */
+:root{
+  --bg:#070b14;
+  --panel:#101827;
+  --gold:#4da3ff;
+  --gold-soft:#8bc7ff;
+  --muted:#9aa9bd;
+  --line:rgba(77,163,255,.2);
+  --white:#f2f7ff;
+  color-scheme:dark;
+}
+html{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  min-width:320px;
+  overflow-x:clip;
+  background-color:#070b14;
+  background-image:
+    radial-gradient(ellipse at 50% 0%,rgba(0,91,187,.22),transparent 46%),
+    linear-gradient(180deg,rgba(5,10,20,.78),rgba(5,9,18,.94)),
+    url("fon.png");
+  background-position:center top;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+.wrap{width:min(1200px,calc(100% - 48px));}
+.brand-name{color:#d8eaff!important;text-shadow:0 0 14px #168cff55!important}
+.mark{
+  color:#e7f4ff!important;
+  border-color:#398fe8!important;
+  background:linear-gradient(145deg,#102b4b,#080e1a)!important;
+  box-shadow:inset 0 0 0 2px #4da3ff24,0 0 16px #168cff30!important;
+  text-shadow:0 0 12px #4da3ff66!important;
+}
+.top{
+  position:relative!important;
+  z-index:20!important;
+  margin:0!important;
+  padding:0 max(24px,calc((100% - 1180px)/2))!important;
+  width:100%!important;
+  max-width:none!important;
+  height:78px!important;
+  gap:24px!important;
+  border:1px solid rgba(91,166,245,.25)!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-top:0!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(49,139,231,.18),transparent 48%),
+    linear-gradient(115deg,rgba(17,35,59,.96),rgba(8,17,31,.94) 58%,rgba(13,28,48,.96))!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(206,231,255,.07),0 0 24px rgba(35,128,220,.07)!important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.top nav{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+}
+.top nav a{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:46px!important;
+  padding:12px 21px!important;
+  border:1px solid rgba(105,180,255,.22)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,rgba(49,119,190,.18),rgba(22,52,84,.34))!important;
+  color:#e4efff!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  letter-spacing:.01em!important;
+  white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(220,238,255,.07),0 4px 14px rgba(0,0,0,.14)!important;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s!important;
+}
+.top nav a[aria-current="page"]{
+  color:#fff!important;
+  border-color:rgba(112,185,255,.58)!important;
+  background:linear-gradient(135deg,rgba(54,143,229,.34),rgba(29,78,130,.42))!important;
+  box-shadow:inset 0 1px 0 rgba(230,244,255,.12),0 0 18px rgba(48,139,226,.16)!important;
+}
+.top nav a:hover{
+  color:#fff!important;
+  border-color:rgba(130,197,255,.58)!important;
+  background:linear-gradient(135deg,rgba(57,145,235,.32),rgba(25,82,145,.24))!important;
+  box-shadow:0 0 20px rgba(45,137,231,.2)!important;
+  transform:none!important;
+}
+main{padding:82px 0 70px}
+.kicker{color:#c3d4e2!important}
+.review-submit-section{border-color:rgba(105,180,255,.32)!important}
+.review-submit-section h2{color:#edf5ff!important}
+.review-form input:focus,.review-form select:focus,.review-form textarea:focus{border-color:#68b5ff!important}
+.review-submit{background:linear-gradient(110deg,#1674d2,#42a5ff)!important;color:#fff!important}
+.review-status,.review-stars{color:#8fcaff!important}
+.review-card{border-color:rgba(105,150,195,.24)!important}
+.review-card:hover{border-color:rgba(112,185,255,.58)!important}
+.review-card strong{color:#edf5ff!important}
+.review-message{color:#c7d5e5!important}
+.review-date{color:#91a5b9!important}
+.footer{align-items:flex-start}
+@media(min-width:1100px){main{padding-top:82px}}
+@media(min-width:761px) and (max-width:1099px){
+  .wrap{width:min(100% - 40px,980px)}
+  .top{gap:16px!important}
+  .top nav{gap:7px!important}
+  .top nav a{padding:10px 15px!important}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:10px}
+  .wrap{width:calc(100% - 30px)!important}
+  .top{
+    width:100%!important;
+    height:auto!important;
+    min-height:70px!important;
+    margin:0!important;
+    padding:12px 15px 9px!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px 12px!important;
+    border-radius:0!important;
+  }
+  .top .brand{gap:9px!important;min-width:0}
+  .top .mark{width:36px!important;height:36px!important;flex:0 0 36px;font-size:28px!important}
+  .top .brand-name{font-size:23px!important;letter-spacing:1px!important}
+  .top nav{
+    order:2;
+    width:100%;
+    min-width:0;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    justify-content:space-between;
+    gap:5px!important;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:5px 0 2px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{
+    flex:0 0 auto;
+    min-height:38px!important;
+    padding:8px 11px!important;
+    font-size:12px!important;
+  }
+  main{padding:55px 0 48px}
+  .heading{font-size:clamp(34px,9vw,48px);line-height:1.08;letter-spacing:-1px}
+  .intro{font-size:14px}
+  .review-submit-section{padding:22px 18px;border-radius:14px}
+  .review-form{grid-template-columns:1fr}
+  .review-form label:nth-child(3){grid-column:auto}
+  .review-submit{width:100%}
+  .reviews-list{grid-template-columns:1fr;gap:12px}
+  .review-card{padding:19px;border-radius:13px}
+  .footer{width:calc(100% - 30px)!important;display:block;line-height:2.2}
+  body{background-attachment:scroll;background-position:center top}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 24px)!important}
+  .top{padding-left:12px!important;padding-right:12px!important}
+  .top .brand{gap:7px}
+  .top .brand-name{font-size:20px!important;letter-spacing:.5px!important}
+  .top nav{gap:2px!important}
+  .top nav a{padding:7px 8px!important;font-size:11px!important}
+}
+
 </style>
 </head>
 <body>
