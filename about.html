@@ -1543,6 +1543,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .journey-signoff{font-size:10px;line-height:1.8}
  .journey-signoff span{display:block}
 }
+
+/* Requested refinements: larger section labels, no decorative glyphs */
+.journey-hero>.eyebrow,.journey-section-heading .eyebrow,.journey-finale>.eyebrow{
+  font-size:13px!important;
+  line-height:1.5!important;
+  letter-spacing:3.4px!important;
+  font-weight:800!important;
+}
+.journey-card-symbol,.journey-orbit,.journey-cta span{display:none!important}
+.journey-cta{gap:0!important}
+@media(max-width:700px){
+ .journey-hero>.eyebrow,.journey-section-heading .eyebrow,.journey-finale>.eyebrow{
+   font-size:11px!important;letter-spacing:2.4px!important
+ }
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1563,7 +1578,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="about about-redesign about-journey">
   <div class="journey-hero">
     <div class="eyebrow">01 / ИСТОРИЯ SHOTLANTIKA</div>
-    <div class="journey-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
     <h1>МЫ ТОЛЬКО<br><span>НАЧИНАЕМ</span></h1>
     <p class="about-intro">Игры, которые хочется проходить. Подборки, которые помогают найти своё.</p>
     <p class="journey-lead">SHOTLANTIKA — молодой проект и небольшая команда, которая начинает собственный путь в мире цифровых игровых продуктов. Мы открываем для себя эту сферу с другой стороны: не только как игроки, но и как люди, которым хочется помогать другим находить интересные игры и предложения.</p>
@@ -1583,19 +1597,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="about-grid journey-grid">
     <article class="about-card about-card-main journey-card">
       <span class="about-number">01 / КАТАЛОГ</span>
-      <div class="journey-card-symbol" aria-hidden="true">⌖</div>
       <h3>Игры для разных историй</h3>
       <p>Собираем каталог цифровых игр и тематических подборок для PlayStation и Xbox. Приключения, открытые миры, гонки, экшен, кооператив и другие жанры — у каждого игрока свой способ провести время.</p>
     </article>
     <article class="about-card journey-card">
       <span class="about-number">02 / ВЫБОР</span>
-      <div class="journey-card-symbol" aria-hidden="true">✧</div>
       <h3>Понятно до заказа</h3>
       <p>У каждого предложения есть описание. Мы помогаем заранее разобраться, что входит в покупку, какие варианты доступны и какие условия важно учитывать.</p>
     </article>
     <article class="about-card journey-card">
       <span class="about-number">03 / ПОДДЕРЖКА</span>
-      <div class="journey-card-symbol" aria-hidden="true">↗</div>
       <h3>На связи, когда нужно</h3>
       <p>Отвечаем на вопросы по покупке, объясняем порядок получения и помогаем разобраться с активацией и использованием товара.</p>
     </article>
@@ -1621,7 +1632,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <span class="eyebrow">04 / ПРОДОЛЖЕНИЕ СЛЕДУЕТ</span>
     <h2>ЭТО ТОЛЬКО<br><span>ПЕРВАЯ ГЛАВА</span></h2>
     <p>Впереди — новые игры, подборки, идеи и улучшения. Мы не обещаем мгновенно стать крупнейшим игровым магазином. Наша цель — расти постепенно и заслуживать доверие каждым выполненным заказом.</p>
-    <a class="journey-cta" href="catalog.html">ОТКРЫТЬ КАТАЛОГ <span aria-hidden="true">↗</span></a>
+    <a class="journey-cta" href="catalog.html">ОТКРЫТЬ КАТАЛОГ</a>
     <div class="journey-signoff">SHOTLANTIKA <span>— ПРИКЛЮЧЕНИЕ ТОЛЬКО НАЧИНАЕТСЯ.</span></div>
   </div>
 </section>
