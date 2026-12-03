@@ -1386,6 +1386,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .top nav a{padding:9px 12px!important;font-size:12px!important}
 }
 
+.phone-contact{cursor:pointer}
+.phone-contact summary{display:flex;flex-direction:column;justify-content:space-between;gap:22px;list-style:none;min-height:100%;outline:none}
+.phone-contact summary::-webkit-details-marker{display:none}
+.phone-contact[open] summary{gap:12px}
+.phone-contact .phone-number{display:inline-block;width:max-content;max-width:100%;color:#e3c58a;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:.5px;overflow-wrap:anywhere}
+.phone-contact .phone-number:hover{text-decoration:underline}
+.phone-contact[open] .contact-action{margin-top:2px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1413,6 +1420,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <strong>Администратор SHOTLANTIKA</strong>
       <span class="contact-action">Связаться с администратором ↗</span>
     </a>
+    <details class="contact-card phone-contact">
+      <summary>
+        <span class="contact-label">ТЕЛЕФОН ДЛЯ СВЯЗИ</span>
+        <strong>Номер телефона</strong>
+        <span class="contact-action">Нажмите, чтобы посмотреть номер +</span>
+      </summary>
+      <a class="phone-number" href="tel:+79892643138">8 989 264-31-38</a>
+      <span class="contact-action">Нажмите на номер, чтобы позвонить</span>
+    </details>
   </div>
 </section>
 </main>
