@@ -1699,6 +1699,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .review-status{min-height:20px;margin:0;color:#d8b46a;font-size:12px;line-height:1.5}
 @media(max-width:760px){.reviews-section{padding:24px 18px}.reviews-layout{grid-template-columns:1fr}.reviews-section .reviews-head{display:block}}
 
+
+/* SHOTLANTIKA x GTA VI — oversized street-art treatment */
+.home-feature.graffiti-feature{min-height:570px;align-items:center;padding:clamp(28px,5vw,58px);border:1px solid #ff4d9d66;background-image:linear-gradient(90deg,rgba(5,6,12,.94) 0%,rgba(5,6,12,.76) 48%,rgba(5,6,12,.18) 100%),url("gta6-background.jpg");background-position:center;background-size:cover;box-shadow:inset 0 0 90px #070711aa,0 18px 55px #0008}
+.home-feature.graffiti-feature:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 34px,rgba(255,255,255,.025) 35px 36px),radial-gradient(ellipse at 70% 40%,rgba(255,44,145,.22),transparent 42%);pointer-events:none}
+.graffiti-copy{max-width:760px;width:100%;position:relative;z-index:1}
+.graffiti-kicker{display:inline-block;color:#fff;font-size:11px;font-weight:900;letter-spacing:4px;text-transform:uppercase;padding:8px 13px;border-left:4px solid #ff3e9b;background:#14101cdd;transform:skew(-8deg);box-shadow:5px 5px 0 #ff3e9b44}
+.graffiti-lockup{position:relative;margin:22px 0 26px;max-width:780px;isolation:isolate}
+.graffiti-shot{position:relative;width:max-content;max-width:100%;font-family:"Bowlby One SC",Impact,sans-serif;font-size:clamp(48px,9.3vw,112px);font-weight:900;line-height:.9;letter-spacing:-3px;white-space:nowrap;transform:rotate(-3deg) skew(-7deg);color:#fff;background:linear-gradient(180deg,#fff 0%,#e9f4ff 42%,#9fb5cb 43%,#fff 58%,#b5c5d5 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px #fff;text-shadow:4px 5px 0 #ff3195,8px 9px 0 #29172f;filter:drop-shadow(0 0 15px #ff3d9b88)}
+.graffiti-shot:after{content:"";position:absolute;left:2%;right:-2%;bottom:-9px;height:7px;background:linear-gradient(90deg,#ff3e9b, #ffb3d5 55%,transparent);transform:skew(-25deg);box-shadow:0 0 15px #ff3e9b}
+.graffiti-gta{display:flex;align-items:center;gap:14px;margin:16px 0 0 8%;transform:rotate(-2deg);width:max-content;max-width:90%}
+.graffiti-gta span{font-family:"Anton",Impact,sans-serif;font-size:clamp(64px,11vw,132px);line-height:.78;letter-spacing:2px;color:#ff4a9f;-webkit-text-stroke:2px #fff;text-shadow:4px 5px 0 #3b1735,8px 9px 0 #111;filter:drop-shadow(0 0 15px #ff3e9b99)}
+.graffiti-gta strong{font-family:"Bowlby One SC",Impact,sans-serif;font-size:clamp(100px,18vw,208px);line-height:.7;letter-spacing:-8px;color:#fff;-webkit-text-stroke:3px #ff4a9f;text-shadow:5px 6px 0 #35132e,10px 12px 0 #080910,0 0 25px #ff3e9b;transform:skew(-9deg)}
+.graffiti-x{position:absolute;right:5%;top:5%;font-family:"Anton",Impact,sans-serif;font-size:clamp(50px,8vw,90px);line-height:1;color:#ffb5d8;text-shadow:3px 4px 0 #42152f,0 0 18px #ff3e9b;transform:rotate(12deg)}
+.home-feature.graffiti-feature .graffiti-copy>p{max-width:610px;color:#f0eaf0;font-size:14px;line-height:1.75;text-shadow:0 2px 8px #000}
+.home-feature.graffiti-feature .collab-note{max-width:600px;color:#d7c6d4;font-size:10px;letter-spacing:.5px;text-transform:none}
+.home-feature.graffiti-feature .btn{background:#ff419b;color:#160b14;box-shadow:5px 5px 0 #5c1a45;font-weight:900}
+@media(max-width:600px){
+ .home-feature.graffiti-feature{min-height:520px;padding:24px 18px;background-position:58% center}
+ .graffiti-kicker{font-size:9px;letter-spacing:2px}
+ .graffiti-lockup{margin:24px 0 22px}
+ .graffiti-shot{font-size:clamp(39px,10.5vw,62px);letter-spacing:-2px;white-space:normal;line-height:1}
+ .graffiti-gta{margin:22px 0 0 3%;gap:10px}
+ .graffiti-gta span{font-size:clamp(52px,15vw,80px)}
+ .graffiti-gta strong{font-size:clamp(105px,29vw,150px)}
+ .graffiti-x{right:1%;top:-13%;font-size:52px}
+ .home-feature.graffiti-feature .graffiti-copy>p{font-size:13px;line-height:1.65}
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1716,7 +1743,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <body>
 <header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html">Каталог</a><a href="about.html">О магазине</a><a href="reviews.html">Отзывы</a><a href="/contacts.html">Контакты</a></nav></header>
 <main class="wrap home-main">
-<section class="feature home-feature"><div class="feature-layout"><div class="feature-copy"><div class="eyebrow">SHOTLANTIKA × GTA VI · ТЕМАТИЧЕСКАЯ КОЛЛАБОРАЦИЯ</div><div class="gta-title-row"><h1 class="gta-logo">GRAND THEFT AUTO <span>VI</span></h1><div class="gta-collab-mark"><span>SHOTLANTIKA</span><b>×</b><span>GTA VI</span></div></div><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории. SHOTLANTIKA присоединяется к этому ожиданию со своей тематической игровой коллаборацией — для всех, кто вместе с нами считает дни до возвращения в Вайс-Сити.</p><div class="collab-note">Фанатская тематическая коллаборация SHOTLANTIKA. Не является официальным партнёрством с Rockstar Games.</div><a class="btn" href="catalog.html">ПЕРЕЙТИ В КАТАЛОГ</a></div></div>
+<section class="feature home-feature graffiti-feature"><div class="feature-layout"><div class="feature-copy graffiti-copy"><div class="graffiti-kicker">VICE CITY · SPECIAL FAN COLLAB</div><div class="graffiti-lockup" aria-label="SHOTLANTIKA и GTA VI"><div class="graffiti-shot">SHOTLANTIKA</div><div class="graffiti-gta"><span>GTA</span><strong>VI</strong></div><div class="graffiti-x">×</div></div><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории. SHOTLANTIKA присоединяется к этому ожиданию со своей тематической игровой коллаборацией — для всех, кто вместе с нами считает дни до возвращения в Вайс-Сити.</p><div class="collab-note">Фанатская тематическая коллаборация SHOTLANTIKA. Не является официальным партнёрством с Rockstar Games.</div><a class="btn" href="catalog.html">ПЕРЕЙТИ В КАТАЛОГ</a></div></div>
 <section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg" class="poster-open" data-poster="gta6-poster-1.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg" class="poster-open" data-poster="gta6-poster-2.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg" class="poster-open" data-poster="gta6-poster-3.jpg" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section>
 </section>
 
