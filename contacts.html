@@ -1393,6 +1393,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .phone-contact .phone-number{display:inline-block;width:max-content;max-width:100%;color:#e3c58a;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:.5px;overflow-wrap:anywhere}
 .phone-contact .phone-number:hover{text-decoration:underline}
 .phone-contact[open] .contact-action{margin-top:2px}
+
+/* Phone number popup */
+.phone-trigger{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;appearance:none}
+.phone-trigger:hover{border-color:#477fb4!important;transform:translateY(-2px)}
+.phone-modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,13,.82);backdrop-filter:blur(8px)}
+.phone-modal.open{display:flex}
+.phone-modal-box{position:relative;width:min(440px,100%);padding:32px 28px;background:linear-gradient(145deg,#171d27,#0c1119);border:1px solid #4779a8;border-radius:16px;box-shadow:0 24px 80px #000b;text-align:center}
+.phone-modal-box h2{margin:0 34px 18px 0;text-align:left;font-size:23px;color:#edf5ff}
+.phone-modal-info{margin:0 0 10px;color:#c5d2df;font-size:13px;line-height:1.7;text-align:left}
+.phone-modal-hint{margin:0 0 22px;color:#91a5b9;font-size:12px;line-height:1.65;text-align:left}
+.phone-modal-number{display:flex;justify-content:center;align-items:center;min-height:54px;padding:14px 18px;border:1px solid #477fb4;border-radius:11px;background:linear-gradient(135deg,#183451,#10243a);color:#eaf4ff!important;font-size:23px;font-weight:800;letter-spacing:.5px;box-shadow:0 0 22px #327ec52a}
+.phone-modal-close{position:absolute;top:12px;right:13px;width:36px;height:36px;border:1px solid #385b7e;border-radius:50%;background:#14263a;color:#eaf4ff;font-size:23px;cursor:pointer}
+@media(max-width:480px){.phone-modal-box{padding:28px 20px}.phone-modal-box h2{font-size:21px}.phone-modal-number{font-size:21px}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1420,19 +1434,45 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <strong>Администратор SHOTLANTIKA</strong>
       <span class="contact-action">Связаться с администратором ↗</span>
     </a>
-    <details class="contact-card phone-contact">
-      <summary>
-        <span class="contact-label">ТЕЛЕФОН ДЛЯ СВЯЗИ</span>
-        <strong>Номер телефона</strong>
-        <span class="contact-action">Нажмите, чтобы посмотреть номер +</span>
-      </summary>
-      <a class="phone-number" href="tel:+79892643138">8 989 264-31-38</a>
-      <span class="contact-action">Номер привязан к MAX и Telegram.</span>
-      <span class="contact-action">В Telegram ответ может поступать немного дольше из-за ограничений связи.</span>
-      <span class="contact-action">Нажмите на номер, чтобы позвонить</span>
-    </details>
+    <button class="contact-card phone-trigger" type="button" id="phone-open">
+      <span class="contact-label">ТЕЛЕФОН ДЛЯ СВЯЗИ</span>
+      <strong>Номер телефона</strong>
+      <span class="contact-action">Посмотреть номер ↗</span>
+    </button>
   </div>
 </section>
 </main>
 <footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются администратором при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает администратора передать товар на указанных на сайте условиях.</p><p class="legal-notice"><strong>ИСПОЛЬЗОВАНИЕ ТОВАРНЫХ ЗНАКОВ</strong>Любые сторонние товарные знаки, названия брендов и продуктов, упомянутые на этом сайте, используются исключительно для идентификации соответствующих товаров и услуг и, где это применимо, для указания целевого назначения или совместимости. Упоминание таких обозначений не подразумевает аффилированности, разрешения, спонсорства или одобрения со стороны их владельцев, если прямо не указано иное.</p></footer>
+
+<div class="phone-modal" id="phone-modal" aria-hidden="true">
+  <div class="phone-modal-box" role="dialog" aria-modal="true" aria-labelledby="phone-modal-title">
+    <button class="phone-modal-close" type="button" id="phone-close" aria-label="Закрыть">×</button>
+    <h2 id="phone-modal-title">Телефон для связи</h2>
+    <p class="phone-modal-info">Номер привязан к MAX и Telegram.</p>
+    <p class="phone-modal-hint">В Telegram ответ может поступать немного дольше из-за ограничений связи. Нажмите на номер ниже, чтобы позвонить.</p>
+    <a class="phone-modal-number" href="tel:+79892643138">8 989 264-31-38</a>
+  </div>
+</div>
+<script>
+(() => {
+  const modal = document.getElementById('phone-modal');
+  const openButton = document.getElementById('phone-open');
+  const closeButton = document.getElementById('phone-close');
+  if (!modal || !openButton || !closeButton) return;
+  const close = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    openButton.focus();
+  };
+  openButton.addEventListener('click', () => {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    closeButton.focus();
+  });
+  closeButton.addEventListener('click', close);
+  modal.addEventListener('click', event => { if (event.target === modal) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) close(); });
+})();
+</script>
+
 </body></html>
