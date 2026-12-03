@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#08090c">
+<title>Модерация отзывов — SHOTLANTIKA</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090c;--panel:#111319;--gold:#d8b46a;--muted:#92939b;--line:#282a31;--white:#f4f2ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif}
+.wrap{width:min(920px,calc(100% - 32px));margin:40px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+h1{font-size:clamp(25px,5vw,36px);margin:0;color:#e3c58a}h2{font-size:20px;margin:0 0 16px}
+a{color:var(--gold);text-decoration:none}.panel{padding:24px;background:var(--panel);border:1px solid var(--line);margin-bottom:20px}
+form{display:grid;gap:14px;max-width:480px}label{display:grid;gap:7px;color:#d8d3c8;font-size:13px}
+input{padding:13px;background:#0b0c11;color:var(--white);border:1px solid #343039;font:inherit}
+button{border:0;padding:12px 16px;background:var(--gold);color:#14110b;font-weight:800;cursor:pointer}
+button.secondary{background:#282a31;color:var(--white)}button.reject{background:#542c31;color:#ffe1e1}
+button:disabled{opacity:.5;cursor:wait}.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.status{min-height:20px;color:var(--gold);font-size:13px}
+.review{padding:18px 0;border-top:1px solid var(--line)}.review:first-child{border-top:0}
+.review-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.review-meta{color:var(--muted);font-size:12px}.review-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;color:#d3cec4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{font-size:11px;padding:5px 9px;border:1px solid var(--line);color:var(--gold)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><h1>SHOTLANTIKA · Отзывы</h1><a href="index.html">На сайт ↗</a></header>
+<section class="panel" id="loginPanel">
+<h2>Вход администратора</h2>
+<p class="muted">Войдите с почтой и паролем, которые вы создали в Supabase Authentication.</p>
+<form id="loginForm">
+<label>Электронная почта<input type="email" name="email" autocomplete="username" required></label>
+<label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+<button type="submit">ВОЙТИ</button>
+<p class="status" id="loginStatus" role="status"></p>
+</form>
+</section>
+<section class="panel" id="adminPanel" hidden>
+<div class="review-head"><h2>Управление отзывами</h2><button class="secondary" id="logoutButton" type="button">Выйти</button></div>
+<p class="muted">Публикуйте отзывы, которые прошли проверку. Отклонённые отзывы не видны посетителям.</p>
+<p class="status" id="adminStatus" role="status"></p>
+<div id="reviewsAdmin"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const client=window.supabase.createClient("https://eaimhwgiuzcwchnblqjt.supabase.co","sb_publishable_myH9ILyckh13NCcvkQkFFA_kR9lZGwM");
+const loginPanel=document.getElementById('loginPanel');
+const adminPanel=document.getElementById('adminPanel');
+const loginForm=document.getElementById('loginForm');
+const loginStatus=document.getElementById('loginStatus');
+const adminStatus=document.getElementById('adminStatus');
+const reviewsAdmin=document.getElementById('reviewsAdmin');
+function setStatus(el,msg,error){el.textContent=msg;el.style.color=error?'#e58a8a':'#d8b46a'}
+function statusLabel(s){return s==='pending'?'На проверке':s==='published'?'Опубликован':'Отклонён'}
+function makeButton(label,cls,handler){const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.addEventListener('click',handler);return b}
+async function loadReviews(){
+setStatus(adminStatus,'Загружаем отзывы…',false);
+const {data,error}=await client.from('reviews').select('*').order('created_at',{ascending:false});
+if(error){setStatus(adminStatus,'Ошибка загрузки: '+error.message,true);return}
+reviewsAdmin.replaceChildren();
+if(!data.length){reviewsAdmin.textContent='Отзывов пока нет.';setStatus(adminStatus,'',false);return}
+data.forEach(review=>{
+const card=document.createElement('article');card.className='review';
+const head=document.createElement('div');head.className='review-head';
+const name=document.createElement('strong');name.textContent=review.name+' · '+'★'.repeat(review.rating);
+const pill=document.createElement('span');pill.className='pill';pill.textContent=statusLabel(review.status);
+head.append(name,pill);
+const meta=document.createElement('div');meta.className='review-meta';meta.textContent=new Date(review.created_at).toLocaleString('ru-RU');
+const body=document.createElement('p');body.className='review-text';body.textContent=review.message;
+const actions=document.createElement('div');actions.className='actions';
+if(review.status!=='published')actions.appendChild(makeButton('Опубликовать','',()=>updateStatus(review.id,'published')));
+if(review.status!=='rejected')actions.appendChild(makeButton('Отклонить','reject',()=>updateStatus(review.id,'rejected')));
+if(review.status!=='pending')actions.appendChild(makeButton('Вернуть на проверку','secondary',()=>updateStatus(review.id,'pending')));
+card.append(head,meta,body,actions);reviewsAdmin.appendChild(card);
+});
+setStatus(adminStatus,'Всего отзывов: '+data.length,false);
+}
+async function updateStatus(id,status){
+setStatus(adminStatus,'Сохраняем…',false);
+const {error}=await client.from('reviews').update({status}).eq('id',id);
+if(error){setStatus(adminStatus,'Не удалось изменить статус: '+error.message,true);return}
+await loadReviews();
+}
+async function showSession(){
+const {data}=await client.auth.getSession();
+if(data.session){loginPanel.hidden=true;adminPanel.hidden=false;await loadReviews()}
+else{loginPanel.hidden=false;adminPanel.hidden=true}
+}
+loginForm.addEventListener('submit',async e=>{
+e.preventDefault();const button=loginForm.querySelector('button');button.disabled=true;setStatus(loginStatus,'Выполняется вход…',false);
+const f=new FormData(loginForm);
+const {error}=await client.auth.signInWithPassword({email:String(f.get('email')),password:String(f.get('password'))});
+button.disabled=false;
+if(error){setStatus(loginStatus,'Не удалось войти. Проверьте почту и пароль.',true);return}
+loginForm.reset();await showSession();
+});
+document.getElementById('logoutButton').addEventListener('click',async()=>{
+await client.auth.signOut();await showSession();
+});
+client.auth.onAuthStateChange((_event,session)=>{
+if(!session){loginPanel.hidden=false;adminPanel.hidden=true}
+});
+showSession();
+})();
+</script>
+</body>
+</html>
