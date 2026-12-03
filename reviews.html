@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b14">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b14"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5"><link rel="shortcut icon" href="/favicon.svg?v=5"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Отзывы покупателей — SHOTLANTIKA</title><meta name="description" content="Отзывы покупателей SHOTLANTIKA. Реальные впечатления клиентов о покупках."><link rel="canonical" href="https://shotlantika.ru/reviews.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +22,43 @@
 .form-note,.review-status{grid-column:1/-1;margin:0}
 .review-status{min-height:18px;color:var(--gold);font-size:12px}
 @media(max-width:600px){.review-submit-section{padding:21px 17px}.review-form{grid-template-columns:1fr}.review-form label:nth-child(3){grid-column:auto}.review-submit{width:100%}}
+
+/* SHOTLANTIKA shared visual system */
+:root{--bg:#08090c;--panel:#111319;--gold:#d8b46a;--muted:#92939b;--line:#282a31;--white:#f4f2ec;color-scheme:dark}
+body{background-color:#08080d;background-image:linear-gradient(rgba(7,7,12,.82),rgba(7,7,12,.88)),url("fon.png");background-position:center top;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+.brand-name{font-weight:400;text-transform:uppercase;line-height:1;text-shadow:0 0 12px #d8b46a30}
+.mark{font-weight:400;line-height:1;letter-spacing:-2px;text-shadow:0 0 10px #d8b46a55;box-shadow:inset 0 0 0 2px #d8b46a20,0 0 12px #d8b46a18}
+.top{gap:24px}
+.top nav{gap:10px!important;align-items:center;flex-wrap:wrap}
+.top nav a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 21px;border:1px solid rgba(105,180,255,.22);border-radius:999px;background:linear-gradient(135deg,rgba(49,119,190,.18),rgba(22,52,84,.34));color:#e4efff;font-size:14px;font-weight:700;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(220,238,255,.07),0 4px 14px rgba(0,0,0,.14)}
+.top nav a[aria-current="page"]{color:#fff;border-color:rgba(112,185,255,.58);background:linear-gradient(135deg,rgba(54,143,229,.34),rgba(29,78,130,.42));box-shadow:inset 0 1px 0 rgba(230,244,255,.12),0 0 18px rgba(48,139,226,.16)}
+.top nav a:hover{color:#fff;border-color:rgba(130,197,255,.58);background:linear-gradient(135deg,rgba(57,145,235,.32),rgba(25,82,145,.24));box-shadow:0 0 20px rgba(45,137,231,.2)}
+main{padding:72px 0 70px}
+.kicker{color:#c3d4e2;letter-spacing:5px;text-shadow:0 0 12px #a8c9e955}
+.heading{font-family:Inter,Arial,sans-serif;font-size:clamp(38px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:18px 0 16px;max-width:760px}
+.intro{color:#92939b;max-width:540px;font-size:15px;line-height:1.7;margin:0 0 32px}
+.review-submit-section{margin:0 0 34px;padding:32px;border:1px solid #55472f;border-radius:18px;background:linear-gradient(135deg,#14151b,#0d0e13);box-shadow:0 12px 35px #0004}
+.review-submit-section h2{font-size:30px;margin:0 0 10px;color:#f4f2ec}
+.form-intro,.form-note{font-size:13px;line-height:1.7}
+.review-form{max-width:760px;gap:15px}
+.review-form label{font-size:13px;gap:8px}
+.review-form input,.review-form select,.review-form textarea{padding:13px 14px;border:1px solid #343039;border-radius:9px;background:#0b0c11;font-size:14px}
+.review-form input:focus,.review-form select:focus,.review-form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b46a14}
+.review-submit{min-height:46px;padding:14px 22px;border-radius:9px;background:var(--gold);font-size:12px;letter-spacing:1px;transition:.2s}
+.review-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.reviews-list{gap:16px}
+.review-card{padding:22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(20,22,29,.96),rgba(12,14,19,.96));box-shadow:0 8px 24px #0003;transition:border-color .2s,transform .2s}
+.review-card:hover{border-color:#80683b;transform:translateY(-2px)}
+.review-card strong{font-size:15px}
+.review-message{font-size:14px;line-height:1.75;color:#c5c0b6}
+.review-date{font-size:11px}
+.reviews-empty{border:1px dashed #45404a;border-radius:14px;background:#11131988;padding:28px}
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:30px 0 45px}
+@media(min-width:1100px){main{padding-top:82px}}
+@media(max-width:760px){.top{height:auto;min-height:70px;gap:8px 12px;padding:12px 0}.top nav{gap:7px!important}.top nav a{min-height:42px;padding:10px 15px;font-size:13px}.wrap{width:calc(100% - 30px)}main{padding:55px 0 48px}.heading{font-size:clamp(34px,9vw,48px);line-height:1.08;letter-spacing:-1px}.intro{font-size:14px}.review-submit-section{padding:22px 18px;border-radius:14px}.review-form{grid-template-columns:1fr}.review-form label:nth-child(3){grid-column:auto}.review-submit{width:100%}.reviews-list{grid-template-columns:1fr;gap:12px}.review-card{padding:19px;border-radius:13px}.footer{display:block;line-height:2.2}}
+@media(max-width:420px){.wrap{width:calc(100% - 24px)}.top{padding-left:12px;padding-right:12px}.top .brand-name{font-size:20px;letter-spacing:.5px}.top nav{gap:2px!important}.top nav a{padding:9px 12px;font-size:12px}}
+@media(max-width:700px){body{background-attachment:scroll;background-position:center top}}
+
 </style>
 </head>
 <body>
