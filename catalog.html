@@ -87,11 +87,7 @@ body{
 @media(max-width:560px){.order-section{padding:22px 18px}.order-fields{grid-template-columns:1fr}.order-submit{width:100%;font-size:10px;padding:14px 10px}}
 
 
-#gta-variant-fields{display:grid;gap:12px;padding:14px;background:#191a20;border:1px solid #55472f}#gta-variant-fields[hidden]{display:none}
-.gta-access-select-label{display:block;margin:0 0 7px;color:#d8d3c8;font-size:12px}
-.gta-access-select{display:block;width:100%;padding:14px 15px;background:#101116;color:#f4f2ec;border:1px solid #80683b;font:inherit;font-size:14px;outline:none;border-radius:0;cursor:pointer}
-.gta-access-select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d8b46a22}
-.gta-access-select option{background:#111319;color:#f4f2ec}.gta-total{display:flex;justify-content:space-between;align-items:center;color:#d8d3c8;font-size:14px}.gta-total strong{color:var(--gold);font-size:20px}
+#gta-variant-fields{display:grid;gap:12px;padding:14px;background:#191a20;border:1px solid #55472f}#gta-variant-fields[hidden]{display:none}.gta-total{display:flex;justify-content:space-between;align-items:center;color:#d8d3c8;font-size:14px}.gta-total strong{color:var(--gold);font-size:20px}
 
 /* Order form inside product modal */
 .modal-order-form{display:grid;gap:12px;margin-top:24px;padding-top:4px}
@@ -1790,12 +1786,13 @@ function renderGtaAccounts(){
    editions.map(edition=>'<button type="button" class="gta-market-option gta-edition-option'+(edition===gtaSelectedEdition?' active':'')+'" data-edition="'+edition+'" aria-pressed="'+(edition===gtaSelectedEdition?'true':'false')+'"><strong>'+edition+' Edition</strong><span>'+(edition==='Standard'?'3 варианта':'2 варианта')+'</span></button>').join('')+
   '</div>'+
   '<div class="detail-kicker">2. Выберите способ доступа</div>'+
-  '<label class="gta-access-select-label" for="gta-access-select">Способ доступа</label>'+
-  '<select id="gta-access-select" class="gta-access-select">'+
+  '<div class="gta-market-option-list">'+
    available.map(([key,value])=>
-    '<option value="'+key+'"'+(key===gtaVariantSelect.value?' selected':'')+'>'+value.label+' — '+value.price.toLocaleString('ru-RU')+' ₽</option>'
+    '<button type="button" class="gta-market-option'+(key===gtaVariantSelect.value?' active':'')+'" data-variant="'+key+'" aria-pressed="'+(key===gtaVariantSelect.value?'true':'false')+'">'+
+     '<strong>Аккаунт · '+value.label+'</strong><span>'+value.price.toLocaleString('ru-RU')+' ₽</span>'+
+    '</button>'
    ).join('')+
-  '</select>'+
+  '</div>'+
   '<div class="gta-market-regions"><div class="detail-kicker">Важно</div>Издание Standard или Ultimate выбирается отдельно от способа доступа. P1, P2 и P3 отличаются способом запуска игры, возможностью играть онлайн и тем, где сохраняются трофеи и прогресс.</div>';
  renderGtaVariant();
  options.querySelectorAll('[data-edition]').forEach(button=>{
@@ -1806,13 +1803,12 @@ function renderGtaAccounts(){
    renderGtaAccounts();
   });
  });
- const accessSelect=options.querySelector('#gta-access-select');
- if(accessSelect){
-  accessSelect.addEventListener('change',()=>{
-   gtaVariantSelect.value=accessSelect.value;
+ options.querySelectorAll('[data-variant]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   gtaVariantSelect.value=button.dataset.variant;
    renderGtaAccounts();
   });
- }
+ });
 }
 gtaVariantSelect.addEventListener('change',()=>{
  gtaSelectedEdition=gtaVariantOptions[gtaVariantSelect.value].edition;
