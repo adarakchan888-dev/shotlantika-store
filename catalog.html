@@ -1612,10 +1612,14 @@ function filter(){
 search.addEventListener('input',filter);platform.addEventListener('change',filter);
 const modal=document.getElementById('modal');
 let modalHistoryOpen=false;
-function openProductModal(){
-  // Каждый товар открывается с начала окна, независимо от прокрутки предыдущего.
+function resetProductModalScroll(){
+  // Сбрасываем прокрутку и самого окна, и внешнего затемнённого слоя.
+  modal.scrollTop=0;
   const modalBox=modal.querySelector('.modal-box');
   if(modalBox) modalBox.scrollTop=0;
+}
+function openProductModal(){
+  resetProductModalScroll();
   modal.classList.add('open');
   if(!modalHistoryOpen){
     history.pushState({shotlantikaProductModal:true},'','#product');
@@ -1624,6 +1628,7 @@ function openProductModal(){
 }
 function closeProductModal(fromHistory=false){
   modal.classList.remove('open');
+  resetProductModalScroll();
   if(modalHistoryOpen){
     modalHistoryOpen=false;
     if(!fromHistory && history.state && history.state.shotlantikaProductModal) history.back();
