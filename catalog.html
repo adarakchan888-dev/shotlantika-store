@@ -1613,6 +1613,9 @@ search.addEventListener('input',filter);platform.addEventListener('change',filte
 const modal=document.getElementById('modal');
 let modalHistoryOpen=false;
 function openProductModal(){
+  // Каждый товар открывается с начала окна, независимо от прокрутки предыдущего.
+  const modalBox=modal.querySelector('.modal-box');
+  if(modalBox) modalBox.scrollTop=0;
   modal.classList.add('open');
   if(!modalHistoryOpen){
     history.pushState({shotlantikaProductModal:true},'','#product');
