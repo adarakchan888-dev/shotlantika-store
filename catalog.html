@@ -1483,6 +1483,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .wrap.top nav a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;padding:12px 21px!important;border:1px solid rgba(105,180,255,.32)!important;border-radius:999px!important;background:linear-gradient(135deg,rgba(49,119,190,.22),rgba(22,52,84,.38))!important;color:#e4efff!important;font-size:14px!important;font-weight:700!important;letter-spacing:.01em!important;box-shadow:inset 0 1px 0 rgba(220,238,255,.07),0 4px 14px rgba(0,0,0,.14)!important;}
 @media(max-width:760px){.wrap.top nav{gap:7px!important;}.wrap.top nav a{min-height:42px!important;padding:10px 15px!important;font-size:13px!important;}}
 @media(max-width:420px){.wrap.top nav a{padding:9px 12px!important;font-size:12px!important;}}
+
+/* Centered neon price treatment across catalog cards */
+.product .info{display:flex!important;flex-direction:column!important}
+.product .info>.tag{order:1}
+.product .info>h3{order:2}
+.product .info>.details{order:3;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;flex-wrap:wrap!important;gap:8px!important;margin:10px 0 12px!important;padding:12px 10px!important;border:1px solid rgba(67,190,255,.55)!important;border-radius:10px!important;background:linear-gradient(110deg,rgba(13,66,105,.72),rgba(17,30,62,.9) 55%,rgba(55,24,91,.72))!important;box-shadow:inset 0 0 18px rgba(37,161,255,.13),0 0 16px rgba(0,153,255,.18)!important;color:#f4fbff!important}
+.product .info>.details>span{display:block!important;min-width:0!important;width:100%!important;text-align:center!important;font-size:clamp(17px,2vw,21px)!important;font-weight:800!important;line-height:1.35!important;letter-spacing:.15px!important;color:#f4fbff!important;text-shadow:0 0 10px rgba(61,190,255,.48)!important}
+.product .info>.details .access-type{display:block!important;margin-bottom:3px!important;font-size:10px!important;font-weight:800!important;letter-spacing:2px!important;text-transform:uppercase!important;color:#76d9ff!important;text-shadow:0 0 9px rgba(55,190,255,.6)!important}
+.product .info>.details button{display:none!important}
+.product .info>p{order:4;min-height:0!important;margin:0!important}
+.product.gta-product .info>.details{border-color:rgba(255,111,190,.6)!important;background:linear-gradient(110deg,rgba(78,27,73,.8),rgba(42,25,66,.92) 55%,rgba(17,39,75,.82))!important;box-shadow:inset 0 0 18px rgba(255,88,174,.14),0 0 16px rgba(255,63,164,.18)!important}
+.product.gta-product .info>.details>span{color:#fff3fa!important;text-shadow:0 0 10px rgba(255,105,190,.55)!important}
+.product.gta-product .info>.details .access-type{color:#ff9bd0!important}
+@media(max-width:560px){
+ .product .info>.details{margin:8px 0 10px!important;padding:11px 8px!important}
+ .product .info>.details>span{font-size:19px!important}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
