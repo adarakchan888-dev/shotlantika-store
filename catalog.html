@@ -65,7 +65,7 @@ body{
 .success-modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(7px)}
 .success-modal.open{display:flex}
 .success-box{width:min(440px,100%);padding:36px 28px;text-align:center;background:linear-gradient(145deg,#191a20,#0e0f14);border:1px solid #8a7040;box-shadow:0 20px 70px #000b;position:relative}
-.success-check{width:62px;height:62px;margin:0 auto 20px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:34px;box-shadow:0 0 25px #d8b46a25}
+.success-check{width:68px;height:68px;margin:0 auto 20px;border:3px solid #35c978;border-radius:50%;display:grid;place-items:center;color:#55ed91;background:radial-gradient(circle at 35% 30%,#174b35,#10251d 78%);font-family:Arial,sans-serif;font-size:43px;font-weight:900;line-height:1;text-shadow:0 1px 2px #071b10;box-shadow:0 0 0 4px #35c97820,0 0 28px #35c97855,inset 0 0 12px #35c97820}
 .success-box h2{font-size:27px;margin:0 0 12px;color:#f4e5c4}
 .success-box p{font-size:14px;line-height:1.75;color:#c2bdb2;margin:0 0 12px}
 .success-box .success-wish{color:#e0c58f;margin:18px 0 22px}
@@ -1646,7 +1646,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button class="modal-contact" type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
 <p class="modal-order-hint" id="modal-order-hint" aria-live="polite">После отправки заявки администратор свяжется с вами в VK. Среднее время ответа — 5–15 минут.</p>
 </form></div></div>
-<div class="success-modal" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title"><div class="success-box"><div class="success-check" aria-hidden="true">✓</div><div class="eyebrow"></div><h2 id="success-title">Заявка успешно отправлена!</h2><p>Администратор получил ваш заказ и сообщение в VK. Скоро с вами свяжутся, чтобы уточнить детали.</p><p class="success-wish">Спасибо за доверие! </p><button type="button" id="success-close">ПОНЯТНО</button></div></div>
+<div class="success-modal" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title"><div class="success-box"><div class="success-check" aria-hidden="true">✓</div><div class="eyebrow"></div><h2 id="success-title">Заявка успешно отправлена!</h2><p>Администратор получил ваш заказ в VK. Скоро с вами свяжутся, чтобы уточнить детали.</p><p class="success-wish">Спасибо за доверие! </p><button type="button" id="success-close">ПОНЯТНО</button></div></div>
 <script>
 const search=document.getElementById('search'),platform=document.getElementById('platform'),cards=[...document.querySelectorAll('.product')],empty=document.getElementById('empty');
 const normalizeSearch=value=>String(value||'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/gi,' ').trim();
