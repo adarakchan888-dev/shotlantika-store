@@ -1520,6 +1520,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 #modal.gta-market-modal .two-player-selected-price{margin:0 0 18px;padding:17px 19px;border:1px solid #42bd68;border-radius:10px;background:linear-gradient(110deg,#123d25,#102a1b);box-shadow:0 0 20px #2dcc6420}
 #modal.gta-market-modal .two-player-selected-price span{color:#b8e9c5;font-size:12px;letter-spacing:.3px}
 #modal.gta-market-modal .two-player-selected-price strong{display:block;color:#a6f2b8;font-size:clamp(30px,3.8vw,40px);font-weight:800;text-shadow:0 0 16px #42d87935}
+
+/* Restore green price badge in the 11-fighting-games product modal */
+#modal.gta-market-modal #modal-content .fighting-bundle-main-price{display:flex!important;align-items:center!important;justify-content:center!important;min-height:76px!important;width:100%!important;box-sizing:border-box!important;margin:0 0 18px!important;padding:16px 20px!important;border:1px solid rgba(105,220,157,.75)!important;border-radius:12px!important;background:linear-gradient(135deg,#174b37 0%,#1d6848 48%,#164632 100%)!important;box-shadow:inset 0 1px 0 rgba(220,255,232,.14),0 6px 18px rgba(13,105,62,.24)!important;color:#effff4!important;font-size:clamp(26px,3vw,34px)!important;font-weight:900!important;text-align:center!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1944,7 +1947,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  cover.classList.add('modal-product-cover');
  modalCover.appendChild(cover);
  document.getElementById('modal-title').textContent=title;
- modal.classList.toggle('gta-market-modal',isGtaStandard||isGtaVariants||isTwoPlayerBundleOrder||isUfc6Order||isXboxDigitalKeyOrder);
+ modal.classList.toggle('gta-market-modal',isGtaStandard||isGtaVariants||isTwoPlayerBundleOrder||isFightingBundleOrder||isUfc6Order||isXboxDigitalKeyOrder);
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
  document.querySelector('#modal-order-form [name="name"]').value='';
  document.querySelector('#modal-order-form [name="phone"]').value='';
@@ -2008,6 +2011,12 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  }
  // Show the product's main catalog price in a consistent green frame.
  const modalContent=document.getElementById('modal-content');
+ if(isFightingBundleOrder && !modalContent.querySelector('.gta-market-price,.detail-price,.purchase-price,.modal-main-price')){
+  const fightingPrice=document.createElement('div');
+  fightingPrice.className='modal-main-price fighting-bundle-main-price';
+  fightingPrice.textContent='2 100 ₽';
+  modalContent.prepend(fightingPrice);
+ }
  const catalogPrice=card.querySelector('.card-price');
  const hasVariantPrice=!!modalContent.querySelector('.gta-market-price,.detail-price,.purchase-price');
  if(!hasVariantPrice && catalogPrice && catalogPrice.textContent.trim()){
