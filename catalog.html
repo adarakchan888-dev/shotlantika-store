@@ -1583,15 +1583,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 #modal.gta-market-modal .two-player-selected-price strong{color:#8bcaff!important}
 
 /* Isolated horizontal category filters for the catalog */
-.catalog-filter-carousel{display:flex;align-items:center;gap:8px;margin:0 0 18px;min-width:0}
-.catalog-filter-track{display:flex;align-items:center;gap:10px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;padding:4px 2px 9px}
+.catalog-filter-carousel{display:flex;align-items:center;gap:8px;margin:0 0 20px;min-width:0}
+.catalog-filter-track{display:flex;align-items:stretch;gap:12px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;padding:5px 3px 12px}
 .catalog-filter-track::-webkit-scrollbar{display:none}
-.catalog-filter-btn{flex:0 0 auto;scroll-snap-align:start;min-height:44px;padding:0 20px;border:1px solid #35445a;border-radius:999px;background:linear-gradient(145deg,#172438,#101722);color:#dce8f5;font:700 12px Manrope,Arial,sans-serif;letter-spacing:.35px;white-space:nowrap;cursor:pointer;transition:border-color .18s,background .18s,color .18s,box-shadow .18s}
-.catalog-filter-btn:hover{border-color:#6fa9e8;background:linear-gradient(145deg,#203b5c,#14243a)}
-.catalog-filter-btn.active{border-color:#79b9ff;background:linear-gradient(135deg,#2868a8,#174678);color:#fff;box-shadow:0 4px 16px #1c6bb044,inset 0 1px 0 #ffffff25}
+.catalog-filter-btn{position:relative;display:flex;flex:0 0 158px;width:158px;height:210px;min-height:210px;align-items:flex-end;justify-content:center;overflow:hidden;scroll-snap-align:start;padding:16px 12px;border:1px solid #344d6a;border-radius:15px;background-color:#14263d;background-image:linear-gradient(180deg,rgba(5,12,23,.06) 20%,rgba(5,12,23,.28) 48%,rgba(5,12,23,.94) 100%),var(--filter-image,none);background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff;font:800 14px/1.25 Manrope,Arial,sans-serif;letter-spacing:.2px;text-align:center;text-shadow:0 2px 8px #000;white-space:normal;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
+.catalog-filter-btn:hover{border-color:#82c3ff;transform:translateY(-2px);box-shadow:0 8px 22px #0006}
+.catalog-filter-btn.active{border:2px solid #79b9ff;box-shadow:0 0 0 2px #4da3ff35,0 8px 24px #0007,inset 0 0 0 1px #ffffff30}
 .catalog-filter-arrow{flex:0 0 34px;width:34px;height:34px;border:1px solid #35445a;border-radius:50%;background:#111a27;color:#dce8f5;font-size:23px;line-height:1;cursor:pointer}
 .catalog-filter-arrow:hover{border-color:#79b9ff;color:#fff}
-@media(max-width:560px){.catalog-filter-carousel{gap:5px;margin-bottom:14px}.catalog-filter-arrow{flex-basis:28px;width:28px;height:30px;font-size:20px}.catalog-filter-track{gap:8px}.catalog-filter-btn{min-height:40px;padding:0 15px;font-size:11px}}
+@media(max-width:560px){.catalog-filter-carousel{gap:5px;margin-bottom:14px}.catalog-filter-arrow{flex-basis:28px;width:28px;height:30px;font-size:20px}.catalog-filter-track{gap:9px}.catalog-filter-btn{flex-basis:126px;width:126px;height:168px;min-height:168px;padding:12px 8px;border-radius:12px;font-size:12px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
