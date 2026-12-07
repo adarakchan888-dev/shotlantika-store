@@ -2014,7 +2014,8 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
        <div class="detail-kicker">Как предоставляется доступ</div>
        <div class="detail-note">Полный доступ к играм предоставляется с одной консоли по схеме P3-активации. Использование — с соблюдением правил активации. Доступ к почте аккаунта не предоставляется.</div>
        <div class="detail-kicker">После покупки вы получите</div>
-       <div class="detail-note">• Доступ к аккаунту с приобретёнными играми и бонусом.<br>• Пошаговую инструкцию по добавлению аккаунта и установке игры.<br>• Поддержку и консультацию, если возникнут вопросы с подключением.</div>`;
+       <div class="detail-note">• Доступ к аккаунту с приобретёнными играми и бонусом.<br>• Пошаговую инструкцию по добавлению аккаунта и установке игры.<br>• Поддержку и консультацию, если возникнут вопросы с подключением.</div>
+     renderTwoPlayerBundle();`;
    }else{
      const content=document.getElementById('modal-content');content.innerHTML='<p class="product-detail-lead"></p>';content.querySelector('p').textContent=b.dataset.desc;
    }
