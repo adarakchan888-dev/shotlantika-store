@@ -1719,6 +1719,10 @@ function filter(){
   let n=0;
   cards.forEach(c=>{
     const accessLabel=normalizeSearch(c.querySelector('.access-type')?.textContent||'');
+    const accessTerms=terms.filter(term=>['ключ','ключи','key','аккаунт','аккаунты','account'].includes(term));
+    const accessMatches=accessTerms.every(term=>
+      (['ключ','ключи','key'].includes(term)?accessLabel==='ключ':accessLabel==='аккаунт')
+    );
     const attributes=normalizeSearch([c.dataset.name,c.dataset.keywords,c.dataset.platform].join(' '));
     const details=[...c.querySelectorAll('.details,.tag,h3,p,[data-title],[data-desc],img')].map(el=>[
       el.textContent||'',el.getAttribute('alt')||'',el.getAttribute('title')||'',
@@ -1735,7 +1739,7 @@ function filter(){
     if(activeCatalogFilter==='xbox') categoryMatches=platformValues.includes('Xbox');
     if(activeCatalogFilter==='pc') categoryMatches=platformValues.includes('PC')||/(^| )pc( |$)/.test(normalizeSearch([c.dataset.name,c.dataset.keywords].join(' ')));
     const platformMatches=p==='all'||platformValues.includes(p);
-    const ok=textMatches&&categoryMatches&&platformMatches;
+    const ok=accessMatches&&textMatches&&categoryMatches&&platformMatches;
     c.style.display=ok?'':'none';
     if(ok)n++;
   });
