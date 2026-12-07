@@ -1976,11 +1976,11 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
        <div class="detail-note">Полный доступ к играм предоставляется с одной консоли по схеме P3-активации. Использование — с соблюдением правил активации. Доступ к почте аккаунта не предоставляется.</div>
        <div class="detail-kicker">После покупки вы получите</div>
        <div class="detail-note">• Доступ к аккаунту с приобретёнными играми и бонусом.<br>• Пошаговую инструкцию по добавлению аккаунта и установке игр.<br>• Поддержку и консультацию, если возникнут вопросы с подключением.</div>`;
+     renderTwoPlayerBundle();
    }else if(title==='UFC 6 — аккаунт для PS5'){
      ufc6Choice='P2';renderUfc6Account();
    }else if(title==='Сборник игр на двоих'){
      twoPlayerBundleChoice='PS4';
-     renderTwoPlayerBundle();
      document.getElementById('modal-content').innerHTML=`
        <p class="product-detail-lead"><strong>Не выбирайте, во что играть, — здесь уже собрано 21 название для самых разных игровых вечеров.</strong></p>
        <div class="detail-kicker">Внутри сборника</div>
