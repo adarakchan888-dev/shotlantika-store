@@ -1131,8 +1131,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #modal.xbox-pass-modal .xbox-pass-option.active{border-color:#6bc982;background:linear-gradient(110deg,#1d4329,#17271c);box-shadow:0 0 0 2px #4fc66a22,inset 0 0 16px #2c9b4b1c}
 #modal.xbox-pass-modal #modal-content{grid-area:content;min-width:0;font-size:13px;line-height:1.7;color:#c9d0ca}
 #modal.xbox-pass-modal .xbox-pass-price{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px;padding:16px 18px;border:1px solid #438d57;border-radius:9px;background:linear-gradient(110deg,#143b23,#10251a);box-shadow:0 0 22px #35b85b18}
-#modal.xbox-pass-modal .xbox-pass-price span{font-size:11px;color:#b9d9c0}
-#modal.xbox-pass-modal .xbox-pass-price strong{color:#9df0ad;font-size:clamp(27px,3vw,36px);white-space:nowrap}
+#modal.xbox-pass-modal .xbox-pass-price span{display:block;font-size:14px;font-weight:700;line-height:1.3;letter-spacing:0;color:#d0ead5}
+#modal.xbox-pass-modal .xbox-pass-price strong{display:block;margin-top:4px;color:#9df0ad;font-size:30px;font-weight:800;line-height:1.15;letter-spacing:0;white-space:nowrap}
 #modal.xbox-pass-modal .xbox-pass-description h3{margin:20px 0 8px;color:#f0f3ed;font-size:16px}
 #modal.xbox-pass-modal .xbox-pass-description h4{margin:16px 0 7px;color:#d8edda;font-size:13px}
 #modal.xbox-pass-modal .xbox-pass-description p{margin:8px 0 12px;color:#c5cec6;font-size:12px;line-height:1.75}
@@ -1855,13 +1855,13 @@ function updatePlatformFields(){
   const isP2=product==='Grand Theft Auto VI P2';
   const isGtaVariants=isGtaAccountsOrder;
   const isDigitalXboxKey=isXboxDigitalKeyOrder;
-  regionWrap.hidden=isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isUfc6Order||isXbox||isP2;
-  regionInput.disabled=isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isUfc6Order||isXbox||isP2;
-  regionInput.required=!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandardOrder&&!isUfc6Order&&!isXbox&&!isP2&&platformSelect.value==='PS5';
+  regionWrap.hidden=isXboxPassOrder||isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isUfc6Order||isXbox||isP2;
+  regionInput.disabled=isXboxPassOrder||isTwoPlayerBundleOrder||isFightingBundleOrder||isGtaVariants||isGtaStandardOrder||isUfc6Order||isXbox||isP2;
+  regionInput.required=!isXboxPassOrder&&!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandardOrder&&!isUfc6Order&&!isXbox&&!isP2&&platformSelect.value==='PS5';
   xboxConfirmWrap.hidden=isGtaVariants||isDigitalXboxKey||!isXbox;
   xboxConfirm.disabled=isGtaVariants||isDigitalXboxKey||!isXbox;
   xboxConfirm.required=!isGtaVariants&&!isDigitalXboxKey&&isXbox;
-  if(isGtaVariants||isGtaStandardOrder||isDigitalXboxKey||isXbox||isP2){regionInput.value='';}
+  if(isXboxPassOrder||isGtaVariants||isGtaStandardOrder||isDigitalXboxKey||isXbox||isP2){regionInput.value='';}
   if(isXbox){xboxConfirm.checked=false;}
 }
 platformSelect.addEventListener('change',updatePlatformFields);
