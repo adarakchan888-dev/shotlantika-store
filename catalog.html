@@ -1653,8 +1653,14 @@ function resetProductModalScroll(){
   if(modalBox) modalBox.scrollTop=0;
 }
 function openProductModal(){
-  resetProductModalScroll();
   modal.classList.add('open');
+  resetProductModalScroll();
+  // Сброс после отображения окна предотвращает восстановление прежней позиции прокрутки браузером.
+  requestAnimationFrame(()=>{
+    resetProductModalScroll();
+    const modalBox=modal.querySelector('.modal-box');
+    if(modalBox) modalBox.scrollTo(0,0);
+  });
   if(!modalHistoryOpen){
     history.pushState({shotlantikaProductModal:true},'','#product');
     modalHistoryOpen=true;
@@ -1896,6 +1902,15 @@ function renderTwoPlayerBundle(){
  options.innerHTML='<div class="detail-kicker">Выберите платформу</div><div class="gta-market-option-list">'+
   choices.map(item=>'<button type="button" class="gta-market-option'+(item.platform===twoPlayerBundleChoice?' active':'')+'" data-bundle-platform="'+item.platform+'" aria-pressed="'+(item.platform===twoPlayerBundleChoice?'true':'false')+'"><strong>Аккаунт · '+item.platform+'</strong><span>'+item.price.toLocaleString('ru-RU')+' ₽</span></button>').join('')+
   '</div>';
+ const selectedPrice=twoPlayerBundleChoice==='PS4'?2000:2200;
+ const content=document.getElementById('modal-content');
+ let pricePanel=content.querySelector('.two-player-selected-price');
+ if(!pricePanel){
+  pricePanel=document.createElement('div');
+  pricePanel.className='gta-market-price two-player-selected-price';
+  content.prepend(pricePanel);
+ }
+ pricePanel.innerHTML='<div><span>Выбранный вариант · '+twoPlayerBundleChoice+'</span><strong>'+selectedPrice.toLocaleString('ru-RU')+' ₽</strong></div>';
  options.querySelectorAll('[data-bundle-platform]').forEach(button=>{
   button.addEventListener('click',()=>{
    twoPlayerBundleChoice=button.dataset.bundlePlatform;
