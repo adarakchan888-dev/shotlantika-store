@@ -1112,6 +1112,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #modal.gta-market-modal .gta-market-description{font-size:13px;line-height:1.75;color:#c5c0b6}
 @media(max-width:680px){#modal.gta-market-modal{padding:8px}#modal.gta-market-modal .modal-box{padding:22px 18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "title" "cover" "content" "form";gap:0;max-height:calc(100vh - 16px)}#modal.gta-market-modal #modal-cover{position:static;max-width:230px;margin:0 auto 18px}#modal.gta-market-modal #modal-cover .modal-product-cover{max-height:300px}#modal.gta-market-modal #modal-title{margin:4px 34px 14px 0}#modal.gta-market-modal .gta-market-price{padding:13px 14px}}
 
+
+/* Xbox Game Pass: subscription selector and full product description */
+#modal.xbox-pass-modal{padding:18px;align-items:center}
+#modal.xbox-pass-modal .modal-box{width:min(1220px,100%);max-height:calc(100vh - 36px);overflow-y:auto;padding:26px 30px;display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);grid-template-areas:"brand brand" "title title" "cover content" "form form";column-gap:30px;row-gap:0;align-content:start}
+#modal.xbox-pass-modal .modal-brand{grid-area:brand}
+#modal.xbox-pass-modal #modal-title{grid-area:title;font-size:clamp(25px,3vw,36px);line-height:1.15;margin:4px 42px 18px 0}
+#modal.xbox-pass-modal #modal-cover{grid-area:cover;align-self:start;position:static;display:flex;flex-direction:column;gap:14px;min-width:0;margin:0}
+#modal.xbox-pass-modal #modal-cover .modal-product-cover{width:100%;height:auto;aspect-ratio:16/9;max-height:230px;border:1px solid #294d37;background:#080d0a}
+#modal.xbox-pass-modal #modal-cover .modal-product-cover img{width:100%;height:100%;object-fit:contain}
+#modal.xbox-pass-modal #xbox-pass-options{width:100%;max-height:min(66vh,680px);overflow-y:auto;overscroll-behavior:contain;padding:2px 7px 2px 0;scrollbar-width:thin;scrollbar-color:#397b50 #111a14}
+#modal.xbox-pass-modal .xbox-pass-group{margin:0 0 17px}
+#modal.xbox-pass-modal .xbox-pass-group-title{margin:0 0 9px;padding:10px 11px;border:1px solid #315d3d;border-radius:7px;background:linear-gradient(110deg,#14291c,#101a14);color:#c7f1d0;font-size:11px;font-weight:800;line-height:1.45;letter-spacing:.35px}
+#modal.xbox-pass-modal .xbox-pass-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 7px;padding:10px 11px;border:1px solid #303b33;border-radius:7px;background:#151a17;color:#d9e3da;text-align:left;font:600 11px/1.45 Manrope,Arial,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+#modal.xbox-pass-modal .xbox-pass-option span{min-width:0;overflow-wrap:anywhere}
+#modal.xbox-pass-modal .xbox-pass-option strong{flex:0 0 auto;color:#a8e7b5;font-size:12px;white-space:nowrap}
+#modal.xbox-pass-modal .xbox-pass-option:hover{border-color:#5ba56e;background:#1a2a20}
+#modal.xbox-pass-modal .xbox-pass-option.active{border-color:#6bc982;background:linear-gradient(110deg,#1d4329,#17271c);box-shadow:0 0 0 2px #4fc66a22,inset 0 0 16px #2c9b4b1c}
+#modal.xbox-pass-modal #modal-content{grid-area:content;min-width:0;font-size:13px;line-height:1.7;color:#c9d0ca}
+#modal.xbox-pass-modal .xbox-pass-price{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px;padding:16px 18px;border:1px solid #438d57;border-radius:9px;background:linear-gradient(110deg,#143b23,#10251a);box-shadow:0 0 22px #35b85b18}
+#modal.xbox-pass-modal .xbox-pass-price span{font-size:11px;color:#b9d9c0}
+#modal.xbox-pass-modal .xbox-pass-price strong{color:#9df0ad;font-size:clamp(27px,3vw,36px);white-space:nowrap}
+#modal.xbox-pass-modal .xbox-pass-description h3{margin:20px 0 8px;color:#f0f3ed;font-size:16px}
+#modal.xbox-pass-modal .xbox-pass-description h4{margin:16px 0 7px;color:#d8edda;font-size:13px}
+#modal.xbox-pass-modal .xbox-pass-description p{margin:8px 0 12px;color:#c5cec6;font-size:12px;line-height:1.75}
+#modal.xbox-pass-modal .xbox-pass-description ul,#modal.xbox-pass-modal .xbox-pass-description ol{padding-left:20px;margin:7px 0 13px;color:#c5cec6;font-size:12px;line-height:1.75}
+#modal.xbox-pass-modal .xbox-pass-description li{margin:3px 0}
+#modal.xbox-pass-modal .xbox-pass-description a{color:#9ed7ad;text-decoration:underline;overflow-wrap:anywhere}
+#modal.xbox-pass-modal .xbox-pass-warning{padding:12px 14px;margin:12px 0;border-left:3px solid #79c88a;background:#17231a;color:#d4e5d7;font-size:12px;line-height:1.7}
+#modal.xbox-pass-modal #modal-order-form{grid-area:form;margin-top:22px;padding-top:18px;border-top:1px solid #343039}
+@media(max-width:760px){
+ #modal.xbox-pass-modal{padding:8px}
+ #modal.xbox-pass-modal .modal-box{width:100%;max-height:calc(100vh - 16px);padding:22px 17px;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "title" "cover" "content" "form";gap:0}
+ #modal.xbox-pass-modal #modal-title{font-size:25px;margin:4px 34px 14px 0}
+ #modal.xbox-pass-modal #modal-cover{max-width:100%;margin:0 0 18px}
+ #modal.xbox-pass-modal #modal-cover .modal-product-cover{max-height:190px}
+ #modal.xbox-pass-modal #xbox-pass-options{max-height:290px}
+ #modal.xbox-pass-modal .xbox-pass-option{padding:10px}
+ #modal.xbox-pass-modal .xbox-pass-description h3{font-size:15px}
+}
+
 /* MOBILE-ONLY LAYOUT REFINEMENT — desktop styles remain unchanged */
 @media (max-width: 760px) {
   html { scroll-padding-top: 12px; }
@@ -1574,7 +1614,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <article class="product xbox-digital-key-product" data-name="ufc 6 xbox series x s ключ ufc6" data-keywords="ea sports ufc ultimate fighting championship цифровой ключ активация microsoft" data-platform="Xbox"><div class="cover racing-cover"><img loading="lazy" decoding="async" src="ufc-6-cover.png" alt="UFC 6 для Xbox Series X|S"></div><div class="info"><div class="tag">ЦИФРОВОЙ КЛЮЧ · XBOX SERIES X|S</div><h3>UFC 6 — Xbox Series X|S</h3><p>Цифровая версия UFC 6 для Xbox Series X|S. Лицензионный ключ активации с мгновенной доставкой после оплаты.</p><div class="details"><span><b class="access-type">Ключ</b> · 4 100 ₽ · Xbox Series X|S</span><button data-title="UFC 6 XBOX SERIES X|S КЛЮЧ" data-desc="Лицензионный цифровой ключ UFC 6 для Xbox Series X|S. Цена — 4 100 ₽.">Подробнее и купить ↗</button></div></div></article>
 <article class="product" data-name="сборник игр на двоих 21 игра" data-platform="PS4 PS5"><div class="cover racing-cover"><img loading="lazy" decoding="async" src="sbornik-dlya-dvoih.webp" alt="Сборник из 21 игры для двоих на PS4 и PS5"></div><div class="info"><div class="tag">ДВА ВАРИАНТА ДОСТУПА · PS4 / PS5</div><h3>21 игра. На двоих. — аккаунт</h3><p>21 игра для тех, кто любит играть вместе. Проходите приключения, соревнуйтесь и устраивайте собственные игровые вечера — вдвоём за одной консолью.</p><div class="details"><span><b class="access-type">Аккаунт</b> · PS4 — 2 000 ₽ · PS5 — 2 200 ₽</span><button data-title="Сборник игр на двоих" data-desc="21 игра для совместных вечеров вдвоём: приключения, кооператив и соревнования. А ещё одна случайная игра — в подарок навсегда.">Выбрать вариант ↗</button></div></div></article>
 <article class="product" data-name="игровой сборник 11 файтинговых игр mortal kombat ufc injustice boxing gang beasts chivalry" data-keywords="аккаунт аккаунты account" data-platform="PS4 PS5"><div class="cover fighting-cover-image"><img loading="lazy" decoding="async" src="fighting-games-cover.webp" alt="Обложка сборника из 11 файтинговых игр"></div><div class="info"><div class="tag">СБОРНИК ДЛЯ ФАНАТОВ ЕДИНОБОРСТВ</div><h3>11 файтинговых игр — аккаунт</h3><p>11 игр с боями, единоборствами и сражениями — от Mortal Kombat 11 и UFC 4 до Chivalry 2. Для тех, кто любит проверять свои навыки в поединках.</p><div class="details"><span><b class="access-type">Аккаунт</b> · 2 100 ₽ · PS4 / PS5</span><button data-title="Игровой сборник — 11 файтинговых игр" data-desc="В сборник входят 11 игр: Mortal Kombat 11, UFC 4 Deluxe Edition, Injustice 2 — Legendary Edition, International Boxing, Gang Beasts, Marvel vs. Capcom: Infinite — Standard Edition, Mounted Knights Battle: Medieval Warrior Honor Simulator, Chivalry 2, FIGHTING EX LAYER (Standard Version), Decay of Logos и Sportsfriends. Дополнительно — случайная игра в подарок навсегда. Полный доступ к играм с одной консоли, P3-активация при соблюдении правил использования. Доступ к почте аккаунта не предоставляется. При покупке вы получаете доступ к аккаунту с играми и бонусом, подробную инструкцию по подключению и установке, а также поддержку и консультацию.">Посмотреть состав ↗</button></div></div></article>
-</div><div class="empty" id="empty">По вашему запросу ничего не найдено.</div></section>
+<article class="product xbox-pass-product" id="xbox-game-pass-product" data-name="xbox game pass ultimate premium essential pc подписка" data-keywords="game pass ultimate premium essential pc подписка xbox microsoft" data-platform="Xbox"><div class="cover xbox-pass-cover"><img loading="lazy" decoding="async" src="xbox-game-pass-cover.webp" alt="Xbox Game Pass Ultimate Premium Essential PC"></div><div class="info"><div class="tag">ПОДПИСКА · XBOX / PC</div><h3>XBOX GAME PASS ULTIMATE / PREMIUM / ESSENTIAL / PC</h3><p>Подписки Xbox Game Pass для консоли Xbox и компьютера. 32 варианта сроков и тарифов — выберите подходящий вариант для своего аккаунта.</p><div class="details"><span><b class="access-type">Подписка</b> · от 250 ₽ · Xbox / PC</span><button data-title="XBOX GAME PASS ULTIMATE / PREMIUM / ESSENTIAL / PC" data-desc="Выберите подходящий тариф и срок подписки Xbox Game Pass.">Выбрать вариант ↗</button></div></div></article></div><div class="empty" id="empty">По вашему запросу ничего не найдено.</div></section>
 <section class="wish-section" id="wish">
   <div class="wish-orbit" aria-hidden="true">✦</div>
   <div class="wish-copy">
@@ -1750,6 +1790,8 @@ window.addEventListener('popstate',()=>{
   else modalHistoryOpen=false;
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closePosterLightbox()});
+let isXboxPassOrder=false;
+let xboxPassChoice=0;
 let isGtaAccountsOrder=false;
 let isTwoPlayerBundleOrder=false;
 let twoPlayerBundleChoice='PS4';
@@ -1950,10 +1992,69 @@ function renderTwoPlayerBundle(isFightingBundle=false){
   });
  });
 }
+
+const xboxPassVariants=[{"group":"Для любого аккаунта без активной подписки Ultimate","items":[["1 месяц",2100],["2 месяца",3300],["3 месяца",3600],["4 месяца",5400],["5 месяцев",5500],["6 месяцев",6100],["7 месяцев",6600],["8 месяцев",7500],["9 месяцев",7600],["11 месяцев",9000],["12 месяцев + 1 бонусный месяц от Microsoft",10000]]},{"group":"Для нового аккаунта, на котором не было подписок Ultimate","items":[["1 месяц",1200],["2 месяца",2000],["3 месяца",3300],["4 месяца",5000],["5 месяцев",5300],["6 месяцев",5700],["7 месяцев",6400],["8 месяцев",7100],["9 месяцев",7300],["11 месяцев",8700],["12 месяцев + 1 бонусный месяц от Microsoft",10000]]},{"group":"Другие тарифы: Premium, Essential и PC","items":[["Premium (не Ultimate) — 14 дней, новый аккаунт",250],["Ultimate — 14 дней, новый аккаунт",500],["Premium (не Ultimate) — 1 месяц, любой аккаунт без активной подписки",1500],["Essential (не Ultimate) — 3 месяца, любой аккаунт без активной подписки",2400],["Essential — 6 месяцев, новый аккаунт без предыдущих подписок",2800],["Essential — 12 месяцев, новый аккаунт без предыдущих подписок",4800],["PC — только для ПК, 3 месяца, любой аккаунт без активной подписки",1990],["PC — только для ПК, 6 месяцев, любой аккаунт без активной подписки",3990],["PC — только для ПК, 9 месяцев, любой аккаунт без активной подписки",4990],["PC — только для ПК, 12 месяцев, любой аккаунт без активной подписки",6499]]}];
+function renderXboxPassCard(){
+ const cover=document.getElementById('modal-cover');
+ let menu=document.getElementById('xbox-pass-options');
+ if(!menu){menu=document.createElement('div');menu.id='xbox-pass-options';cover.appendChild(menu);}
+ menu.innerHTML=xboxPassVariants.map((group,groupIndex)=>'<section class="xbox-pass-group"><h3 class="xbox-pass-group-title">'+group.group+'</h3>'+group.items.map((item,itemIndex)=>{
+  const index=xboxPassVariants.slice(0,groupIndex).reduce((sum,g)=>sum+g.items.length,0)+itemIndex;
+  return '<button type="button" class="xbox-pass-option'+(index===xboxPassChoice?' active':'')+'" data-xbox-pass-choice="'+index+'" aria-pressed="'+(index===xboxPassChoice?'true':'false')+'"><span>'+(index+1)+'. '+item[0]+'</span><strong>'+item[1].toLocaleString('ru-RU')+' ₽</strong></button>';
+ }).join('')+'</section>').join('');
+ const selected=xboxPassVariants.flatMap(g=>g.items)[xboxPassChoice];
+ document.getElementById('modal-content').innerHTML='<div class="xbox-pass-price"><div><span>Стоимость выбранного варианта</span><strong>'+selected[1].toLocaleString('ru-RU')+' ₽</strong></div></div>'+xboxPassDescription;
+ menu.querySelectorAll('[data-xbox-pass-choice]').forEach(button=>button.addEventListener('click',()=>{
+  xboxPassChoice=Number(button.dataset.xboxPassChoice);
+  renderXboxPassCard();
+ }));
+}
+const xboxPassDescription=`<div class="xbox-pass-description">
+<p><strong>Xbox Game Pass — подписка для Xbox и ПК</strong></p>
+<p>Доступны тарифы Xbox Game Pass Ultimate, Xbox Game Pass Premium и PC Game Pass. Перед оплатой выберите нужный тариф, срок подписки и вариант, соответствующий вашему аккаунту.</p>
+<h3>Бонус при покупке на 12 месяцев</h3>
+<p><strong>При покупке подписки на 12 месяцев предоставляется 1 дополнительный месяц. Общий срок — 13 месяцев.</strong></p>
+<p>По условиям предложения бонус распространяется на все аккаунты, соответствующие требованиям выбранного варианта товара.</p>
+<h3>Что входит в подписку</h3>
+<h4>Xbox Game Pass Ultimate</h4>
+<ul><li>Онлайн-мультиплеер на консоли Xbox.</li><li>Доступ к библиотеке игр для Xbox и ПК.</li><li>EA Play.</li><li>Регулярное обновление каталога игр.</li></ul>
+<h4>Xbox Game Pass Premium</h4>
+<ul><li>Доступ к библиотеке игр для Xbox и ПК.</li><li>Онлайн-мультиплеер на консоли.</li><li>Облачный гейминг в поддерживаемых регионах.</li><li>Дополнительные преимущества подписки.</li></ul>
+<p>Новые крупные релизы могут добавляться в каталог позднее. Состав библиотеки отличается от Ultimate.</p>
+<h4>PC Game Pass</h4>
+<p>Подписка для игр на компьютерах с Windows. Не заменяет консольную подписку для онлайн-мультиплеера на Xbox.</p>
+<p>Актуальный каталог игр: <a href="https://www.xbox.com/en-US/xbox-game-pass/games" target="_blank" rel="noopener noreferrer">https://www.xbox.com/en-US/xbox-game-pass/games</a></p>
+<p>Наличие отдельных игр и функций зависит от тарифа, платформы и региона.</p>
+<h3>Регион и способ активации</h3>
+<p>По условиям продавца активация доступна для аккаунтов разных регионов, включая Россию. <strong>До оплаты рекомендуем уточнить возможность активации для региона вашей учётной записи.</strong></p>
+<p>Активация выполняется продавцом через магазин Microsoft. Это услуга активации на аккаунте, а не обязательно выдача ключа для самостоятельного погашения.</p>
+<h3>Как проходит активация</h3>
+<ol><li>После оплаты вы получаете уникальный код заказа.</li><li>Передаёте продавцу код и необходимые сведения для активации. При указанном способе продавец запрашивает почту и пароль от аккаунта Microsoft.</li><li>Продавец выполняет активацию.</li><li>После завершения вы проверяете тариф и срок действия подписки в своей учётной записи.</li></ol>
+<div class="xbox-pass-warning"><strong>Передача пароля предоставляет доступ к аккаунту и связанным с ним данным. Смена пароля до и после активации не устраняет все риски. Не передавайте резервные коды восстановления. Возможность активации без передачи пароля уточняйте заранее.</strong></div>
+<h3>ВАЖНО: СРОКИ АКТИВАЦИИ</h3>
+<p><strong>Обычный срок: от 15 минут до 4 часов.</strong></p>
+<div class="xbox-pass-warning"><strong>В отдельных случаях ожидание может составить до 48 часов. Учитывайте это перед оплатой: моментальная активация не гарантируется.</strong></div>
+<p>По информации продавца, задержки возможны из-за технических ограничений или недоступности сервисов Microsoft.</p>
+<h3>Использование на основном профиле без передачи его данных</h3>
+<p>Для консоли Xbox можно рассмотреть активацию на дополнительном аккаунте и настройку функции <strong>«Моя домашняя консоль Xbox»</strong>.</p>
+<p>В таком случае подписка остаётся на дополнительном аккаунте, а основной профиль получает доступ к поддерживаемым совместным преимуществам на домашней консоли. Это не перенос подписки: не все персональные функции распространяются на другие профили.</p>
+<p>Дополнительный аккаунт желательно создавать самостоятельно и сохранять контроль над его почтой и восстановлением.</p>
+<p>Подробнее о функции: <a href="https://support.xbox.com/ru-RU/help/hardware-network/console/my-home-xbox" target="_blank" rel="noopener noreferrer">https://support.xbox.com/ru-RU/help/hardware-network/console/my-home-xbox</a></p>
+<h3>Требования к аккаунту</h3>
+<p>По условиям данного предложения:</p>
+<ul><li>На аккаунте не должно быть активных подписок.</li><li>Учётная запись должна принадлежать совершеннолетнему пользователю — 18 лет и старше.</li><li>Не должно быть ограничений родительского контроля, препятствующих активации.</li><li>Для вариантов с пометкой «Новый аккаунт» на учётной записи ранее не должно быть подписок.</li></ul>
+<p>Если включена двухфакторная аутентификация, заранее согласуйте способ активации. <strong>Не отключайте защиту аккаунта автоматически по требованию продавца; сначала уточните безопасный вариант оформления.</strong></p>
+<h3>Если возникнет ошибка региона</h3>
+<p>При покупке варианта для нового аккаунта активация может быть недоступна из-за региональных ограничений учётной записи. В таком случае продавец может запросить другой аккаунт, соответствующий требованиям.</p>
+<p><strong>До оплаты уточните условия замены аккаунта и возврата средств, если активация окажется невозможной.</strong></p>
+</div>`;
+
 document.querySelectorAll('.details button').forEach(b=>b.addEventListener('click',()=>{
  const title=b.dataset.title;
+ const isXboxPass=title==='XBOX GAME PASS ULTIMATE / PREMIUM / ESSENTIAL / PC';
  const isGtaVariants=title==='GTA VI — аккаунты на PS5';
  const isGtaStandard=title==='Grand Theft Auto VI';
+ isXboxPassOrder=isXboxPass;
  isUfc6Order=title==='UFC 6 — аккаунт для PS5';
  isTwoPlayerBundleOrder=title==='Сборник игр на двоих';
  isFightingBundleOrder=title==='Игровой сборник — 11 файтинговых игр';
@@ -1968,27 +2069,29 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
  modalCover.appendChild(cover);
  document.getElementById('modal-title').textContent=title;
  modal.classList.toggle('gta-market-modal',isGtaStandard||isGtaVariants||isTwoPlayerBundleOrder||isFightingBundleOrder||isUfc6Order||isXboxDigitalKeyOrder);
+ modal.classList.toggle('xbox-pass-modal',isXboxPassOrder);
  document.getElementById('modal-order-product').value=isGtaVariants?'Grand Theft Auto VI':(title==='GTA VI — аккаунт P2 без активации'?'Grand Theft Auto VI P2':title);
  document.querySelector('#modal-order-form [name="name"]').value='';
  document.querySelector('#modal-order-form [name="phone"]').value='';
  document.querySelector('#modal-order-form [name="comment"]').value='';
  const platformLabel=platformSelect.closest('label');
- const hidePlatformField=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder||isFightingBundleOrder||isUfc6Order||isXboxDigitalKeyOrder;
+ const hidePlatformField=isGtaVariants||isGtaStandard||isTwoPlayerBundleOrder||isFightingBundleOrder||isUfc6Order||isXboxDigitalKeyOrder||isXboxPassOrder;
  platformLabel.hidden=hidePlatformField;
  platformLabel.style.display=hidePlatformField?'none':'';
  platformSelect.disabled=hidePlatformField;
- platformSelect.required=!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandard&&!isUfc6Order&&!isXboxDigitalKeyOrder;
- document.getElementById('modal-region-wrap').hidden=isGtaVariants||isTwoPlayerBundleOrder||isFightingBundleOrder||isUfc6Order||isXboxDigitalKeyOrder;
- document.getElementById('modal-xbox-confirm-wrap').hidden=isGtaVariants||isXboxDigitalKeyOrder;
+ platformSelect.required=!isTwoPlayerBundleOrder&&!isFightingBundleOrder&&!isGtaVariants&&!isGtaStandard&&!isUfc6Order&&!isXboxDigitalKeyOrder&&!isXboxPassOrder;
+ document.getElementById('modal-region-wrap').hidden=isGtaVariants||isTwoPlayerBundleOrder||isFightingBundleOrder||isUfc6Order||isXboxDigitalKeyOrder||isXboxPassOrder;
+ document.getElementById('modal-xbox-confirm-wrap').hidden=isGtaVariants||isXboxDigitalKeyOrder||isXboxPassOrder;
  platformSelect.innerHTML='<option value="">Выбери платформу</option>';
  card.dataset.platform.split(' ').forEach(p=>{const option=document.createElement('option');option.value=p==='Xbox'?'Xbox Series X|S':p;option.textContent=option.value;platformSelect.appendChild(option)});
  if(card.dataset.platform==='PS5') platformSelect.value='PS5';
  document.getElementById('modal-order-hint').textContent='После отправки заявки администратор свяжется с вами в VK. Среднее время ответа — 5–15 минут.';
  regionInput.value='';xboxConfirm.checked=false;accountService.checked=false;
  accountServiceWrap.hidden=!isGtaStandard;
+ xboxConfirm.required=!isXboxDigitalKeyOrder&&!isXboxPassOrder;
  gtaVariantFields.hidden=true;
  gtaVariantSelect.required=false;
- if(isGtaVariants){gtaSelectedEdition='Standard';gtaVariantSelect.value='standard_p1';renderGtaAccounts();}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else if(isXboxDigitalKeyOrder){
+ if(isXboxPassOrder){xboxPassChoice=0;renderXboxPassCard();}else if(isGtaVariants){gtaSelectedEdition='Standard';gtaVariantSelect.value='standard_p1';renderGtaAccounts();}else if(isGtaStandard){gtaStandardChoice='ps5_other';renderGtaStandard();platformSelect.value='PS5';}else if(isXboxDigitalKeyOrder){
   const isFc27=title.startsWith('EA SPORTS FC 27');
   platformSelect.value=isFc27?'Xbox One / Xbox Series X|S':'Xbox Series X|S';
   document.getElementById('modal-content').innerHTML=isFc27?`<p class="product-detail-lead"><strong>Мгновенная доставка цифрового ключа после оплаты.</strong></p><p>Приобретайте лицензионную версию EA SPORTS FC™ 27 и активируйте игру непосредственно на своём аккаунте Microsoft.</p><div class="detail-kicker">Основная информация</div><div class="detail-note"><ul><li><strong>Платформы:</strong> Xbox One, Xbox Series X|S</li><li><strong>Тип товара:</strong> цифровой ключ активации</li><li><strong>Регион активации:</strong> сообщается вместе с ключом</li><li><strong>Язык:</strong> русский интерфейс и субтитры</li><li><strong>Активация:</strong> на личном аккаунте Microsoft</li><li><strong>Доступ:</strong> после активации игра остаётся в библиотеке вашего аккаунта</li></ul></div><div class="detail-kicker">Как проходит покупка?</div><div class="detail-note"><ol><li>Оплачиваете заказ.</li><li>Получаете цифровой ключ и подробную инструкцию.</li><li>Подключаетесь к VPN с регионом, соответствующим ключу.</li><li>Вводите ключ и активируете игру на своём аккаунте Microsoft.</li><li>Загружаете игру на консоль и можете приступать к игре.</li></ol></div><div class="detail-kicker">Важная информация</div><div class="detail-note"><ul><li>Ключи могут относиться к разным регионам: США, Мексика, Австралия и другим странам.</li><li>Точный регион зависит от доступного ключа и сообщается после покупки.</li><li>Для активации потребуется VPN соответствующего региона.</li><li>Игра привязывается к вашему аккаунту Microsoft после успешной активации.</li><li>После активации вы сможете загружать игру в любом регионе, где она доступна.</li></ul></div><div class="detail-kicker">Часто задаваемые вопросы</div><div class="detail-note"><p><strong>Нужен ли VPN для активации?</strong><br>Да. Для активации необходимо использовать VPN с регионом, указанным для вашего ключа. Подробная инструкция предоставляется после покупки.</p><p><strong>Что делать, если при активации появилась ошибка?</strong><br>В первую очередь ознакомьтесь с инструкцией. В ней описаны распространённые ошибки и способы их решения. Если проблема останется, обратитесь в поддержку.</p><p><strong>Как проверить наличие русского языка?</strong><br>Информацию о поддерживаемых языках можно посмотреть на официальной странице игры на сайте Xbox в разделе «Подробнее».</p><p><strong>Какой регион будет у ключа?</strong><br>Ключи поступают из разных регионов, поэтому заранее выбрать конкретную страну нельзя. Информация о регионе предоставляется вместе с ключом.</p></div><div class="detail-kicker">Поддержка покупателей</div><div class="detail-note">Если у вас возникнут вопросы по покупке или активации, обращайтесь к нам. Поможем разобраться и пройти процесс активации.</div><p class="product-detail-lead"><strong>Покупайте цифровую версию EA SPORTS FC™ 27 и играйте на своей консоли Xbox!</strong></p>`:`<p class="product-detail-lead"><strong>Мгновенная доставка лицензионного ключа после оплаты!</strong></p><p>Оплатили заказ — получили ключ — активировали игру — приступили к игре.</p><div class="detail-kicker">Основная информация</div><div class="detail-note"><ul><li><strong>Платформа:</strong> Xbox Series X|S</li><li><strong>Тип товара:</strong> цифровая игра</li><li><strong>Способ получения:</strong> электронный ключ активации</li><li><strong>Регион активации:</strong> указывается вместе с ключом после покупки</li><li><strong>Языки:</strong> 12 поддерживаемых языков, русского перевода нет</li><li><strong>Активация:</strong> на вашем личном аккаунте Microsoft</li></ul></div><div class="detail-kicker">Как проходит покупка и активация?</div><div class="detail-note"><ol><li>Оплачиваете заказ.</li><li>Получаете лицензионный ключ и информацию о регионе активации.</li><li>Следуете инструкции и используете VPN с соответствующим регионом и IP.</li><li>Активируете игру на своём аккаунте Microsoft.</li><li>После активации скачиваете игру на консоль и можете играть.</li></ol></div><div class="detail-kicker">Важная информация</div><div class="detail-note"><ul><li>Ключ предназначен для Xbox Series X|S.</li><li>На Xbox One/X игра не выпускалась.</li><li>Регион активации сообщается вместе с ключом.</li><li>Для активации требуется VPN соответствующего региона.</li><li>После успешной активации игра привязывается к вашему аккаунту Microsoft.</li><li>Игра остаётся в библиотеке аккаунта.</li><li>После активации загрузить игру можно в любом регионе, где она доступна.</li></ul></div><div class="detail-kicker">Часто задаваемые вопросы</div><div class="detail-note"><p><strong>Нужен ли VPN?</strong><br>Да. VPN необходим для активации ключа с соответствующим регионом. Инструкция предоставляется после покупки.</p><p><strong>Будет ли русский язык?</strong><br>Русский язык не заявлен. Игра поддерживает 12 языков. Перед покупкой рекомендуем проверить список языков на официальной странице игры Xbox.</p><p><strong>Как узнать регион ключа?</strong><br>Информация о регионе предоставляется вместе с ключом после покупки.</p></div><div class="detail-kicker">Поддержка покупателей</div><div class="detail-note">Если возникнут вопросы по получению ключа или активации, обращайтесь к нам. Поможем разобраться с процессом.</div><p class="product-detail-lead"><strong>Быстрая доставка, понятная инструкция и активация на вашем личном аккаунте Microsoft.</strong></p>`;
@@ -2063,6 +2166,7 @@ document.querySelector('.close').addEventListener('click',()=>closeProductModal(
 const ORDER_API_URL='https://shotlantika-orders.adarakchan888.workers.dev';
 const modalOrderForm=document.getElementById('modal-order-form');
 function orderProductNote(){
+ if(isXboxPassOrder){const v=xboxPassVariants.flatMap(g=>g.items)[xboxPassChoice];return 'Xbox Game Pass — '+v[0]+'. Стоимость: '+v[1].toLocaleString('ru-RU')+' ₽. Категория: '+xboxPassVariants.find(g=>g.items.includes(v)).group+'.';}
  if(isUfc6Order){return 'Товар: UFC 6, аккаунт, способ активации '+ufc6Choice+', стоимость '+(ufc6Choice==='P2'?'1 000':'2 900')+' ₽.';}
  if(isXboxDigitalKeyOrder){return 'Цифровой ключ Xbox. Стоимость: '+(document.getElementById('modal-order-product').value.startsWith('EA SPORTS FC 27')?'3 800':'4 100')+' ₽. Регион активации сообщается вместе с ключом; для активации требуется VPN соответствующего региона.';}
  if(isTwoPlayerBundleOrder){const price=twoPlayerBundleChoice==='PS4'?2000:2200;return 'Выбран вариант: аккаунт с играми для '+twoPlayerBundleChoice+'. Стоимость: '+price.toLocaleString('ru-RU')+' ₽. Полный сборник из 21 игры, P3-активация.';}
@@ -2087,6 +2191,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     region:isXboxDigitalKeyOrder?'':(isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isUfc6Order||isTwoPlayerBundleOrder||isFightingBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region')))),
     comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+gtaVariantOptions[data.get('variant')].edition+' Edition, '+gtaVariantOptions[data.get('variant')].access+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+150 ₽).':''].filter(Boolean).join(' | ')
   };
+  if(isXboxPassOrder){order.platform='Xbox';order.region='';}
 
   button.disabled=true;
   button.textContent='ОТПРАВЛЯЕМ...';
