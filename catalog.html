@@ -1523,6 +1523,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Restore green price badge in the 11-fighting-games product modal */
 #modal.gta-market-modal #modal-content .fighting-bundle-main-price{display:flex!important;align-items:center!important;justify-content:center!important;min-height:76px!important;width:100%!important;box-sizing:border-box!important;margin:0 0 18px!important;padding:16px 20px!important;border:1px solid rgba(105,220,157,.75)!important;border-radius:12px!important;background:linear-gradient(135deg,#174b37 0%,#1d6848 48%,#164632 100%)!important;box-shadow:inset 0 1px 0 rgba(220,255,232,.14),0 6px 18px rgba(13,105,62,.24)!important;color:#effff4!important;font-size:clamp(26px,3vw,34px)!important;font-weight:900!important;text-align:center!important}
+
+/* Fighting bundle uses the standard blue activation-choice styling */
+#modal.gta-market-modal #fighting-bundle-market-options .gta-market-option{border-color:#315477;background:linear-gradient(120deg,#14263d,#0c192a);color:#dcecff}
+#modal.gta-market-modal #fighting-bundle-market-options .gta-market-option span{color:#a8d5ff}
+#modal.gta-market-modal #fighting-bundle-market-options .gta-market-option.active{border-color:#68b7ff;background:linear-gradient(120deg,#174675,#102b49);box-shadow:0 0 0 2px #4da3ff25,inset 0 0 18px #168cff18}
+#modal.gta-market-modal .fighting-bundle-selected-price{margin:0 0 18px;padding:17px 19px;border:1px solid #3479b4;border-radius:10px;background:linear-gradient(110deg,#12365b,#102238);box-shadow:0 0 20px #168cff20}
+#modal.gta-market-modal .fighting-bundle-selected-price span{color:#b9d8f4;font-size:12px;letter-spacing:.3px}
+#modal.gta-market-modal .fighting-bundle-selected-price strong{display:block;color:#8bcaff;font-size:clamp(30px,3.8vw,40px);font-weight:800;text-shadow:0 0 16px #168cff35}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1902,12 +1910,14 @@ function renderUfc6Account(){
  };
  document.getElementById('modal-content').innerHTML=descriptions[ufc6Choice]+'<div class="detail-kicker">После покупки</div><div class="detail-note">Вы получите данные для входа и инструкцию по активации и запуску UFC 6. Перед оформлением заявки проверьте выбранный вариант.</div>';
 }
-function renderTwoPlayerBundle(){
+function renderTwoPlayerBundle(isFightingBundle=false){
  const cover=document.getElementById('modal-cover');
- let options=document.getElementById('two-player-market-options');
+ const optionsId=isFightingBundle?'fighting-bundle-market-options':'two-player-market-options';
+ const priceClass=isFightingBundle?'fighting-bundle-selected-price':'two-player-selected-price';
+ let options=document.getElementById(optionsId);
  if(!options){
   options=document.createElement('div');
-  options.id='two-player-market-options';
+  options.id=optionsId;
   cover.appendChild(options);
  }
  const choices=[{platform:'PS4',price:2000},{platform:'PS5',price:2200}];
@@ -1916,17 +1926,17 @@ function renderTwoPlayerBundle(){
   '</div>';
  const selectedPrice=twoPlayerBundleChoice==='PS4'?2000:2200;
  const content=document.getElementById('modal-content');
- let pricePanel=content.querySelector('.two-player-selected-price');
+ let pricePanel=content.querySelector('.'+priceClass);
  if(!pricePanel){
   pricePanel=document.createElement('div');
-  pricePanel.className='gta-market-price two-player-selected-price';
+  pricePanel.className='gta-market-price '+priceClass;
   content.prepend(pricePanel);
  }
  pricePanel.innerHTML='<div><span>Стоимость выбранного способа · '+twoPlayerBundleChoice+'</span><strong>'+selectedPrice.toLocaleString('ru-RU')+' ₽</strong></div>';
  options.querySelectorAll('[data-bundle-platform]').forEach(button=>{
   button.addEventListener('click',()=>{
    twoPlayerBundleChoice=button.dataset.bundlePlatform;
-   renderTwoPlayerBundle();
+   renderTwoPlayerBundle(isFightingBundle);
   });
  });
 }
@@ -1988,7 +1998,7 @@ document.querySelectorAll('.details button').forEach(b=>b.addEventListener('clic
        <div class="detail-note">Полный доступ к играм предоставляется с одной консоли по схеме P3-активации. Использование — с соблюдением правил активации. Доступ к почте аккаунта не предоставляется.</div>
        <div class="detail-kicker">После покупки вы получите</div>
        <div class="detail-note">• Доступ к аккаунту с приобретёнными играми и бонусом.<br>• Пошаговую инструкцию по добавлению аккаунта и установке игр.<br>• Поддержку и консультацию, если возникнут вопросы с подключением.</div>`;
-     renderTwoPlayerBundle();
+     renderTwoPlayerBundle(true);
    }else if(title==='UFC 6 — аккаунт для PS5'){
      ufc6Choice='P2';renderUfc6Account();
    }else if(title==='Сборник игр на двоих'){
