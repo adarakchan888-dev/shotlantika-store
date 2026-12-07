@@ -1484,16 +1484,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){.wrap.top nav{gap:7px!important;}.wrap.top nav a{min-height:42px!important;padding:10px 15px!important;font-size:13px!important;}}
 @media(max-width:420px){.wrap.top nav a{padding:9px 12px!important;font-size:12px!important;}}
 
-/* Price only is highlighted; delivery type and platform stay in the bottom corners */
-.product .info>.details{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"price action" "meta meta";align-items:center!important;gap:10px 12px!important;margin:12px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
-.product .info>.details .card-price{grid-area:price;justify-self:center;align-self:center;width:100%;padding:12px 14px;border:1px solid rgba(67,190,255,.58);border-radius:10px;background:linear-gradient(110deg,rgba(13,66,105,.78),rgba(17,30,62,.94) 55%,rgba(55,24,91,.78));box-shadow:inset 0 0 18px rgba(37,161,255,.13),0 0 16px rgba(0,153,255,.18);color:#f4fbff;text-align:center;font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.35;text-shadow:0 0 10px rgba(61,190,255,.48)}
-.product .info>.details .card-meta{grid-area:meta;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-width:0}
-.product .info>.details .access-type{display:inline-block;margin:0;padding:4px 9px;border:1px solid rgba(77,163,255,.35);border-radius:5px;background:rgba(35,104,166,.14);color:#9bcfff;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap}
-.product .info>.details .card-platform{margin-left:auto;color:#aeb8c7;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-align:right}
-.product .info>.details button{grid-area:action;align-self:center;white-space:nowrap}
-.product.gta-product .info>.details .card-price{border-color:rgba(255,111,190,.6);background:linear-gradient(110deg,rgba(78,27,73,.8),rgba(42,25,66,.92) 55%,rgba(17,39,75,.82));box-shadow:inset 0 0 18px rgba(255,88,174,.14),0 0 16px rgba(255,63,164,.18);color:#fff3fa;text-shadow:0 0 10px rgba(255,105,190,.55)}
-.product.gta-product .info>.details .access-type{color:#ff9bd0;border-color:rgba(255,111,190,.4);background:rgba(120,35,86,.18)}
-@media(max-width:560px){.product .info>.details{gap:9px 7px!important}.product .info>.details .card-price{font-size:19px;padding:11px 8px}.product .info>.details button{font-size:10px}.product .info>.details .card-platform{font-size:9px}}
+/* Uniform green price badges and aligned card footers */
+.product .info{display:flex!important;flex-direction:column!important}
+.product .info>.details{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:100%!important;box-sizing:border-box!important;margin-top:auto!important;padding:14px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
+.product .info>.details .card-price{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-height:56px!important;padding:12px 14px!important;border:1px solid rgba(105,220,157,.62)!important;border-radius:11px!important;background:linear-gradient(135deg,#174b37 0%,#1d6848 48%,#164632 100%)!important;box-shadow:inset 0 1px 0 rgba(220,255,232,.12),0 5px 16px rgba(13,105,62,.22)!important;color:#effff4!important;text-align:center!important;font-size:clamp(17px,1.8vw,21px)!important;font-weight:800!important;line-height:1.3!important;letter-spacing:.2px!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important;overflow-wrap:anywhere!important}
+.product .info>.details .card-meta{order:3!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:25px!important;box-sizing:border-box!important}
+.product .info>.details .access-type{display:inline-flex!important;align-items:center!important;margin:0!important;padding:4px 9px!important;border:1px solid rgba(105,175,255,.35)!important;border-radius:5px!important;background:rgba(35,104,166,.14)!important;color:#a9d5ff!important;font-size:10px!important;font-weight:800!important;letter-spacing:.8px!important;text-transform:uppercase!important;white-space:nowrap!important}
+.product .info>.details .card-platform{display:inline-block!important;margin-left:auto!important;color:#aeb8c7!important;font-size:10px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important;text-align:right!important;white-space:nowrap!important}
+.product .info>.details button{order:2!important;align-self:flex-end!important;white-space:nowrap!important}
+@media(max-width:560px){.product .info>.details{gap:9px!important}.product .info>.details .card-price{min-height:53px!important;padding:11px 9px!important;font-size:18px!important}.product .info>.details .card-platform{font-size:9px!important}}
 
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -2082,20 +2081,20 @@ document.querySelectorAll('header.top nav a, header.wrap.top nav a').forEach(lin
 });
 </script>
 <script>
-/* Separate the price from the delivery label and platform in every product card. */
+/* Keep price, access type and platform in separate, consistently aligned rows. */
 document.querySelectorAll('.product .details').forEach(details=>{
  const source=details.querySelector(':scope > span');
  if(!source || details.querySelector('.card-price')) return;
  const label=source.querySelector('.access-type');
  const type=label ? label.textContent.trim() : '';
- let remainder=source.textContent.replace(type,'').replace(/^\\s*[·•—-]\\s*/,'').trim();
+ let priceText=source.textContent.replace(type,'').trim();
  const card=details.closest('.product');
- const platformMatch=remainder.match(/(?:^|[·•]\s*)(PS[45](?:\s*\/\s*PS[45])?|Xbox(?:\s+One)?(?:\s*\/\s*Series\s+X\|S)?|PS5\s*\/\s*Xbox)\s*$/i);
- const platform=platformMatch?platformMatch[1].trim():(card?.dataset.platform||'').replace(/\s+/g,' / ').trim();
- if(platformMatch) remainder=remainder.slice(0,platformMatch.index).replace(/[·•\s]+$/,'').trim();
+ const platform=(card?.dataset.platform||'').trim().replace(/\\s+/g,' / ');
+ priceText=priceText.replace(/\\s*[·•]\\s*(?:PS[45](?:\\s*\\/\\s*PS[45])?(?:\\s*\\/\\s*Xbox)?|Xbox(?:\\s+One)?(?:\\s*\\/\\s*Series\\s+X\\|S)?|Xbox\\s+Series\\s+X\\|S)\\s*$/i,'').trim();
+ priceText=priceText.replace(/^\\s*[·•—-]\\s*/,'').trim();
  const price=document.createElement('div');
  price.className='card-price';
- price.textContent=remainder || source.textContent.trim();
+ price.textContent=priceText || source.textContent.trim();
  const meta=document.createElement('div');
  meta.className='card-meta';
  if(label){label.remove();meta.appendChild(label);}
