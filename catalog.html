@@ -319,6 +319,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #modal-cover{display:flex;justify-content:center;margin:0 0 18px}
 #modal-cover .modal-product-cover{width:min(190px,48%);height:auto;aspect-ratio:3/4;flex:none;border-radius:10px;overflow:hidden;padding:0}
 #modal-cover .modal-product-cover img{display:block;width:100%;height:100%;object-fit:cover}
+#modal-cover .modal-product-cover{cursor:zoom-in}
+#modal-cover .modal-product-cover img{cursor:zoom-in}
 #modal-cover .modal-product-cover .gta-cover-logo{transform:scale(.72)}
 #modal-cover .modal-product-cover:before{max-width:100%}
 \n/* Shared WebP cover for the first two GTA VI product cards */\n.gta-product .gta-cover-image{padding:0!important;position:relative;overflow:hidden}\n.gta-product .gta-cover-image:before,.gta-product .gta-cover-image:after{display:none!important;content:none!important}\n.gta-product .gta-cover-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}\n
@@ -1695,6 +1697,16 @@ document.querySelectorAll('.poster-gallery a').forEach(link=>{
   });
 });
 document.getElementById('poster-lightbox-close').addEventListener('click',()=>closePosterLightbox());
+/* Открытие изображения товара из уже открытой карточки */
+const productModalCover=document.getElementById('modal-cover');
+productModalCover.addEventListener('click',event=>{
+  if(!modal.classList.contains('open')) return;
+  const image=event.target.closest('.modal-product-cover img');
+  if(!image) return;
+  event.preventDefault();
+  event.stopPropagation();
+  openPosterLightbox(image.currentSrc||image.src,image.alt||document.getElementById('modal-title').textContent);
+});
 posterLightbox.addEventListener('click',event=>{if(event.target===posterLightbox)closePosterLightbox()});
 window.addEventListener('popstate',()=>{
   if(posterLightbox.classList.contains('open')) closePosterLightbox(true);
