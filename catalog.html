@@ -1586,7 +1586,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .catalog-filter-carousel{display:flex;align-items:center;gap:8px;margin:0 0 20px;min-width:0}
 .catalog-filter-track{display:flex;align-items:stretch;gap:12px;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;padding:5px 3px 12px}
 .catalog-filter-track::-webkit-scrollbar{display:none}
-.catalog-filter-btn{position:relative;display:flex;flex:0 0 158px;width:158px;height:210px;min-height:210px;align-items:flex-end;justify-content:center;overflow:hidden;scroll-snap-align:start;padding:16px 12px;border:1px solid #344d6a;border-radius:15px;background-color:#14263d;background-image:linear-gradient(180deg,rgba(5,12,23,.06) 20%,rgba(5,12,23,.28) 48%,rgba(5,12,23,.94) 100%),var(--filter-image,none);background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff;font:800 14px/1.25 Manrope,Arial,sans-serif;letter-spacing:.2px;text-align:center;text-shadow:0 2px 8px #000;white-space:normal;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
+.catalog-filter-btn{position:relative;display:flex;flex:0 0 158px;width:158px;height:210px;min-height:210px;align-items:flex-end;justify-content:center;overflow:hidden;scroll-snap-align:start;padding:16px 12px;border:1px solid #344d6a;border-radius:15px;background-color:#14263d;background-image:none;color:#fff;font:800 14px/1.25 Manrope,Arial,sans-serif;letter-spacing:.2px;text-align:center;text-shadow:0 2px 8px #000;white-space:normal;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
+.catalog-filter-btn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.catalog-filter-btn::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,12,23,.06) 20%,rgba(5,12,23,.28) 48%,rgba(5,12,23,.94) 100%);pointer-events:none}
 .catalog-filter-btn:hover{border-color:#82c3ff;transform:translateY(-2px);box-shadow:0 8px 22px #0006}
 .catalog-filter-btn.active{border:2px solid #79b9ff;box-shadow:0 0 0 2px #4da3ff35,0 8px 24px #0007,inset 0 0 0 1px #ffffff30}
 .catalog-filter-arrow{flex:0 0 34px;width:34px;height:34px;border:1px solid #35445a;border-radius:50%;background:#111a27;color:#dce8f5;font-size:23px;line-height:1;cursor:pointer}
@@ -1691,12 +1693,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="catalog-filter-carousel" aria-label="Фильтры каталога">
   <button class="catalog-filter-arrow" type="button" data-filter-scroll="-1" aria-label="Прокрутить влево">‹</button>
   <div class="catalog-filter-track" id="catalog-filter-track">
-    <button type="button" class="catalog-filter-btn active" data-catalog-filter="all" aria-label="Все товары" title="Все товары" style="--filter-image:url('filter-all.webp')" aria-pressed="true"></button>
-    <button type="button" class="catalog-filter-btn" data-catalog-filter="keys" aria-label="Ключи" title="Ключи" style="--filter-image:url('filter-keys.webp')" aria-pressed="false"></button>
-    <button type="button" class="catalog-filter-btn" data-catalog-filter="accounts" aria-label="Аккаунты" title="Аккаунты" style="--filter-image:url('filter-accounts.webp')" aria-pressed="false"></button>
-    <button type="button" class="catalog-filter-btn" data-catalog-filter="playstation" aria-label="PS5 / PS4" title="PS5 / PS4" style="--filter-image:url('filter-playstation.webp')" aria-pressed="false"></button>
-    <button type="button" class="catalog-filter-btn" data-catalog-filter="xbox" aria-label="Xbox" title="Xbox" style="--filter-image:url('filter-xbox.webp')" aria-pressed="false"></button>
-    <button type="button" class="catalog-filter-btn" data-catalog-filter="pc" aria-label="PC" title="PC" style="--filter-image:url('filter-pc.webp')" aria-pressed="false"></button>
+    <button type="button" class="catalog-filter-btn active" data-catalog-filter="all" aria-label="Все товары" title="Все товары" aria-pressed="true"><img src="filter-all.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="catalog-filter-btn" data-catalog-filter="keys" aria-label="Ключи" title="Ключи" aria-pressed="false"><img src="filter-keys.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="catalog-filter-btn" data-catalog-filter="accounts" aria-label="Аккаунты" title="Аккаунты" aria-pressed="false"><img src="filter-accounts.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="catalog-filter-btn" data-catalog-filter="playstation" aria-label="PS5 / PS4" title="PS5 / PS4" aria-pressed="false"><img src="filter-playstation.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="catalog-filter-btn" data-catalog-filter="xbox" aria-label="Xbox" title="Xbox" aria-pressed="false"><img src="filter-xbox.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
+    <button type="button" class="catalog-filter-btn" data-catalog-filter="pc" aria-label="PC" title="PC" aria-pressed="false"><img src="filter-pc.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>
   </div>
   <button class="catalog-filter-arrow" type="button" data-filter-scroll="1" aria-label="Прокрутить вправо">›</button>
 </div>
