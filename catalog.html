@@ -1655,6 +1655,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   line-height:1.5!important;
   letter-spacing:0!important;
 }
+
+/* Explicit personal-data consent controls */
+.personal-data-consent{display:flex;align-items:flex-start;gap:10px;margin:12px 0 16px;color:#c7d2df;font-size:12px;line-height:1.55}
+.personal-data-consent input{flex:0 0 17px;width:17px;height:17px;margin:2px 0 0;accent-color:#58a6ff}
+.personal-data-consent a{color:#8fc5ff;text-decoration:underline;text-underline-offset:3px}
+.personal-data-consent a:hover{color:#fff}
+.legal-footer-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin:14px 0 20px;font-size:13px}
+.legal-footer-links a{color:#9bc8f5;text-decoration:underline;text-underline-offset:3px}
+.legal-footer-links a:hover{color:#fff}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1711,6 +1720,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
   <form class="wish-form" id="wish-form">
     <label>Что добавить в магазин?<textarea name="suggestion" rows="4" required maxlength="1200" placeholder="Например: конкретную игру, аккаунт, издание или целую подборку…"></textarea></label>
+    <label class="personal-data-consent"><input type="checkbox" name="personalDataConsent" value="yes" required><span>Согласен на обработку персональных данных, если они содержатся в тексте предложения, согласно <a href="privacy.html" target="_blank" rel="noopener">политике обработки персональных данных</a>.</span></label>
     <button class="wish-submit" type="submit">ОТПРАВИТЬ ПРЕДЛОЖЕНИЕ <span>↗</span></button>
     <p class="wish-hint" id="wish-hint" aria-live="polite">Предложение отправится напрямую команде SHOTLANTIKA.</p>
   </form>
@@ -1755,7 +1765,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </section>
 </main>
-<footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются администратором при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает администратора передать товар на указанных на сайте условиях.</p><p class="legal-notice"><strong>ИСПОЛЬЗОВАНИЕ ТОВАРНЫХ ЗНАКОВ</strong>Любые сторонние товарные знаки, названия брендов и продуктов, упомянутые на этом сайте, используются исключительно для идентификации соответствующих товаров и услуг и, где это применимо, для указания целевого назначения или совместимости. Упоминание таких обозначений не подразумевает аффилированности, разрешения, спонсорства или одобрения со стороны их владельцев, если прямо не указано иное.</p></footer>
+<footer class="wrap footer" id="contacts"><span>© 2026 SHOTLANTIKA</span><nav class="legal-footer-links" aria-label="Юридическая информация"><a href="privacy.html">Политика обработки персональных данных</a><a href="purchase-rules.html">Условия покупки и обращения</a></nav><p class="legal-notice"><strong>ИНФОРМАЦИЯ О ЦЕНАХ И ТОВАРАХ</strong>Все цены и сведения о товарах, размещённые на сайте, носят информационный характер и не являются публичной офертой в соответствии со статьёй 437 Гражданского кодекса Российской Федерации. Цены, наличие товаров и условия приобретения могут изменяться. Окончательная стоимость, доступность товара и условия заказа подтверждаются администратором при согласовании заявки. Отправка заявки через сайт не является заключением договора купли-продажи и не обязывает администратора передать товар на указанных на сайте условиях.</p><p class="legal-notice"><strong>ИСПОЛЬЗОВАНИЕ ТОВАРНЫХ ЗНАКОВ</strong>Любые сторонние товарные знаки, названия брендов и продуктов, упомянутые на этом сайте, используются исключительно для идентификации соответствующих товаров и услуг и, где это применимо, для указания целевого назначения или совместимости. Упоминание таких обозначений не подразумевает аффилированности, разрешения, спонсорства или одобрения со стороны их владельцев, если прямо не указано иное.</p></footer>
 <div class="modal" id="modal"><div class="modal-box"><button class="close" aria-label="Закрыть">×</button><div class="brand modal-brand"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></div><div id="modal-cover" aria-hidden="true"></div><h2 id="modal-title"></h2><div id="modal-content"></div>
 <form id="modal-order-form" class="modal-order-form">
 <div class="detail-kicker">Оставить заявку</div>
@@ -1763,12 +1773,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="gta-variant-fields" hidden><label>Выбранный вариант<select name="variant" id="gta-variant"><option value="standard_p1">Standard · P1 — 2 700 ₽</option><option value="standard_p2">Standard · P2 — 2 500 ₽</option><option value="standard_p3">Standard · P3 — 4 700 ₽</option><option value="ultimate_p2">Ultimate · P2 — 2 600 ₽</option><option value="ultimate_p3">Ultimate · P3 — 5 800 ₽</option></select></label><div class="gta-total">Стоимость: <strong id="gta-variant-price">2 700 ₽</strong></div></div>
 <label>Ваше имя<input name="name" type="text" placeholder="Как к тебе обращаться" required maxlength="60"></label>
 <label>Номер телефона или ссылка на ваши соц. сети<input name="phone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel" required maxlength="25"></label>
-<p class="modal-order-hint">Указанные контактные данные не передаются третьим лицам. Они нужны администратору только для связи с вами и уточнения деталей заказа.</p>
+<p class="modal-order-hint">Заявка передаётся администратору через серверный сервис Cloudflare и сообщение VK. Данные используются для связи и согласования заказа.</p>
 <label>Платформа<select name="platform" id="modal-order-platform" required><option value="">Выбери платформу</option></select></label>
 <div id="modal-region-wrap"><label id="modal-region-label">Регион аккаунта<input name="region" id="modal-order-region" type="text" placeholder="Например: Украина, Индонезия, Европа" maxlength="80"></label></div>
 <label id="modal-xbox-confirm-wrap" class="modal-xbox-confirm" hidden><input type="checkbox" name="xboxRegionConfirm" id="modal-xbox-confirm" value="yes" required><span>Подтверждаю, что мой аккаунт Xbox зарегистрирован не в России, Беларуси, Казахстане или Турции. Я проверил регион аккаунта и понимаю, что покупка для аккаунтов этих регионов недоступна.</span></label>
 <label id="modal-account-service-wrap" class="modal-account-service" hidden><input type="checkbox" name="accountService" id="modal-account-service" value="yes"><span>Мне нужно создать аккаунт PlayStation или Xbox (+150 ₽).</span></label>
 <label>Комментарий<textarea name="comment" rows="3" placeholder="Дополнительные пожелания или вопросы" maxlength="500"></textarea></label>
+<label class="personal-data-consent"><input type="checkbox" name="personalDataConsent" value="yes" required><span>Согласен на обработку персональных данных для обработки заявки. Ознакомился с <a href="privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</span></label>
 <button class="modal-contact" type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
 <p class="modal-order-hint" id="modal-order-hint" aria-live="polite">После отправки заявки администратор свяжется с вами в VK. Среднее время ответа — 5–15 минут.</p>
 </form></div></div>
@@ -2302,6 +2313,7 @@ modalOrderForm.addEventListener('submit',async e=>{
     phone:data.get('phone'),
     platform:isXboxDigitalKeyOrder?(document.getElementById('modal-order-product').value.startsWith('EA SPORTS FC 27')?'Xbox One / Xbox Series X|S':'Xbox Series X|S'):(isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].platform:((isGtaAccountsOrder||isUfc6Order)?'PS5':(isTwoPlayerBundleOrder?twoPlayerBundleChoice:(isFightingBundleOrder?'PS4 / PS5':data.get('platform'))))),
     region:isXboxDigitalKeyOrder?'':(isGtaStandardOrder?gtaStandardOptions[gtaStandardChoice].region:(isGtaAccountsOrder||isUfc6Order||isTwoPlayerBundleOrder||isFightingBundleOrder?'':(platformSelect.value.startsWith('Xbox') ? 'Подтверждено: аккаунт не Россия, Беларусь, Казахстан или Турция' : data.get('region')))),
+    personalDataConsent:data.get('personalDataConsent')==='yes',
     comment:[orderProductNote(),isGtaAccountsOrder&&data.get('variant')?'Выбран вариант: '+gtaVariantOptions[data.get('variant')].edition+' Edition, '+gtaVariantOptions[data.get('variant')].access+'.':'',data.get('comment'),accountService.checked?'Нужна услуга создания аккаунта (+150 ₽).':''].filter(Boolean).join(' | ')
   };
   if(isXboxPassOrder){order.platform='Xbox';order.region='';}
@@ -2350,6 +2362,7 @@ wishForm.addEventListener('submit',async e=>{
   if(!suggestion){hint.textContent='Напишите, что хотели бы видеть в магазине.';return;}
   const payload={
     type:'suggestion',
+    personalDataConsent:data.get('personalDataConsent')==='yes',
     suggestion
   };
   button.disabled=true;
