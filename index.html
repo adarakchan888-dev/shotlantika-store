@@ -1727,50 +1727,56 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .home-feature.graffiti-feature .graffiti-copy>p{font-size:13px;line-height:1.65}
 }
 
-/* Homepage visual banner replacement */
+/* Homepage banner: preserve the uploaded artwork's exact proportions */
 .home-main .vice-city-banner{
   width:100%;
-  aspect-ratio:16/9;
-  max-height:650px;
+  height:auto;
   min-height:0;
+  aspect-ratio:auto;
   margin:28px 0 30px;
   padding:0;
   position:relative;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
+  display:block;
   overflow:hidden;
   border:1px solid rgba(255,111,174,.58);
   border-radius:3px;
-  background:#10152d url("vice-city-banner.webp?v=20261215-3") center center/cover no-repeat;
-  box-shadow:0 18px 55px #0009,0 0 28px rgba(255,75,157,.12),inset 0 0 70px rgba(5,8,24,.18);
+  background:#10152d;
+  box-shadow:0 18px 55px #0009,0 0 28px rgba(255,75,157,.12);
 }
-.home-main .vice-city-banner:before{
-  content:"";
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(8,10,26,.02) 35%,rgba(8,10,26,.20) 68%,rgba(8,10,26,.58) 100%);
-  pointer-events:none;
+.home-main .vice-city-banner:before{content:none}
+.vice-city-banner-image{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
 }
 .vice-city-cta{
-  position:relative;z-index:1;
-  display:inline-flex;align-items:center;justify-content:center;
-  margin:0 0 clamp(24px,4vw,42px);
+  position:absolute;
+  z-index:2;
+  left:clamp(18px,3.5vw,38px);
+  bottom:clamp(18px,3.5vw,38px);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
   padding:16px 30px;
   border:1px solid #ffb6d6;
   border-radius:4px;
   color:#fff;
   background:linear-gradient(110deg,rgba(255,65,151,.96),rgba(115,66,220,.96));
   box-shadow:0 0 12px #ff4d9d,0 0 30px #ff3c9b88,inset 0 1px 0 #ffffff66;
-  font-size:13px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
   text-shadow:0 1px 4px #29102b;
   transition:transform .2s,box-shadow .2s,filter .2s;
 }
 .vice-city-cta:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 0 16px #ff4d9d,0 0 42px #ff3c9bcc,inset 0 1px 0 #ffffff88}
 @media(max-width:700px){
- .home-main .vice-city-banner{aspect-ratio:4/5;max-height:560px;min-height:0;margin:18px 0 20px;background-position:center center}
- .vice-city-cta{margin-bottom:24px;padding:14px 23px;font-size:12px}
+ .home-main .vice-city-banner{margin:18px 0 20px}
+ .vice-city-cta{left:14px;bottom:14px;padding:12px 17px;font-size:11px;letter-spacing:1px}
 }
-
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1789,6 +1795,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html">Каталог</a><a href="about.html">О магазине</a><a href="reviews.html">Отзывы</a><a href="/contacts.html">Контакты</a></nav></header>
 <main class="wrap home-main">
 <section class="feature home-feature vice-city-banner" aria-label="Vice City">
+  <img class="vice-city-banner-image" src="vice-city-banner.webp?v=20261215-4" alt="Vice City — баннер SHOTLANTIKA" fetchpriority="high">
   <a class="vice-city-cta" href="catalog.html">Перейти в каталог</a>
 </section>
 <section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-1.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg?v=20261204" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-2.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg?v=20261204" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-3.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg?v=20261204" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section>
