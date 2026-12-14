@@ -1,0 +1,1 @@
+Homepage Vice City banner deployment marker. Artwork: vice-city-banner.svg. Homepage markup and responsive styling are in index.html.
