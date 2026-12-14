@@ -1726,6 +1726,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .graffiti-x{right:1%;top:-13%;font-size:52px}
  .home-feature.graffiti-feature .graffiti-copy>p{font-size:13px;line-height:1.65}
 }
+
+/* Homepage visual banner replacement */
+.home-main .vice-city-banner{
+  width:100%;
+  min-height:clamp(390px,48vw,650px);
+  margin:28px 0 30px;
+  padding:0;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  overflow:hidden;
+  border:1px solid rgba(255,111,174,.58);
+  border-radius:3px;
+  background:#10152d url("vice-city-banner.svg?v=20261215") center 52%/cover no-repeat;
+  box-shadow:0 18px 55px #0009,0 0 28px rgba(255,75,157,.12),inset 0 0 70px rgba(5,8,24,.18);
+}
+.home-main .vice-city-banner:before{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,10,26,.02) 35%,rgba(8,10,26,.20) 68%,rgba(8,10,26,.58) 100%);
+  pointer-events:none;
+}
+.vice-city-cta{
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  margin:0 0 clamp(24px,4vw,42px);
+  padding:16px 30px;
+  border:1px solid #ffb6d6;
+  border-radius:4px;
+  color:#fff;
+  background:linear-gradient(110deg,rgba(255,65,151,.96),rgba(115,66,220,.96));
+  box-shadow:0 0 12px #ff4d9d,0 0 30px #ff3c9b88,inset 0 1px 0 #ffffff66;
+  font-size:13px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
+  text-shadow:0 1px 4px #29102b;
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.vice-city-cta:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 0 16px #ff4d9d,0 0 42px #ff3c9bcc,inset 0 1px 0 #ffffff88}
+@media(max-width:700px){
+ .home-main .vice-city-banner{min-height:clamp(390px,112vw,560px);margin:18px 0 20px;background-position:54% center}
+ .vice-city-cta{margin-bottom:24px;padding:14px 23px;font-size:12px}
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet>
@@ -1743,9 +1786,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <body>
 <header class="wrap top"><a class="brand" href="index.html" aria-label="SHOTLANTIKA — главная"><span class="mark">S</span><span class="brand-name">SHOTLANTIKA</span></a><nav><a href="catalog.html">Каталог</a><a href="about.html">О магазине</a><a href="reviews.html">Отзывы</a><a href="/contacts.html">Контакты</a></nav></header>
 <main class="wrap home-main">
-<section class="feature home-feature graffiti-feature"><div class="feature-layout"><div class="feature-copy graffiti-copy"><div class="graffiti-kicker">VICE CITY · SPECIAL FAN COLLAB</div><div class="graffiti-lockup" aria-label="SHOTLANTIKA и GTA VI"><div class="graffiti-shot">SHOTLANTIKA</div><div class="graffiti-gta"><span>GTA</span><strong>VI</strong></div><div class="graffiti-x">×</div></div><p>Вайс-Сити снова зовёт. Огромный живой мир, истории, которые хочется прожить, и атмосфера, в которую легко пропасть с головой. GTA VI — не просто очередная игра. Это событие, которое уже стало частью игровой истории. SHOTLANTIKA присоединяется к этому ожиданию со своей тематической игровой коллаборацией — для всех, кто вместе с нами считает дни до возвращения в Вайс-Сити.</p><div class="collab-note">Фанатская тематическая коллаборация SHOTLANTIKA. Не является официальным партнёрством с Rockstar Games.</div><a class="btn" href="catalog.html">ПЕРЕЙТИ В КАТАЛОГ</a></div></div>
-<section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-1.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg?v=20261204" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-2.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg?v=20261204" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-3.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg?v=20261204" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section>
+<section class="feature home-feature vice-city-banner" aria-label="Vice City">
+  <a class="vice-city-cta" href="catalog.html">Перейти в каталог</a>
 </section>
+<section class="poster-gallery" aria-label="Постеры GTA VI"><a href="gta6-poster-1.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-1.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-1.jpg?v=20261204" alt="Постер GTA VI на закате" loading="lazy" decoding="async"></a><a href="gta6-poster-2.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-2.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-2.jpg?v=20261204" alt="Неоновый постер GTA VI для PS5 и Xbox" loading="lazy" decoding="async"></a><a href="gta6-poster-3.jpg?v=20261204" class="poster-open" data-poster="gta6-poster-3.jpg?v=20261204" aria-label="Открыть постер GTA VI"><img src="gta6-poster-3.jpg?v=20261204" alt="Неоновый постер GTA VI" loading="lazy" decoding="async"></a></section>
 
 
 
